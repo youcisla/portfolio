@@ -1,10 +1,12 @@
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { App } from './App';
 import { CasePage } from './CasePage';
 
 export function Root({ path }: { path: string }) {
   const match = path.match(/^\/work\/([^/]+)\/?$/);
-  if (match && match[1]) {
-    return (
+  const content =
+    match && match[1] ? (
       <>
         <a className="skip-link" href="#main">
           Skip to content
@@ -13,7 +15,15 @@ export function Root({ path }: { path: string }) {
           <CasePage slug={match[1]} />
         </main>
       </>
+    ) : (
+      <App />
     );
-  }
-  return <App />;
+
+  return (
+    <>
+      {content}
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
 }

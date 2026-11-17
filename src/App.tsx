@@ -3,6 +3,8 @@ import claims from './data/claims.json';
 const m = claims.metrics;
 const pct = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
 
+import { track } from '@vercel/analytics';
+
 const EMAIL = 'chehbouby@gmail.com';
 const GITHUB = 'https://github.com/youcisla';
 const LINKEDIN = 'https://linkedin.com/in/youcisla';
@@ -138,17 +140,17 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
         </div>
         <div className="actions">
           {project.caseSlug ? (
-            <a className="btn btn--primary" href={`/work/${project.caseSlug}/`}>
+            <a className="btn btn--primary" href={`/work/${project.caseSlug}/`} onClick={() => track('case_study_open', { slug: project.caseSlug ?? '' })}>
               Case study
             </a>
           ) : null}
           {project.live ? (
-            <a className="btn btn--secondary" href={project.live} target="_blank" rel="noreferrer">
+            <a className="btn btn--secondary" href={project.live} target="_blank" rel="noreferrer" onClick={() => track('demo_click', { project: project.name })}>
               Open live
             </a>
           ) : null}
           {project.code && !project.live ? (
-            <a className="btn btn--secondary" href={project.code} target="_blank" rel="noreferrer">
+            <a className="btn btn--secondary" href={project.code} target="_blank" rel="noreferrer" onClick={() => track('code_click', { project: project.name })}>
               Read the code
             </a>
           ) : null}
@@ -196,7 +198,7 @@ export function App() {
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a href={`mailto:${EMAIL}`}>Contact</a>
+          <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>Contact</a>
         </div>
       </nav>
       <div className="subnav">
@@ -205,7 +207,7 @@ export function App() {
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a className="btn btn--utility" href={CV}>
+          <a className="btn btn--utility" href={CV} onClick={() => track('cv_download')}>
             Download CV
           </a>
         </div>
@@ -223,7 +225,7 @@ export function App() {
               <a className="btn btn--primary" href="#work">
                 View selected work
               </a>
-              <a className="btn btn--secondary" href={`mailto:${EMAIL}`}>
+              <a className="btn btn--secondary" href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>
                 Email me
               </a>
             </div>
@@ -259,13 +261,13 @@ export function App() {
                   <p>{item.line}</p>
                   <div>
                     {item.live ? (
-                      <a href={item.live} target="_blank" rel="noreferrer">
+                      <a href={item.live} target="_blank" rel="noreferrer" onClick={() => track('demo_click', { project: item.name })}>
                         Live
                       </a>
                     ) : null}
                     {item.live && item.code ? ' · ' : null}
                     {item.code ? (
-                      <a href={item.code} target="_blank" rel="noreferrer">
+                      <a href={item.code} target="_blank" rel="noreferrer" onClick={() => track('code_click', { project: item.name })}>
                         Code
                       </a>
                     ) : null}
@@ -315,17 +317,17 @@ export function App() {
           <p className="heading">Youcef Chehboub</p>
           <p className="caption">AI &amp; automation engineer. Fontainebleau, France.</p>
           <div>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>{EMAIL}</a>
             <br />
-            <a href={GITHUB} target="_blank" rel="noreferrer">
+            <a href={GITHUB} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'github' })}>
               github.com/youcisla
             </a>
             <br />
-            <a href={LINKEDIN} target="_blank" rel="noreferrer">
+            <a href={LINKEDIN} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'linkedin' })}>
               linkedin.com/in/youcisla
             </a>
             <br />
-            <a href={CV}>Download CV</a>
+            <a href={CV} onClick={() => track('cv_download')}>Download CV</a>
           </div>
           <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
         </div>
