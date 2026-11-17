@@ -199,19 +199,49 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
         live: 'https://apo-lgraph.vercel.app',
         code: 'https://github.com/youcisla/APOLgraph',
       },
+      {
+        name: 'DiaPredict',
+        line: 'Five ML tasks answering one clinical question: risk stratification from patient profiles.',
+        live: 'https://diiapredict.vercel.app',
+      },
     ],
   },
   {
     label: 'Products',
     items: [
-      { name: 'INSEAD IT Support Hub', line: 'Multi-campus support platform rebuilt end to end: schema cut from 7 tables to 4, real-time queues.' },
-      { name: 'Verdictum', line: 'Case-based conflict resolution: create a case, invite the other side, read the verdict.' },
-      { name: 'ApolSch', line: 'Full interface redesign of the INSEAD APOL platform.' },
-      { name: 'Data Validator', line: 'Universal data comparison with run history.' },
+      {
+        name: 'Verdictum',
+        line: 'Case-based conflict resolution: create a case, invite the other side, read the verdict.',
+        live: 'https://verdictum.vercel.app',
+      },
+      {
+        name: 'Data Validator',
+        line: 'Universal data comparison with run history.',
+        live: 'https://data-validator-pi.vercel.app/validator',
+      },
+      {
+        name: 'DocFlow',
+        line: 'Intelligent document platform built during a hackathon.',
+        live: 'https://docflow-steel-seven.vercel.app',
+      },
+      {
+        name: 'Yopem QR',
+        line: 'Open-source QR management platform: design, track and scan.',
+        live: 'https://qr.yopem.com',
+        code: 'https://github.com/youcisla/qr',
+      },
       { name: 'ParaHub', line: 'Veterinary parasite directory with a three-layer evidence model.' },
       { name: 'Alle Epstein Files', line: 'Investigative document explorer with a network graph, timeline and map.' },
-      { name: 'FitVision', line: 'Computer-vision fitness app.' },
-      { name: 'EcoPulse', line: 'Flood and drought environmental risk dashboard.' },
+      {
+        name: 'FitVision',
+        line: 'Computer-vision fitness app.',
+        live: 'https://fv-fit-vision.vercel.app',
+      },
+      {
+        name: 'EcoPulse',
+        line: 'Flood and drought environmental risk dashboard.',
+        live: 'https://ecoopulse.vercel.app',
+      },
     ],
   },
 ];
@@ -227,7 +257,7 @@ const experience = [
   {
     role: 'Systems Analyst — INSEAD',
     meta: 'Fontainebleau · Dec 2023 – Present',
-    body: 'Enterprise platform engineering and data integration on APOL (Symfony, SQL Server): domain features end to end, award and budget integrity, a funding dashboard and a paginated catalogue API. Rebuilt the multi-campus IT support platform (Next.js, Prisma, MySQL) and led the PeopleSoft to Salesforce data review.',
+    body: 'Enterprise platform engineering and data integration on APOL (Symfony, SQL Server): domain features end to end, award and budget integrity, a funding dashboard and a paginated catalogue API. Led the PeopleSoft to Salesforce data review and own the SQL Server schema changes each release depends on.',
   },
   {
     role: 'Independent AI & Automation Engineer',
