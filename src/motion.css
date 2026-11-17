@@ -32,11 +32,6 @@
   letter-spacing: 0.01em;
 }
 
-.reveal {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .astryx-card {
