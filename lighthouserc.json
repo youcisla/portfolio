@@ -8,7 +8,7 @@
         "http://localhost/work/agent-foundry/",
         "http://localhost/work/tradebot/"
       ],
-      "numberOfRuns": 1
+      "numberOfRuns": 3
     },
     "assert": {
       "assertions": {
