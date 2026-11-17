@@ -114,19 +114,19 @@ export const noirTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "#131315",
-    "--color-background-body": "#121212",
-    "--color-background-card": "#141416",
+    "--color-background-surface": "#0E181E",
+    "--color-background-body": "#0A1014",
+    "--color-background-card": "#101C23",
     "--color-background-popover": "light-dark(#1e1b15, #1d1b16)",
-    "--color-background-muted": "#1B1B1E",
-    "--color-accent": "light-dark(#e8a33d, #e8a33d)",
-    "--color-accent-muted": "light-dark(#623e00, #623e00)",
+    "--color-background-muted": "#14242C",
+    "--color-accent": "#02CCFE",
+    "--color-accent-muted": "#0A3D4A",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#ffffff0d, #ffffff0d)",
     "--color-overlay-pressed": "light-dark(#ffffff1a, #ffffff1a)",
-    "--color-text-primary": "#E8E6E3",
-    "--color-text-secondary": "#B9B3A6",
+    "--color-text-primary": "#F2FAFC",
+    "--color-text-secondary": "#A9C3CC",
     "--color-text-disabled": "light-dark(#565247, #565249)",
     "--color-text-accent": "light-dark(#f4b359, #f3b35a)",
     "--color-on-dark": "#ffffff",
@@ -156,8 +156,8 @@ export const noirTheme = {
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "#2A2A2E",
-    "--color-border-emphasized": "#3A3A40",
+    "--color-border": "#1E2F38",
+    "--color-border-emphasized": "#2C4551",
     "--color-skeleton": "light-dark(#565247, #565249)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",
@@ -197,10 +197,10 @@ export const noirTheme = {
     "--color-border-pink": "light-dark(#ffc0d7, #fc78b1)",
     "--color-icon-pink": "light-dark(#70003f, #fd92bd)",
     "--color-text-pink": "light-dark(#70003f, #ffa9ca)",
-    "--color-background-gray": "#1E1E1E",
-    "--color-border-gray": "#3A3A3A",
+    "--color-background-gray": "#10202A",
+    "--color-border-gray": "#2C4551",
     "--color-icon-gray": "light-dark(#474747, #9e9e9e)",
-    "--color-text-gray": "#CFC9BC",
+    "--color-text-gray": "#C9E6F0",
     "--radius-none": "0px",
     "--radius-inner": "0.375rem",
     "--radius-element": "0.625rem",
@@ -214,8 +214,7 @@ export const noirTheme = {
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
-    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
-    "--focus-outline-color": "light-dark(#e8a33d, #e8a33d)"
+    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -322,22 +321,22 @@ export const noirTheme = {
     },
     "item": {
       "selected": {
-        "--color-text-secondary": "light-dark(#B9B3A6, #B9B3A6)"
+        "--color-text-secondary": "light-dark(#A9C3CC, #A9C3CC)"
       }
     },
     "tree-list-item": {
       "selected": {
-        "--color-text-secondary": "light-dark(#B9B3A6, #B9B3A6)"
+        "--color-text-secondary": "light-dark(#A9C3CC, #A9C3CC)"
       }
     },
     "file-input": {
       "mode:dropzone": {
-        "--color-text-secondary": "light-dark(#B9B3A6, #B9B3A6)"
+        "--color-text-secondary": "light-dark(#A9C3CC, #A9C3CC)"
       }
     },
     "citation": {
       "variant:number": {
-        "--color-text-secondary": "light-dark(#B9B3A6, #B9B3A6)"
+        "--color-text-secondary": "light-dark(#A9C3CC, #A9C3CC)"
       }
     },
     "button": {
@@ -399,7 +398,7 @@ export const noirTheme = {
     },
     "segmented-control-item": {
       "base": {
-        "--color-text-secondary": "light-dark(#B9B3A6, #B9B3A6)"
+        "--color-text-secondary": "light-dark(#A9C3CC, #A9C3CC)"
       },
       "size:sm": {
         "height": "calc(var(--size-element-sm) - 8px)"

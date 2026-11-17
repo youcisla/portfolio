@@ -8,7 +8,7 @@ export const noirPaletteRefs = {
     dark: {5: '#12110d', 10: '#1d1b16', 35: '#565249', 65: '#a49f92', 100: '#ffffff'},
   },
   accent: {
-    light: {30: '#623e00', 75: '#e8a33d', 80: '#f4b359'},
-    dark: {30: '#623e00', 75: '#e8a33d', 80: '#f3b35a'},
+    light: {80: '#f4b359'},
+    dark: {80: '#f3b35a'},
   },
 };

@@ -14,63 +14,73 @@
       "source": "dial"
     },
     {
-      "thing": "--color-text-secondary",
-      "value": "#B9B3A6",
-      "source": "token"
-    },
-    {
-      "thing": "--color-background-surface",
-      "value": "#131315",
-      "source": "token"
-    },
-    {
-      "thing": "--color-background-card",
-      "value": "#141416",
-      "source": "token"
-    },
-    {
-      "thing": "--color-background-muted",
-      "value": "#1B1B1E",
-      "source": "token"
-    },
-    {
-      "thing": "--color-border",
-      "value": "#2A2A2E",
-      "source": "token"
-    },
-    {
-      "thing": "--color-border-emphasized",
-      "value": "#3A3A40",
-      "source": "token"
-    },
-    {
       "thing": "font",
       "value": "sans",
       "source": "dial"
     },
     {
       "thing": "--color-background-body",
-      "value": "#121212",
+      "value": "#0A1014",
+      "source": "token"
+    },
+    {
+      "thing": "--color-background-surface",
+      "value": "#0E181E",
+      "source": "token"
+    },
+    {
+      "thing": "--color-background-card",
+      "value": "#101C23",
+      "source": "token"
+    },
+    {
+      "thing": "--color-background-muted",
+      "value": "#14242C",
       "source": "token"
     },
     {
       "thing": "--color-text-primary",
-      "value": "#E8E6E3",
+      "value": "#F2FAFC",
+      "source": "token"
+    },
+    {
+      "thing": "--color-text-secondary",
+      "value": "#A9C3CC",
+      "source": "token"
+    },
+    {
+      "thing": "--color-accent",
+      "value": "#02CCFE",
+      "source": "token"
+    },
+    {
+      "thing": "--color-accent-muted",
+      "value": "#0A3D4A",
+      "source": "token"
+    },
+    {
+      "thing": "--color-border",
+      "value": "#1E2F38",
+      "source": "token"
+    },
+    {
+      "thing": "--color-border-emphasized",
+      "value": "#2C4551",
       "source": "token"
     },
     {
       "thing": "--color-background-gray",
-      "value": "#1E1E1E",
+      "value": "#10202A",
       "source": "token"
     },
     {
       "thing": "--color-text-gray",
-      "value": "#CFC9BC",
+      "value": "#C9E6F0",
       "source": "token"
     },
     {
       "thing": "--color-border-gray",
-      "value": "#3A3A3A",
+      "value": "#2C4551",
       "source": "token"
     }
   ],
