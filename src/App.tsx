@@ -63,10 +63,10 @@ const work: Project[] = [
   {
     name: 'Agent Foundry',
     kicker: 'Open source · MIT · npm @youcisla/agent-foundry',
-    body: 'A runtime that keeps AI coding agents on task: plan, execute, verify. Thirty-one original skills, three agent roles and three runnable quality gates, installed from one Python package.',
+    body: 'A runtime that keeps AI coding agents on task: plan, execute, verify. Forty-one original skills, three agent roles and a runnable quality-gate script, installed from one Python package.',
     tags: ['Python', 'npm', 'Claude Code', 'MCP'],
     media: { kind: 'image', src: '/shots/agents.webp', width: 1440, height: 900 },
-    proof: { value: '31', label: 'skills, 3 agent roles, 3 quality gates' },
+    proof: { value: '41', label: 'original skills, 3 agent roles' },
     live: 'https://youcisla-agents.vercel.app',
     code: 'https://github.com/youcisla/Agent-Foundry',
   },
@@ -247,10 +247,10 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
 ];
 
 const stats: Array<[string, string]> = [
-  ['8+', 'n8n workflows publishing AI video and music on a schedule'],
+  ['8', 'n8n workflows in the FFPmeg stack, run on a schedule'],
   ['3,271', 'trading positions measured before any order was allowed'],
   ['7.8 GB', 'of NYC taxi parquet reconciled across legacy and modern schemas'],
-  ['31', 'original skills in Agent Foundry, behind 3 quality gates'],
+  ['41', 'original skills in Agent Foundry, across 3 agent roles'],
 ];
 
 const experience = [
