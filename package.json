@@ -18,11 +18,6 @@
   "author": "Youcef Chehboub",
   "license": "MIT",
   "dependencies": {
-    "@astryxdesign/cli": "^0.7.16",
-    "@astryxdesign/core": "^0.7.16",
-    "@astryxdesign/theme-neutral": "^0.7.16",
-    "@heroicons/react": "^2.2.0",
-    "@stylexjs/stylex": "^0.19.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
     "react": "^19.3.1",

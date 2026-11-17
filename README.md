@@ -6,15 +6,16 @@ Live: https://youcef-chehboub.vercel.app
 
 ## Stack
 
-React 19, Vite, Astryx components, a custom `noir` theme, server-side render to static HTML, hydration on the client. Deployed on Vercel from this repository.
+React 19, Vite, and the Apple design system implemented in `src/apple.css`: light/dark tiles, Action Blue, SF-style type, pill CTAs. Server-side render to static HTML, hydration on the client, deployed on Vercel from this repository.
 
 ## Structure
 
 - `src/App.tsx` — home page content: work index, experience, skills.
 - `src/CasePage.tsx` — case studies at `/work/sentio/`, `/work/agent-foundry/`, `/work/tradebot/`.
-- `src/Root.tsx` — path router shared by the server render and the client.
+- `src/Root.tsx` — path router, analytics and Speed Insights.
+- `src/apple.css` — the design system tokens and components.
+- `src/data/claims.json` — every metric shown on the site.
 - `scripts/prerender.mjs` — renders every route to `dist/<route>/index.html` and writes the sitemap.
-- `src/themes/noir` — the theme tokens and CSS.
 - `tests/e2e` — Playwright smoke and axe checks for every route.
 
 ## Commands
