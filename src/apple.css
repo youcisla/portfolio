@@ -151,6 +151,7 @@ button:focus-visible {
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 
@@ -174,6 +175,9 @@ button:focus-visible {
   color: var(--ink);
   font-size: 14px;
   letter-spacing: -0.224px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
 }
 
 .subnav .nav-links .btn--utility {
