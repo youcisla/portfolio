@@ -9,7 +9,7 @@ export function Root({ path }: { path: string }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <main id="main" className="page">
+        <main id="main">
           <CasePage slug={match[1]} />
         </main>
       </>

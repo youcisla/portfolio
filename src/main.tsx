@@ -1,18 +1,12 @@
-import '@astryxdesign/core/reset.css';
-import '@astryxdesign/core/astryx.css';
-import './motion.css';
+import './apple.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { Theme } from '@astryxdesign/core/theme';
-import { themes } from '../astryx-themes.js';
 import { Root } from './Root';
 
 const container = document.getElementById('root') as HTMLElement;
 const tree = (
   <StrictMode>
-    <Theme theme={themes.noir}>
-      <Root path={window.location.pathname} />
-    </Theme>
+    <Root path={window.location.pathname} />
   </StrictMode>
 );
 

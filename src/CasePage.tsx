@@ -1,14 +1,3 @@
-import type { CSSProperties } from 'react';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Link } from '@astryxdesign/core/Link';
-import { Badge } from '@astryxdesign/core/Badge';
-import { Divider } from '@astryxdesign/core/Divider';
-
-const shell: CSSProperties = { maxWidth: 820, marginInline: 'auto', width: '100%' };
-
 type CaseStudy = {
   slug: string;
   name: string;
@@ -29,7 +18,7 @@ const cases: CaseStudy[] = [
     summary:
       'Two people in conflict each write their side privately. Specialised agents turn both accounts into one shared write-up.',
     sections: [
-      ['Problem', 'A fair shared summary was needed without exposing either person\'s raw notes.'],
+      ['Problem', "A fair shared summary was needed without exposing either person's raw notes."],
       ['Constraint', 'Privacy had to hold at the database, not in the interface, and crisis language had to be caught before any generation ran.'],
       ['Decision', 'Row-level security per participant, a synthesis as the only content that crosses, and a pre-generation crisis check that short-circuits the pipeline.'],
       ['Result', 'Raw notes stay unreadable to the other participant; only the approved reading is shared.'],
@@ -86,81 +75,89 @@ export function CasePage({ slug }: { slug: string }) {
   const study = findCase(slug);
   if (!study) {
     return (
-      <VStack gap={4} style={shell}>
-        <Heading level={1}>Not found</Heading>
-        <Link href="/" isStandalone>
-          Back to the portfolio
-        </Link>
-      </VStack>
+      <section className="tile tile--light">
+        <div className="wrap">
+          <h1 className="display-lg">Not found</h1>
+          <p>
+            <a href="/">Back to the portfolio</a>
+          </p>
+        </div>
+      </section>
     );
   }
   return (
-    <VStack gap={8} style={shell}>
-      <HStack gap={4} vAlign="center" wrap="wrap" justify="between">
-        <Link href="/" isStandalone>
+    <>
+      <nav className="global-nav" aria-label="Primary">
+        <a className="brand" href="/">
           Youcef Chehboub
-        </Link>
-        <Link href="/#work" isStandalone>
-          All work
-        </Link>
-      </HStack>
-      <VStack gap={3}>
-        <Badge label={study.kicker} variant="gray" />
-        <Heading level={1} type="display-2" textWrap="balance">
-          {study.name}
-        </Heading>
-        <Text type="large" color="secondary">
-          {study.summary}
-        </Text>
-        {study.live || study.code ? (
-          <HStack gap={4} wrap="wrap">
-            {study.live ? (
-              <Link href={study.live} isExternalLink isStandalone>
-                Open live
-              </Link>
-            ) : null}
-            {study.code ? (
-              <Link href={study.code} isExternalLink isStandalone>
-                Read the code
-              </Link>
-            ) : null}
-          </HStack>
-        ) : null}
-      </VStack>
-      <Divider />
-      <VStack gap={5}>
-        {study.sections.map(([term, detail]) => (
-          <VStack key={term} gap={1}>
-            <Text type="code" color="secondary">
-              {term}
-            </Text>
-            <Text type="body">{detail}</Text>
-          </VStack>
-        ))}
-      </VStack>
-      <Divider />
-      <VStack gap={4}>
-        <VStack gap={1}>
-          <Text type="code" color="secondary">
-            Limits
-          </Text>
-          <Text type="body" color="secondary">
+        </a>
+        <div className="nav-links">
+          <a href="/#work">All work</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#skills">Skills</a>
+          <a href="mailto:chehbouby@gmail.com">Contact</a>
+        </div>
+      </nav>
+
+      <section className="tile tile--light">
+        <div className="wrap">
+          <div className="case-header">
+            <a href="/">← Back to the portfolio</a>
+            <a href="/#work">All work</a>
+          </div>
+          <div className="stack" style={{ alignItems: 'flex-start', textAlign: 'left' }}>
+            <p className="caption muted">{study.kicker}</p>
+            <h1 className="display-lg">{study.name}</h1>
+            <p className="lead">{study.summary}</p>
+            <div className="actions" style={{ justifyContent: 'flex-start' }}>
+              {study.live ? (
+                <a className="btn btn--primary" href={study.live} target="_blank" rel="noreferrer">
+                  Open live
+                </a>
+              ) : null}
+              {study.code ? (
+                <a className="btn btn--secondary" href={study.code} target="_blank" rel="noreferrer">
+                  Read the code
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="tile tile--parchment">
+        <div className="wrap">
+          <dl>
+            {study.sections.map(([term, detail]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="tile tile--dark">
+        <div className="wrap">
+          <h2 className="display-lg">Limits</h2>
+          <p className="lead" style={{ marginTop: 17 }}>
             {study.limits}
-          </Text>
-        </VStack>
-        <VStack gap={1}>
-          <Text type="code" color="secondary">
-            Reproduce
-          </Text>
-          <Text type="body" color="secondary">
-            {study.reproduce}
-          </Text>
-        </VStack>
-      </VStack>
-      <Divider />
-      <Link href="/" isStandalone>
-        Back to the portfolio
-      </Link>
-    </VStack>
+          </p>
+          <dl style={{ marginTop: 32 }}>
+            <dt>Reproduce</dt>
+            <dd>{study.reproduce}</dd>
+          </dl>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <div className="wrap">
+          <p className="heading">Youcef Chehboub</p>
+          <a href="/">Back to the portfolio</a>
+          <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
+        </div>
+      </footer>
+    </>
   );
 }
