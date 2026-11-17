@@ -15,9 +15,15 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run claims:regen
       - run: npm run claims:verify
+      - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,429 './dist/**/*.html' './README.md'
+          fail: true
       - name: Lighthouse budgets
         env:
           CHROME_FLAGS: --no-sandbox

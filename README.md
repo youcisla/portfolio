@@ -30,7 +30,7 @@ npm run lighthouse # Lighthouse budgets on dist
 
 ## CI
 
-`.github/workflows/ci.yml` runs install, build, Playwright with axe, and Lighthouse on every pull request and on pushes to `portfolio` and `main`.
+`.github/workflows/ci.yml` runs claims regeneration and verification, strict TypeScript, build, Playwright with axe plus link/CV/prerender-parity checks, lychee link checking, and Lighthouse on every pull request and on pushes to `portfolio` and `main`. `.github/workflows/monthly.yml` reruns the claims and link checks monthly and opens an issue on drift.
 
 Budget: performance >= 0.85 mobile, accessibility / best-practices / SEO at 1.00. The build fails when a route drops below budget or violates a WCAG 2.2 AA rule.
 

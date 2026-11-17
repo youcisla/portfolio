@@ -11,7 +11,8 @@
     "test:e2e": "playwright test",
     "lighthouse": "lhci autorun --config=lighthouserc.json",
     "claims:regen": "node scripts/regenerate-claims.mjs",
-    "claims:verify": "node scripts/verify-claims.mjs"
+    "claims:verify": "node scripts/verify-claims.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "Youcef Chehboub",
