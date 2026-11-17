@@ -2,6 +2,10 @@
 
 Portfolio for Youcef Chehboub, built to the Apple design system in `src/apple.css`.
 
+## Prerequisites
+
+Node 22. `npx playwright install --with-deps chromium` before `test:e2e`; Chrome before `lighthouse`. `claims:regen` needs network access to `raw.githubusercontent.com`. Regenerate before verifying: `claims:verify` compares the committed ledger against `src/data/claims.generated.json`.
+
 ## Commands
 
 ```
@@ -20,6 +24,6 @@ npm run claims:verify
 - Every number shown on the site comes from `src/data/claims.json`. Never type a metric into a component. Update the ledger and run `claims:regen` + `claims:verify`.
 - A claim with no artifact gets `status: unverified_*` and its method recorded.
 - Keep CI green: claims, typecheck, build, Playwright/axe, lychee, Lighthouse.
-- Content lives in `src/App.tsx` (home), `src/CasePage.tsx` (case studies), `src/Root.tsx` (routing, analytics). Prerendering is `scripts/prerender.mjs`.
+- Content lives in `src/App.tsx` (home), `src/CasePage.tsx` (case studies), `src/Root.tsx` (routing, analytics). Project records are shared from `src/data/projects.ts`; contact details and ledger access from `src/data/site.ts`. Routes come from `scripts/routes.mjs` (prerender and E2E); `lighthouserc.json` repeats them because LHCI cannot import a module.
 - Do not add a dependency for something CSS or the platform already does.
 - Respect `prefers-reduced-motion`; keep WCAG 2.2 AA at zero axe violations.

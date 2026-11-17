@@ -1,0 +1,61 @@
+{
+  "generated_at": "2026-11-17T22:41:12.387Z",
+  "metrics": {
+    "af_skills": {
+      "value": 41,
+      "measured_at": "2026-11-17"
+    },
+    "af_agents": {
+      "value": 3,
+      "measured_at": "2026-11-17"
+    },
+    "af_gates": {
+      "value": 20,
+      "measured_at": "2026-11-17"
+    },
+    "af_routing_top1": {
+      "value": 0.858407,
+      "measured_at": "2026-11-17"
+    },
+    "af_routing_top3": {
+      "value": 0.99115,
+      "measured_at": "2026-11-17"
+    },
+    "af_routing_cases": {
+      "value": 113,
+      "measured_at": "2026-11-17"
+    },
+    "af_routing_dev": {
+      "value": 82,
+      "measured_at": "2026-11-17"
+    },
+    "af_routing_holdout": {
+      "value": 31,
+      "measured_at": "2026-11-17"
+    },
+    "tradebot_positions": {
+      "value": 1074,
+      "measured_at": "2026-09-13"
+    },
+    "tradebot_win_rate": {
+      "value": 0.3864,
+      "measured_at": "2026-09-13"
+    },
+    "tradebot_avg_r": {
+      "value": -0.4868,
+      "measured_at": "2026-09-13"
+    },
+    "tradebot_profit_factor": {
+      "value": 0.4183,
+      "measured_at": "2026-09-13"
+    },
+    "tradebot_holdout_positions": {
+      "value": 217,
+      "measured_at": "2026-09-13"
+    },
+    "nyc_parquet_gb": {
+      "value": 7.8,
+      "measured_at": "2026-11-17"
+    }
+  }
+}

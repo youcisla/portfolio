@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Portfolio for Youcef Chehboub: AI and automation engineer.",
   "private": true,
+  "engines": { "node": ">=22" },
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -1,8 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { render } from '../dist-ssr/entry-server.js';
+import { ROUTES } from './routes.mjs';
 
 const BASE = 'https://youcef-chehboub.vercel.app';
-const routes = ['/', '/work/sentio/', '/work/agent-foundry/', '/work/tradebot/'];
+const routes = ROUTES;
 const template = readFileSync('dist/index.html', 'utf8');
 
 if (!template.includes('<!--app-html-->')) {

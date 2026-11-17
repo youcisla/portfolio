@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { ROUTES } from '../../scripts/routes.mjs';
 
-const routes = ['/', '/work/sentio/', '/work/agent-foundry/', '/work/tradebot/'];
+const routes = ROUTES;
 
 for (const route of routes) {
   test(`${route} renders, has landmarks, passes axe`, async ({ page }) => {

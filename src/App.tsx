@@ -1,102 +1,12 @@
-import claims from './data/claims.json';
-
-const m = claims.metrics;
-const pct = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
-
 import { track } from '@vercel/analytics';
-
-const EMAIL = 'chehbouby@gmail.com';
-const GITHUB = 'https://github.com/youcisla';
-const LINKEDIN = 'https://linkedin.com/in/youcisla';
-const CV = '/youcef-chehboub-cv.pdf';
-
-type Project = {
-  name: string;
-  kicker: string;
-  body: string;
-  tags: string[];
-  caseSlug?: string;
-  live?: string;
-  code?: string;
-  image?: string;
-  metric?: { value: string; label: string };
-  workflows?: string[];
-};
-
-const work: Project[] = [
-  {
-    name: 'Sentio',
-    kicker: 'Multi-agent product',
-    body: 'Two people each write their side privately. Specialised agents turn both accounts into one shared write-up. Raw notes stay unreadable at the database layer.',
-    tags: ['React 19', 'Supabase', 'DeepSeek'],
-    caseSlug: 'sentio',
-    live: 'https://sentiio.vercel.app',
-    image: '/shots/sentio.webp',
-  },
-  {
-    name: 'Agent Foundry',
-    kicker: 'Open source runtime',
-    body: `A runtime that keeps AI coding agents on task: ${m.af_skills.value} original skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} verification gates.`,
-    tags: ['Python', 'npm', 'MCP'],
-    caseSlug: 'agent-foundry',
-    live: 'https://youcisla-agents.vercel.app',
-    code: 'https://github.com/youcisla/Agent-Foundry',
-    image: '/shots/agents.webp',
-  },
-  {
-    name: 'Content automation',
-    kicker: 'Private n8n stack',
-    body: 'Eight workflows that generate and republish AI video and music, with rendering, captions and scheduled publishing.',
-    tags: ['n8n', 'Sora 2', 'Veo 3', 'Suno'],
-    workflows: ['StorySeries', 'YouTube repost', 'Sora 2', 'Veo 3 long video', 'Suno music', 'Telegram bot', 'Evolution video', 'Practice'],
-  },
-  {
-    name: 'DataLake Météo',
-    kicker: 'Data engineering',
-    body: 'Météo-France archives and Open-Meteo live feeds land in a medallion lakehouse on HDFS, orchestrated with Airflow and streamed through Kafka and Spark.',
-    tags: ['Spark', 'Kafka', 'Airflow'],
-    live: 'https://meteo-fr-dt.vercel.app',
-    code: 'https://github.com/youcisla/DataLakeHouse',
-    image: '/shots/meteo.webp',
-  },
-  {
-    name: 'TradeBot',
-    kicker: 'The negative result',
-    body: `A trading system measured until it proved itself wrong: ${m.tradebot_positions.value.toLocaleString('en-US')} positions in the committed run, ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value.toFixed(2)}R average.`,
-    tags: ['Python', 'MetaTrader 5', 'LSTM'],
-    caseSlug: 'tradebot',
-    live: 'https://trade-bot-youcefs-projects-0ea59449.vercel.app',
-    code: 'https://github.com/youcisla/TradeBot',
-    metric: { value: `${m.tradebot_avg_r.value.toFixed(2)}R`, label: `average across ${m.tradebot_positions.value.toLocaleString('en-US')} committed positions` },
-  },
-];
-
-const moreWork: Array<{ name: string; line: string; live?: string; code?: string }> = [
-  { name: 'NYC Taxi × Météo', line: '7.8 GB of TLC parquet reconciled across legacy and modern schemas.', live: 'https://nyc-taxi-xi.vercel.app', code: 'https://github.com/youcisla/DataLakeNYCtaxi' },
-  { name: 'DataLake · Green Taxi', line: '29M trips through Spark on a real cluster.', live: 'https://data-lake-module.vercel.app', code: 'https://github.com/youcisla/DataLakeModule' },
-  { name: 'Kafka Weather Streaming', line: 'Open-Meteo to Kafka to Spark Structured Streaming.', live: 'https://kafka-weather-streaming.vercel.app', code: 'https://github.com/youcisla/Kafka' },
-  { name: 'Big Data platform', line: 'Medallion lake over 5 GB+ of market and news data.', code: 'https://github.com/youcisla/BigDataProject' },
-  { name: 'Rust ETL', line: 'Air-traffic ETL and reporting in Rust.', code: 'https://github.com/youcisla/RustProject' },
-  { name: 'Chicago Crimes', line: 'Chicago crime data in pandas, then Spark.', live: 'https://chicagocrimes.vercel.app', code: 'https://github.com/youcisla/ChicagoCrimes' },
-  { name: 'NYC Crime in Parks', line: 'NYPD open data, SARIMAX forecast and an Astryx dashboard.', live: 'https://nyc-crimes.vercel.app', code: 'https://github.com/youcisla/NYC-Crime' },
-  { name: 'Chapter Zero Studio', line: 'JSON chapters to finished narrated video.', live: 'https://youtube-book-vids.vercel.app', code: 'https://github.com/youcisla/YoutubeVids' },
-  { name: 'Zero-Trust Trader', line: 'Autonomous trading research where the AI has no authority to act.', code: 'https://github.com/youcisla/Zero-Trust-Trader' },
-  { name: 'UMMG', line: 'One OpenAI-compatible endpoint with shared persistent memory.', code: 'https://github.com/youcisla/UMMG' },
-  { name: 'DiaPredict', line: 'Five ML tasks answering one clinical question.', live: 'https://diiapredict.vercel.app' },
-  { name: 'Verdictum', line: 'Case-based conflict resolution.', live: 'https://verdictum.vercel.app' },
-  { name: 'Data Validator', line: 'Universal data comparison with run history.', live: 'https://data-validator-pi.vercel.app/validator' },
-  { name: 'DocFlow', line: 'Intelligent document platform from a hackathon.', live: 'https://docflow-steel-seven.vercel.app' },
-  { name: 'Yopem QR', line: 'Open-source QR management platform.', live: 'https://qr.yopem.com', code: 'https://github.com/youcisla/qr' },
-  { name: 'ParaHub', line: 'Veterinary parasite directory with a three-layer evidence model.' },
-  { name: 'FitVision', line: 'Computer-vision fitness app.', live: 'https://fv-fit-vision.vercel.app' },
-  { name: 'EcoPulse', line: 'Flood and drought environmental risk dashboard.', live: 'https://ecoopulse.vercel.app' },
-];
+import { CV, EMAIL, GITHUB, LINKEDIN, m, pct } from './data/site';
+import { moreWork, work, type Project } from './data/projects';
 
 const stats: Array<[string, string]> = [
-  [String(m.n8n_workflows.value), 'n8n workflows in a private content stack, run on a schedule'],
-  [m.tradebot_positions.value.toLocaleString('en-US'), 'positions in the committed measurement run before any order was allowed'],
+  [pct(m.af_routing_top1.value), `routing top-1 across ${m.af_routing_cases.value} evaluation cases`],
+  [String(m.af_skills.value), `original skills and ${m.af_gates.value} gates in Agent Foundry`],
   [`${m.nyc_parquet_gb.value} GB`, 'of NYC taxi parquet reconciled across legacy and modern schemas'],
-  [String(m.af_skills.value), `original skills in Agent Foundry, across ${m.af_agents.value} agent roles`],
+  [m.datalake_gold_rows.value.toLocaleString('en-US'), 'rows aggregated in the DataLake Gold layer'],
 ];
 
 const experience = [

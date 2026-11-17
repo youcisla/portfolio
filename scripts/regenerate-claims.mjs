@@ -31,6 +31,8 @@ const routing = await json(`${RAW}/Agent-Foundry/main/evals/routing/baseline.jso
 metrics.af_routing_top1 = { value: routing.metrics.all.top1_rate, measured_at: today };
 metrics.af_routing_top3 = { value: routing.metrics.all.top3_rate, measured_at: today };
 metrics.af_routing_cases = { value: routing.corpus.cases, measured_at: today };
+metrics.af_routing_dev = { value: routing.corpus.splits.dev, measured_at: today };
+metrics.af_routing_holdout = { value: routing.corpus.splits.holdout, measured_at: today };
 
 const measurement = await json(`${RAW}/TradeBot/main/state/measurement.json`);
 const measuredAt = measurement.generated_at.slice(0, 10);

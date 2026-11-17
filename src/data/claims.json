@@ -135,6 +135,24 @@
       "measured_at": "2026-09-13",
       "max_age_days": 180,
       "status": "verified"
+    },
+    "af_routing_dev": {
+      "value": 82,
+      "unit": "cases",
+      "source": "github:youcisla/Agent-Foundry#evals/routing/baseline.json",
+      "method": "corpus.splits.dev",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_routing_holdout": {
+      "value": 31,
+      "unit": "cases",
+      "source": "github:youcisla/Agent-Foundry#evals/routing/baseline.json",
+      "method": "corpus.splits.holdout",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
     }
   }
 }
