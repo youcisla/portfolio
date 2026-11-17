@@ -101,9 +101,113 @@ const work: Project[] = [
   },
 ];
 
-const moreWork = [
-  ['INSEAD IT Support Hub', 'Multi-campus support platform rebuilt end to end: schema cut from 7 tables to 4, unified user model, real-time queues.'],
-  ['APOL Graph', 'A repository turned into a navigable graph of its own structure.'],
+type MoreItem = { name: string; line: string; code?: string; live?: string };
+
+const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
+  {
+    label: 'Data & big data',
+    items: [
+      {
+        name: 'NYC Taxi × Météo',
+        line: '~7.8 GB of TLC parquet reconciled across legacy and modern schemas, then aggregated in Spark.',
+        live: 'https://nyc-taxi-xi.vercel.app',
+        code: 'https://github.com/youcisla/DataLakeNYCtaxi',
+      },
+      {
+        name: 'DataLake · Green Taxi',
+        line: '~29M trips through Spark on a real cluster, with an interactive NYC map.',
+        live: 'https://data-lake-module.vercel.app',
+        code: 'https://github.com/youcisla/DataLakeModule',
+      },
+      {
+        name: 'Kafka Weather Streaming',
+        line: 'Open-Meteo to Kafka to Spark Structured Streaming, with sliding-window alerts.',
+        live: 'https://kafka-pearl.vercel.app',
+        code: 'https://github.com/youcisla/Kafka',
+      },
+      {
+        name: 'Big Data platform',
+        line: 'Medallion lake over 5 GB+ of market and news data, monitored with Grafana and Prometheus.',
+        code: 'https://github.com/youcisla/BigDataProject',
+      },
+      {
+        name: 'Rust ETL',
+        line: 'Air-traffic ETL and reporting in Rust for a simulated Aéroports de Paris mission.',
+        code: 'https://github.com/youcisla/RustProject',
+      },
+      {
+        name: 'Chicago Crimes',
+        line: 'Chicago crime data in pandas, then rewritten for Spark.',
+        live: 'https://chicagocrimes.vercel.app',
+        code: 'https://github.com/youcisla/ChicagoCrimes',
+      },
+    ],
+  },
+  {
+    label: 'Automation & content',
+    items: [
+      {
+        name: 'ContentFactory',
+        line: 'Automated educational video pipeline: 9:16 Shorts and 16:9 long-form, with 3D animatics and JSON-driven shots.',
+        code: 'https://github.com/youcisla/ContentFactory',
+      },
+      {
+        name: 'Chapter Zero Studio',
+        line: 'JSON chapter files to finished narrated video: TTS, captions, thumbnails and render.',
+        live: 'https://youtube-vids-rho.vercel.app',
+        code: 'https://github.com/youcisla/YoutubeVids',
+      },
+      { name: 'AutoMusic', line: 'Music video generation driven by n8n workflows and verification scripts.' },
+      { name: 'YouTube automation', line: 'n8n workflow plus a worker server for scheduled publishing.' },
+      { name: 'Sora 2 workflows', line: 'Sora 2 generation workflows, credentials setup and docs.' },
+      { name: 'FFPmeg n8n', line: 'Dockerized n8n instance with eight workflows and a backup routine.' },
+    ],
+  },
+  {
+    label: 'AI systems',
+    items: [
+      {
+        name: 'Zero-Trust Trader',
+        line: 'Autonomous trading research where the AI has no authority to act.',
+        code: 'https://github.com/youcisla/Zero-Trust-Trader',
+      },
+      {
+        name: 'TradeBot',
+        line: 'Agentic MT5 system, rebuilt measurement-first after the first stage failed.',
+        live: 'https://trade-bot-ki33.vercel.app',
+        code: 'https://github.com/youcisla/TradeBot',
+      },
+      {
+        name: 'UMMG',
+        line: 'One OpenAI-compatible endpoint giving several model providers a shared persistent memory.',
+        code: 'https://github.com/youcisla/UMMG',
+      },
+      {
+        name: 'LiveInsta',
+        line: 'Live-stream simulator: Whisper transcribes your voice, GPT-4o writes in-language comments.',
+        code: 'https://github.com/youcisla/liveInsta',
+      },
+      {
+        name: 'APOL Graph',
+        line: 'A repository turned into a navigable graph of its own structure.',
+        live: 'https://apo-lgraph.vercel.app',
+        code: 'https://github.com/youcisla/APOLgraph',
+      },
+    ],
+  },
+  {
+    label: 'Products',
+    items: [
+      { name: 'INSEAD IT Support Hub', line: 'Multi-campus support platform rebuilt end to end: schema cut from 7 tables to 4, real-time queues.' },
+      { name: 'Verdictum', line: 'Case-based conflict resolution: create a case, invite the other side, read the verdict.' },
+      { name: 'ApolSch', line: 'Full interface redesign of the INSEAD APOL platform.' },
+      { name: 'Data Validator', line: 'Universal data comparison with run history.' },
+      { name: 'ParaHub', line: 'Veterinary parasite directory with a three-layer evidence model.' },
+      { name: 'Alle Epstein Files', line: 'Investigative document explorer with a network graph, timeline and map.' },
+      { name: 'FitVision', line: 'Computer-vision fitness app.' },
+      { name: 'EcoPulse', line: 'Flood and drought environmental risk dashboard.' },
+    ],
+  },
 ];
 
 const stats: Array<[string, string]> = [
@@ -319,16 +423,35 @@ export function App() {
             <Text type="code" color="secondary">
               02 — More work
             </Text>
-            <VStack gap={3}>
-              {moreWork.map(([name, line]) => (
-                <VStack key={name} gap={1}>
-                  <Heading level={3}>{name}</Heading>
-                  <Text type="body" color="secondary">
-                    {line}
-                  </Text>
+            <Grid columns={{ minWidth: 300, max: 2 }} gap={6} align="start">
+              {moreGroups.map(group => (
+                <VStack key={group.label} gap={3}>
+                  <Text type="label">{group.label}</Text>
+                  <VStack gap={3}>
+                    {group.items.map(item => (
+                      <VStack key={item.name} gap={0.5}>
+                        <Heading level={4}>{item.name}</Heading>
+                        <Text type="supporting">{item.line}</Text>
+                        {item.code || item.live ? (
+                          <HStack gap={3}>
+                            {item.live ? (
+                              <Link href={item.live} isExternalLink isStandalone>
+                                Live
+                              </Link>
+                            ) : null}
+                            {item.code ? (
+                              <Link href={item.code} isExternalLink isStandalone>
+                                Code
+                              </Link>
+                            ) : null}
+                          </HStack>
+                        ) : null}
+                      </VStack>
+                    ))}
+                  </VStack>
                 </VStack>
               ))}
-            </VStack>
+            </Grid>
           </VStack>
         </section>
 
