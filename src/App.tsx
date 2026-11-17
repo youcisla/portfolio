@@ -276,9 +276,11 @@ const skills: Array<[string, string]> = [
 
 function Shot({ src, alt, width, height }: { src: string; alt: string; width: number; height: number }) {
   return (
-    <AspectRatio ratio={16 / 10}>
-      <img src={src} alt={alt} width={width} height={height} style={frame} loading="lazy" decoding="async" />
-    </AspectRatio>
+    <figure className="shot">
+      <AspectRatio ratio={16 / 10}>
+        <img src={src} alt={alt} width={width} height={height} style={frame} loading="lazy" decoding="async" />
+      </AspectRatio>
+    </figure>
   );
 }
 

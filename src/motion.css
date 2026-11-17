@@ -1,10 +1,29 @@
 @keyframes fade-up {
-  from { transform: translateY(14px); }
+  from { transform: translateY(18px); }
   to { transform: none; }
 }
 
+@keyframes hero-rise {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+h1 {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
 .reveal {
-  animation: fade-up 0.45s ease both;
+  animation: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @supports (animation-timeline: view()) {
@@ -33,10 +52,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  h1,
   .reveal,
   .astryx-card {
     animation: none;
     transition: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 
   .astryx-card:hover {
@@ -98,4 +123,26 @@ section[id] {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+.shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-page);
+}
+
+.shot img {
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.astryx-card:hover .shot img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot img,
+  .astryx-card:hover .shot img {
+    transition: none;
+    transform: none;
+  }
 }
