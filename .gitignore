@@ -7,4 +7,5 @@ _work/
 .claude/
 *.log
 .DS_Store
-dist-ssr/
+test-results/
+playwright-report/

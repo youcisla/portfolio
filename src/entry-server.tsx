@@ -1,12 +1,12 @@
 import { renderToString } from 'react-dom/server';
 import { Theme } from '@astryxdesign/core/theme';
 import { themes } from '../astryx-themes.js';
-import { App } from './App';
+import { Root } from './Root';
 
-export function render(): string {
+export function render(path = '/'): string {
   return renderToString(
     <Theme theme={themes.noir}>
-      <App />
+      <Root path={path} />
     </Theme>,
   );
 }

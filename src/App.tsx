@@ -38,6 +38,7 @@ type Project = {
   body: string;
   tags: string[];
   media: Media;
+  caseSlug?: string;
   proof?: { value: string; label: string };
   decision?: Array<[string, string]>;
   live?: string;
@@ -51,6 +52,7 @@ const work: Project[] = [
     body: 'Two people each write their side privately. Specialised agents — advocates, psychological analysis, common ground, jury, judge — turn both accounts into one shared write-up. Raw notes are unreadable to the other person at the database layer. Crisis language is caught before generation runs.',
     tags: ['React 19', 'Supabase', 'DeepSeek', 'Deno Edge Functions'],
     media: { kind: 'image', src: '/shots/sentio.webp', width: 1280, height: 800 },
+    caseSlug: 'sentio',
     proof: { value: '0', label: 'raw notes that reach the other person' },
     decision: [
       ['Problem', 'Two people in conflict needed one fair shared summary without exposing private notes.'],
@@ -66,6 +68,7 @@ const work: Project[] = [
     body: 'A runtime that keeps AI coding agents on task: plan, execute, verify. Forty-one original skills, three agent roles and twenty verification gates, installed from one Python package.',
     tags: ['Python', 'npm', 'Claude Code', 'MCP'],
     media: { kind: 'image', src: '/shots/agents.webp', width: 1440, height: 900 },
+    caseSlug: 'agent-foundry',
     proof: { value: '41', label: 'original skills, 3 agents, 20 gates' },
     live: 'https://youcisla-agents.vercel.app',
     code: 'https://github.com/youcisla/Agent-Foundry',
@@ -97,6 +100,7 @@ const work: Project[] = [
     body: 'A trading system measured until it proved itself wrong: 1,074 positions in the committed run, 38.6% win rate, -0.49R average. The negative result became the rule that nothing ships without a measured edge.',
     tags: ['Python', 'MetaTrader 5', 'LSTM', 'LightGBM'],
     media: { kind: 'metric', value: '-0.49R', label: 'average result across 1,074 committed positions' },
+    caseSlug: 'tradebot',
     proof: { value: '38.6%', label: 'win rate in the committed run' },
     live: 'https://trade-bot-ki33.vercel.app',
     code: 'https://github.com/youcisla/TradeBot',
@@ -348,8 +352,13 @@ function WorkCard({ project }: { project: Project }) {
             <Badge key={tag} label={tag} variant="gray" />
           ))}
         </HStack>
-        {project.live || project.code ? (
+        {project.live || project.code || project.caseSlug ? (
           <HStack gap={4} wrap="wrap">
+            {project.caseSlug ? (
+              <Link href={`/work/${project.caseSlug}/`} isStandalone>
+                Case study
+              </Link>
+            ) : null}
             {project.live ? (
               <Link href={project.live} isExternalLink isStandalone>
                 Live demo

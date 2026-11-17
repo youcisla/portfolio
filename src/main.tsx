@@ -5,13 +5,13 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Theme } from '@astryxdesign/core/theme';
 import { themes } from '../astryx-themes.js';
-import { App } from './App';
+import { Root } from './Root';
 
 const container = document.getElementById('root') as HTMLElement;
 const tree = (
   <StrictMode>
     <Theme theme={themes.noir}>
-      <App />
+      <Root path={window.location.pathname} />
     </Theme>
   </StrictMode>
 );

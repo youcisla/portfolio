@@ -1,17 +1,19 @@
 {
   "name": "portfolio",
   "version": "1.0.0",
-  "description": "",
+  "description": "Portfolio for Youcef Chehboub: AI and automation engineer.",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "lighthouse": "lhci autorun --config=lighthouserc.json"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Youcef Chehboub",
+  "license": "MIT",
   "dependencies": {
     "@astryxdesign/cli": "^0.7.16",
     "@astryxdesign/core": "^0.7.16",
@@ -22,6 +24,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2",
     "vite": "^8.3.8"
   }
 }
