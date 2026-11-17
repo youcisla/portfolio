@@ -171,23 +171,6 @@ button:focus-visible {
   z-index: 40;
 }
 
-.subnav .nav-links a {
-  color: var(--ink);
-  font-size: 14px;
-  letter-spacing: -0.224px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-}
-
-.subnav .nav-links .btn--utility {
-  color: #ffffff;
-}
-
-.subnav .nav-links .btn--utility:hover {
-  text-decoration: none;
-}
-
 .tile {
   padding: 80px 24px;
 }
@@ -526,10 +509,6 @@ dd {
 
   .grid--stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .subnav .nav-links {
-    display: none;
   }
 }
 

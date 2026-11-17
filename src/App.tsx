@@ -200,14 +200,9 @@ export function App() {
       </nav>
       <div className="subnav">
         <p className="tagline">AI &amp; Automation Engineer</p>
-        <div className="nav-links">
-          <a href="#work">Work</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a className="btn btn--utility" href={CV} onClick={() => track('cv_download')}>
-            Download CV
-          </a>
-        </div>
+        <a className="btn btn--utility" href={CV} onClick={() => track('cv_download')}>
+          Download CV
+        </a>
       </div>
 
       <main id="main">
