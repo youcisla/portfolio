@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+_audit/
+_docs/
+_work/
+.claude/
+*.log
+.DS_Store

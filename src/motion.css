@@ -1,0 +1,68 @@
+@keyframes fade-up {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+
+.reveal {
+  animation: fade-up 0.45s ease both;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation-timeline: view();
+    animation-range: entry 0% entry 22%;
+  }
+}
+
+.astryx-card {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.astryx-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-emphasized);
+}
+
+.astryx-card .astryx-badge {
+  transition: background-color 0.2s ease;
+}
+
+.astryx-badge {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .astryx-card {
+    animation: none;
+    transition: none;
+  }
+
+  .astryx-card:hover {
+    transform: none;
+  }
+}
+
+.bento-wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 620px) {
+  .bento-wide {
+    grid-column: auto;
+  }
+}
+
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--color-background-body) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
