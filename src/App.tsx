@@ -63,10 +63,10 @@ const work: Project[] = [
   {
     name: 'Agent Foundry',
     kicker: 'Open source · MIT · npm @youcisla/agent-foundry',
-    body: 'A runtime that keeps AI coding agents on task: plan, execute, verify. Forty-one original skills, three agent roles and a runnable quality-gate script, installed from one Python package.',
+    body: 'A runtime that keeps AI coding agents on task: plan, execute, verify. Forty-one original skills, three agent roles and twenty verification gates, installed from one Python package.',
     tags: ['Python', 'npm', 'Claude Code', 'MCP'],
     media: { kind: 'image', src: '/shots/agents.webp', width: 1440, height: 900 },
-    proof: { value: '41', label: 'original skills, 3 agent roles' },
+    proof: { value: '41', label: 'original skills, 3 agents, 20 gates' },
     live: 'https://youcisla-agents.vercel.app',
     code: 'https://github.com/youcisla/Agent-Foundry',
   },
@@ -87,17 +87,19 @@ const work: Project[] = [
     body: 'Météo-France archives and Open-Meteo live feeds land in a medallion lakehouse on HDFS, orchestrated with Airflow and streamed through Kafka and Spark.',
     tags: ['Spark', 'Kafka', 'Airflow', 'HDFS', 'XGBoost'],
     media: { kind: 'image', src: '/shots/meteo.webp', width: 1440, height: 900 },
-    proof: { value: '201k', label: 'rows aggregated in the Gold layer' },
+    proof: { value: '13,425', label: 'observations aggregated in the Gold layer' },
     live: 'https://meteo-fr-dt.vercel.app',
     code: 'https://github.com/youcisla/DataLakeHouse',
   },
   {
     name: 'TradeBot',
     kicker: 'Measurement first · The negative result',
-    body: 'A trading system measured until it proved itself wrong, then rebuilt around the rule that nothing ships without a measured edge.',
+    body: 'A trading system measured until it proved itself wrong: 1,074 positions in the committed run, 38.6% win rate, -0.49R average. The negative result became the rule that nothing ships without a measured edge.',
     tags: ['Python', 'MetaTrader 5', 'LSTM', 'LightGBM'],
-    media: { kind: 'metric', value: '-0.431R', label: 'average result across 3,271 positions' },
-    proof: { value: '37.9%', label: 'win rate, reported before shipping' },
+    media: { kind: 'metric', value: '-0.49R', label: 'average result across 1,074 committed positions' },
+    proof: { value: '38.6%', label: 'win rate in the committed run' },
+    live: 'https://trade-bot-ki33.vercel.app',
+    code: 'https://github.com/youcisla/TradeBot',
   },
 ];
 
@@ -178,12 +180,6 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
         code: 'https://github.com/youcisla/Zero-Trust-Trader',
       },
       {
-        name: 'TradeBot',
-        line: 'Agentic MT5 system, rebuilt measurement-first after the first stage failed.',
-        live: 'https://trade-bot-ki33.vercel.app',
-        code: 'https://github.com/youcisla/TradeBot',
-      },
-      {
         name: 'UMMG',
         line: 'One OpenAI-compatible endpoint giving several model providers a shared persistent memory.',
         code: 'https://github.com/youcisla/UMMG',
@@ -247,8 +243,8 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
 ];
 
 const stats: Array<[string, string]> = [
-  ['8', 'n8n workflows in the FFPmeg stack, run on a schedule'],
-  ['3,271', 'trading positions measured before any order was allowed'],
+  ['8', 'n8n workflows in a private content stack, run on a schedule'],
+  ['1,074', 'positions in the committed measurement run before any order was allowed'],
   ['7.8 GB', 'of NYC taxi parquet reconciled across legacy and modern schemas'],
   ['41', 'original skills in Agent Foundry, across 3 agent roles'],
 ];
@@ -373,7 +369,9 @@ function WorkCard({ project }: { project: Project }) {
 
 export function App() {
   return (
-    <Section variant="section" padding={6} minHeight="100vh">
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <main id="main" className="page">
       <VStack gap={10} style={shell}>
         <nav className="sticky-nav">
           <HStack gap={4} vAlign="center" wrap="wrap" justify="between">
@@ -416,7 +414,8 @@ export function App() {
           </VStack>
         </section>
 
-        <section className="reveal">
+        <section className="reveal" aria-label="Key numbers">
+          <h2 className="sr-only">Key numbers</h2>
           <Grid columns={{ minWidth: 160, max: 4 }} gap={6}>
             {stats.map(([value, label]) => (
               <VStack key={label} gap={1}>
@@ -558,6 +557,7 @@ export function App() {
           </VStack>
         </section>
       </VStack>
-    </Section>
+      </main>
+    </>
   );
 }
