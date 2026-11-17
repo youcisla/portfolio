@@ -141,6 +141,12 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
         live: 'https://chicagocrimes.vercel.app',
         code: 'https://github.com/youcisla/ChicagoCrimes',
       },
+      {
+        name: 'NYC Crime in Parks',
+        line: 'NYPD open data into a spatial and time-series study: Python pipeline, SARIMAX forecast, Astryx dashboard and a Streamlit view.',
+        live: 'https://nyc-crimes.vercel.app',
+        code: 'https://github.com/youcisla/NYC-Crime',
+      },
     ],
   },
   {
