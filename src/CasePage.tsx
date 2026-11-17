@@ -1,3 +1,8 @@
+import claims from './data/claims.json';
+
+const m = claims.metrics;
+const pct = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
+
 type CaseStudy = {
   slug: string;
   name: string;
@@ -37,8 +42,8 @@ const cases: CaseStudy[] = [
     sections: [
       ['Problem', 'Coding agents drift: they over-comment, over-install, and skip verification.'],
       ['Constraint', 'Local-first, no cloud account, no telemetry, one Python package.'],
-      ['Decision', 'Encode the workflow as skills, three agent roles, and twenty verification gates run from a single script.'],
-      ['Result', '41 original skills and 3 agents, with a routing evaluation at 85.8% top-1 and 99.1% top-3 across 113 cases (82 dev, 31 holdout).'],
+      ['Decision', `Encode the workflow as skills, ${m.af_agents.value} agent roles, and ${m.af_gates.value} verification gates run from a single script.`],
+      ['Result', `${m.af_skills.value} original skills and ${m.af_agents.value} agents, with a routing evaluation at ${pct(m.af_routing_top1.value)} top-1 and ${pct(m.af_routing_top3.value)} top-3 across ${m.af_routing_cases.value} cases (82 dev, 31 holdout).`],
     ],
     limits:
       'No hosted service and no guarantee that a skill helps every task. Two optional skills carry their own Apache-2.0 licence. The routing corpus is small and English-only.',
@@ -57,10 +62,10 @@ const cases: CaseStudy[] = [
       ['Problem', 'A 48k-line trading stack could not connect to a broker; its tests passed only because every test used a mock.'],
       ['Constraint', 'Measure before automating: costs, spread, look-ahead and a frozen holdout before any claim.'],
       ['Decision', 'Rebuild around a committed measurement artifact: as-of slicing, real per-bar costs, limit entries required to be touched, and a risk envelope that cannot be widened at runtime.'],
-      ['Result', 'The committed run covers 1,074 positions at 38.64% win rate, -0.4868R average, profit factor 0.4183, with a 217-position holdout. Negative in every fold.'],
+      ['Result', `The committed run covers ${m.tradebot_positions.value.toLocaleString('en-US')} positions at ${pct(m.tradebot_win_rate.value, 2)} win rate, ${m.tradebot_avg_r.value.toFixed(4)}R average, profit factor ${m.tradebot_profit_factor.value}, with a ${m.tradebot_holdout_positions.value}-position holdout. Negative in every fold.`],
     ],
     limits:
-      'The 3,271-position aggregate quoted in the README is not committed as a raw log; only the 1,074-position run in state/measurement.json can be reproduced today.',
+      `The ${m.tradebot_readme_positions.value.toLocaleString('en-US')}-position aggregate quoted in the README is not committed as a raw log; only the ${m.tradebot_positions.value.toLocaleString('en-US')}-position run in state/measurement.json can be reproduced today.`,
     reproduce: 'python scripts/measure.py, then compare state/measurement.json.',
     live: 'https://trade-bot-ki33.vercel.app',
     code: 'https://github.com/youcisla/TradeBot',

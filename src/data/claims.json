@@ -1,0 +1,140 @@
+{
+  "updated_at": "2026-11-17",
+  "metrics": {
+    "af_skills": {
+      "value": 41,
+      "unit": "skills",
+      "source": "github:youcisla/Agent-Foundry#README.md",
+      "method": "parse the skills badge in the repository README",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_agents": {
+      "value": 3,
+      "unit": "agents",
+      "source": "github:youcisla/Agent-Foundry#README.md",
+      "method": "parse the agents badge in the repository README",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_gates": {
+      "value": 20,
+      "unit": "gates",
+      "source": "github:youcisla/Agent-Foundry#scripts/check.py",
+      "method": "count named _gate() entries in build_gates()",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_routing_top1": {
+      "value": 0.858407,
+      "unit": "rate",
+      "source": "github:youcisla/Agent-Foundry#evals/routing/baseline.json",
+      "method": "metrics.all.top1_rate over 113 cases (82 dev, 31 holdout)",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_routing_top3": {
+      "value": 0.99115,
+      "unit": "rate",
+      "source": "github:youcisla/Agent-Foundry#evals/routing/baseline.json",
+      "method": "metrics.all.top3_rate over 113 cases",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "af_routing_cases": {
+      "value": 113,
+      "unit": "cases",
+      "source": "github:youcisla/Agent-Foundry#evals/routing/baseline.json",
+      "method": "corpus.cases",
+      "measured_at": "2026-11-17",
+      "max_age_days": 120,
+      "status": "verified"
+    },
+    "tradebot_positions": {
+      "value": 1074,
+      "unit": "positions",
+      "source": "github:youcisla/TradeBot#state/measurement.json",
+      "method": "pooled.positions in the committed measurement run",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "verified"
+    },
+    "tradebot_win_rate": {
+      "value": 0.3864,
+      "unit": "rate",
+      "source": "github:youcisla/TradeBot#state/measurement.json",
+      "method": "pooled.win_rate in the committed measurement run",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "verified"
+    },
+    "tradebot_avg_r": {
+      "value": -0.4868,
+      "unit": "R",
+      "source": "github:youcisla/TradeBot#state/measurement.json",
+      "method": "pooled.avg_r in the committed measurement run",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "verified"
+    },
+    "tradebot_readme_positions": {
+      "value": 3271,
+      "unit": "positions",
+      "source": "github:youcisla/TradeBot#README.md",
+      "method": "README-stated aggregate; the raw log for this run is not committed",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "unverified_raw"
+    },
+    "nyc_parquet_gb": {
+      "value": 7.8,
+      "unit": "GB",
+      "source": "github:youcisla/DataLakeNYCtaxi#README.md",
+      "method": "dataset size stated in the README (~7,8 Go)",
+      "measured_at": "2026-11-17",
+      "max_age_days": 180,
+      "status": "verified"
+    },
+    "n8n_workflows": {
+      "value": 8,
+      "unit": "workflows",
+      "source": "private n8n stack",
+      "method": "exported workflow count; not publicly reproducible",
+      "measured_at": "2026-11-17",
+      "max_age_days": 180,
+      "status": "unverified_private"
+    },
+    "datalake_gold_rows": {
+      "value": 13425,
+      "unit": "rows",
+      "source": "https://meteo-fr-dt.vercel.app",
+      "method": "Gold kpi on the live dashboard (13 425 relevés agrégés)",
+      "measured_at": "2026-11-17",
+      "max_age_days": 90,
+      "status": "verified_live"
+    },
+    "tradebot_profit_factor": {
+      "value": 0.4183,
+      "unit": "ratio",
+      "source": "github:youcisla/TradeBot#state/measurement.json",
+      "method": "pooled.profit_factor in the committed measurement run",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "verified"
+    },
+    "tradebot_holdout_positions": {
+      "value": 217,
+      "unit": "positions",
+      "source": "github:youcisla/TradeBot#state/measurement.json",
+      "method": "holdout.positions in the committed measurement run",
+      "measured_at": "2026-09-13",
+      "max_age_days": 180,
+      "status": "verified"
+    }
+  }
+}

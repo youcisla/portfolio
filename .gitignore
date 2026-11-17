@@ -9,3 +9,4 @@ _work/
 .DS_Store
 test-results/
 playwright-report/
+src/data/claims.generated.json

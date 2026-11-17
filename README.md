@@ -34,13 +34,15 @@ npm run lighthouse # Lighthouse budgets on dist
 
 Budget: performance >= 0.85 mobile, accessibility / best-practices / SEO at 1.00. The build fails when a route drops below budget or violates a WCAG 2.2 AA rule.
 
-## Numbers on the site
+## Claims ledger
 
-Each metric points at a source:
+Every number rendered by the site comes from `src/data/claims.json`. Each metric carries `value`, `unit`, `source`, `method`, `measured_at`, `max_age_days` and `status`.
 
-- 41 skills, 3 agents, 20 gates — `youcisla/Agent-Foundry`, parsed from `scripts/check.py`.
-- 1,074 positions, 38.64% win rate, -0.4868R — `youcisla/TradeBot/state/measurement.json`.
-- 13,425 Gold observations — the DataLake Météo dashboard.
-- 7.8 GB parquet — `youcisla/DataLakeNYCtaxi`.
+```
+npm run claims:regen   # refetch artifacts from youcisla/Agent-Foundry and youcisla/TradeBot
+npm run claims:verify  # fail on missing source, stale date, or displayed != regenerated
+```
 
-The larger 3,271-position aggregate quoted in the TradeBot README is not committed as a raw log, so the site uses the reproducible run instead.
+`claims:regen` reads the Agent Foundry README badges, counts the gates in `scripts/check.py`, parses `evals/routing/baseline.json`, and reads `TradeBot/state/measurement.json`. CI runs both commands before the build and fails the PR on any drift.
+
+Statuses: `verified` (regenerated in CI), `verified_live` (live dashboard), `unverified_raw` (README claim with no committed log), `unverified_private` (private stack). Unverified metrics stay on the page only with their method recorded.

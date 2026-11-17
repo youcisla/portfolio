@@ -1,3 +1,8 @@
+import claims from './data/claims.json';
+
+const m = claims.metrics;
+const pct = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
+
 const EMAIL = 'chehbouby@gmail.com';
 const GITHUB = 'https://github.com/youcisla';
 const LINKEDIN = 'https://linkedin.com/in/youcisla';
@@ -29,7 +34,7 @@ const work: Project[] = [
   {
     name: 'Agent Foundry',
     kicker: 'Open source runtime',
-    body: 'A runtime that keeps AI coding agents on task: 41 original skills, three agent roles and twenty verification gates.',
+    body: `A runtime that keeps AI coding agents on task: ${m.af_skills.value} original skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} verification gates.`,
     tags: ['Python', 'npm', 'MCP'],
     caseSlug: 'agent-foundry',
     live: 'https://youcisla-agents.vercel.app',
@@ -55,12 +60,12 @@ const work: Project[] = [
   {
     name: 'TradeBot',
     kicker: 'The negative result',
-    body: 'A trading system measured until it proved itself wrong: 1,074 positions in the committed run, 38.6% win rate, -0.49R average.',
+    body: `A trading system measured until it proved itself wrong: ${m.tradebot_positions.value.toLocaleString('en-US')} positions in the committed run, ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value.toFixed(2)}R average.`,
     tags: ['Python', 'MetaTrader 5', 'LSTM'],
     caseSlug: 'tradebot',
     live: 'https://trade-bot-ki33.vercel.app',
     code: 'https://github.com/youcisla/TradeBot',
-    metric: { value: '-0.49R', label: 'average across 1,074 committed positions' },
+    metric: { value: `${m.tradebot_avg_r.value.toFixed(2)}R`, label: `average across ${m.tradebot_positions.value.toLocaleString('en-US')} committed positions` },
   },
 ];
 
@@ -89,10 +94,10 @@ const moreWork: Array<{ name: string; line: string; live?: string; code?: string
 ];
 
 const stats: Array<[string, string]> = [
-  ['8', 'n8n workflows in a private content stack, run on a schedule'],
-  ['1,074', 'positions in the committed measurement run before any order was allowed'],
-  ['7.8 GB', 'of NYC taxi parquet reconciled across legacy and modern schemas'],
-  ['41', 'original skills in Agent Foundry, across 3 agent roles'],
+  [String(m.n8n_workflows.value), 'n8n workflows in a private content stack, run on a schedule'],
+  [m.tradebot_positions.value.toLocaleString('en-US'), 'positions in the committed measurement run before any order was allowed'],
+  [`${m.nyc_parquet_gb.value} GB`, 'of NYC taxi parquet reconciled across legacy and modern schemas'],
+  [String(m.af_skills.value), `original skills in Agent Foundry, across ${m.af_agents.value} agent roles`],
 ];
 
 const experience = [

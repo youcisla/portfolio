@@ -9,7 +9,9 @@
     "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test:e2e": "playwright test",
-    "lighthouse": "lhci autorun --config=lighthouserc.json"
+    "lighthouse": "lhci autorun --config=lighthouserc.json",
+    "claims:regen": "node scripts/regenerate-claims.mjs",
+    "claims:verify": "node scripts/verify-claims.mjs"
   },
   "keywords": [],
   "author": "Youcef Chehboub",
