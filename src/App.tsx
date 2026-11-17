@@ -131,7 +131,6 @@ export function App() {
                 Email me
               </a>
             </div>
-            <img className="product" src="/shots/sentio.webp" alt="Sentio product screenshot" loading="eager" decoding="async" />
           </div>
         </section>
 
