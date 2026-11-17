@@ -247,10 +247,10 @@ const moreGroups: Array<{ label: string; items: MoreItem[] }> = [
 ];
 
 const stats: Array<[string, string]> = [
-  ['8+', 'n8n workflows in production'],
-  ['3,271', 'positions measured before shipping'],
-  ['7 → 4', 'tables after the platform rebuild'],
-  ['3', 'institutions served by that platform'],
+  ['8+', 'n8n workflows publishing AI video and music on a schedule'],
+  ['3,271', 'trading positions measured before any order was allowed'],
+  ['7.8 GB', 'of NYC taxi parquet reconciled across legacy and modern schemas'],
+  ['31', 'original skills in Agent Foundry, behind 3 quality gates'],
 ];
 
 const experience = [
