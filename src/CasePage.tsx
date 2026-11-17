@@ -67,7 +67,7 @@ const cases: CaseStudy[] = [
     limits:
       `The ${m.tradebot_readme_positions.value.toLocaleString('en-US')}-position aggregate quoted in the README is not committed as a raw log; only the ${m.tradebot_positions.value.toLocaleString('en-US')}-position run in state/measurement.json can be reproduced today.`,
     reproduce: 'python scripts/measure.py, then compare state/measurement.json.',
-    live: 'https://trade-bot-ki33.vercel.app',
+    live: 'https://trade-bot-youcefs-projects-0ea59449.vercel.app',
     code: 'https://github.com/youcisla/TradeBot',
   },
 ];
