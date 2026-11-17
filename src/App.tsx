@@ -72,14 +72,14 @@ const work: Project[] = [
   },
   {
     name: 'Content automation',
-    kicker: 'Private n8n stack · 8+ workflows',
+    kicker: 'Private n8n stack · 8 workflows',
     body: 'Workflows that generate and republish AI video and music, with ffmpeg rendering, captions and scheduled publishing.',
     tags: ['n8n', 'Sora 2', 'Veo 3', 'Suno', 'ffmpeg'],
     media: {
       kind: 'workflows',
       items: ['StorySeries', 'YouTube repost', 'Sora 2', 'Veo 3 long video', 'Suno music', 'Telegram bot', 'Evolution video', 'Practice'],
     },
-    proof: { value: '8+', label: 'workflows on a schedule' },
+    proof: { value: '8', label: 'workflows on a schedule' },
   },
   {
     name: 'DataLake Météo',
