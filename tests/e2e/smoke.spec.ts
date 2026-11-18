@@ -7,6 +7,8 @@ const routes = ROUTES;
 for (const route of routes) {
   test(`${route} renders, has landmarks, passes axe`, async ({ page }) => {
     await page.goto(route);
+    // Let the reveal observer fire and its 400ms fade finish before axe samples contrast.
+    await page.waitForTimeout(700);
     await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'));
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('main#main')).toBeAttached();
