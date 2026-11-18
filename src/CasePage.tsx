@@ -1,4 +1,4 @@
-import { EMAIL, m, pct } from './data/site';
+import { EMAIL, LEDGER, m, pct } from './data/site';
 import { work } from './data/projects';
 
 type CaseStudy = {
@@ -13,7 +13,7 @@ const cases: CaseStudy[] = [
   {
     slug: 'sentio',
     summary:
-      'Two people in conflict each write their side privately. Specialised agents turn both accounts into one shared write-up.',
+      'Two people in conflict each write their side privately. Specialised agents turn both sides into one shared write-up.',
     sections: [
       ['Problem', "A fair shared summary was needed without exposing either person's raw notes."],
       ['Constraint', 'Privacy had to hold at the database, not in the interface, and crisis language had to be caught before any generation ran.'],
@@ -32,7 +32,7 @@ const cases: CaseStudy[] = [
       ['Problem', 'Coding agents drift: they over-comment, over-install, and skip verification.'],
       ['Constraint', 'Local-first, no cloud account, no telemetry, one Python package.'],
       ['Decision', `Encode the workflow as skills, ${m.af_agents.value} agent roles, and ${m.af_gates.value} verification gates run from a single script.`],
-      ['Result', `${m.af_skills.value} original skills and ${m.af_agents.value} agents, with a routing evaluation at ${pct(m.af_routing_top1.value)} top-1 and ${pct(m.af_routing_top3.value)} top-3 across ${m.af_routing_cases.value} cases (${m.af_routing_dev.value} dev, ${m.af_routing_holdout.value} holdout).`],
+      ['Result', `${m.af_skills.value} original skills and ${m.af_agents.value} agent roles, with a routing evaluation at ${pct(m.af_routing_top1.value)} top-1 and ${pct(m.af_routing_top3.value)} top-3 across ${m.af_routing_cases.value} cases (${m.af_routing_dev.value} dev, ${m.af_routing_holdout.value} holdout).`],
     ],
     limits:
       'No hosted service and no guarantee that a skill helps every task. Two optional skills carry their own Apache-2.0 licence. The routing corpus is small and English-only.',
@@ -145,6 +145,7 @@ export function CasePage({ slug }: { slug: string }) {
         <div className="wrap">
           <p className="heading">Youcef Chehboub</p>
           <a href="/">Back to the portfolio</a>
+          <a href={LEDGER}>Claims ledger</a>
           <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
         </div>
       </footer>

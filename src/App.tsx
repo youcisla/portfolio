@@ -1,11 +1,11 @@
 import { track } from '@vercel/analytics';
-import { CV, EMAIL, GITHUB, LINKEDIN, m, pct } from './data/site';
+import { CV, EMAIL, GITHUB, LEDGER, LINKEDIN, m, pct } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
 const stats: Array<[string, string]> = [
-  [pct(m.af_routing_top1.value), `Agent Foundry: right skill ranked first across ${m.af_routing_cases.value} routing cases`],
+  [pct(m.af_routing_top1.value), `Agent Foundry skill routing: right skill ranked first across ${m.af_routing_cases.value} cases`],
   [String(m.af_skills.value), `Agent Foundry skills, backed by ${m.af_gates.value} verification gates`],
-  [`${m.nyc_parquet_gb.value} GB`, 'NYC TLC parquet in DataLakeNYCtaxi, legacy and modern schemas reconciled'],
+  [`${m.nyc_parquet_gb.value} GB`, 'NYC TLC trip files, 2009 legacy and 2016 schemas, merged by DataLakeNYCtaxi'],
   [m.datalake_gold_rows.value.toLocaleString('en-US'), 'weather readings aggregated into the Gold layer of DataLake Météo'],
 ];
 
@@ -120,7 +120,7 @@ export function App() {
           <div className="wrap stack">
             <h1 className="hero-display">Youcef Chehboub</h1>
             <p className="lead">
-              AI &amp; automation engineer. I build enterprise platforms, and ship agent products, content
+              AI &amp; automation engineer. I build enterprise platforms and ship agent products, content
               automations and data pipelines. Measurement first: a number earns trust, or it does not ship.
             </p>
             <div className="actions">
@@ -229,6 +229,8 @@ export function App() {
             </a>
             <br />
             <a href={CV} onClick={() => track('cv_download')}>Download CV</a>
+            <br />
+            <a href={LEDGER}>Claims ledger</a>
           </div>
           <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
         </div>

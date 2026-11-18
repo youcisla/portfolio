@@ -17,7 +17,7 @@ export const work: Project[] = [
   {
     name: 'Sentio',
     kicker: 'Multi-agent product',
-    body: 'Two people each write their side privately. Specialised agents turn both accounts into one shared write-up. Raw notes stay unreadable at the database layer.',
+    body: 'Two people each write their side privately. Specialised agents turn both sides into one shared write-up. Raw notes stay unreadable to the other participant at the database layer.',
     tags: ['React 19', 'Supabase', 'DeepSeek'],
     caseSlug: 'sentio',
     live: 'https://sentiio.vercel.app',
@@ -52,7 +52,7 @@ export const work: Project[] = [
   {
     name: 'TradeBot',
     kicker: 'The negative result',
-    body: `A trading system measured until it proved itself wrong: ${m.tradebot_positions.value.toLocaleString('en-US')} positions in the committed run, ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value.toFixed(2)}R average.`,
+    body: `A trading system measured until it proved itself wrong: ${m.tradebot_positions.value.toLocaleString('en-US')} positions in the committed run, ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value.toFixed(2)}R average per trade (1R = risk per trade).`,
     tags: ['Python', 'MetaTrader 5', 'LSTM'],
     caseSlug: 'tradebot',
     live: 'https://trade-bot-youcefs-projects-0ea59449.vercel.app',
