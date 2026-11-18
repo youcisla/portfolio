@@ -607,6 +607,7 @@ html[data-motion="ready"] .hero-intro > :nth-child(3) {
 
 .marquee {
   overflow: hidden;
+  background: var(--tile-1);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
