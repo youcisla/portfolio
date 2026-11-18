@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react';
 import { motionAllowed } from './motion';
+import { variant } from './variant';
 
 const ROLES = ['AI engineer', 'Full-stack developer', 'Automation engineer'] as const;
+
+const TIMING =
+  variant === 'restrained'
+    ? { typeMin: 55, typeMax: 55, deleteMs: 35, holdMs: 1600 }
+    : { typeMin: 120, typeMax: 160, deleteMs: 50, holdMs: 1500 };
 
 export function Typewriter() {
   const [text, setText] = useState<string>(ROLES[0]);
@@ -20,7 +26,7 @@ export function Typewriter() {
         setText(word.slice(0, position));
         if (position === word.length) {
           deleting = true;
-          timer = window.setTimeout(tick, 1500);
+          timer = window.setTimeout(tick, TIMING.holdMs);
           return;
         }
       } else {
@@ -31,7 +37,7 @@ export function Typewriter() {
           role = (role + 1) % ROLES.length;
         }
       }
-      timer = window.setTimeout(tick, deleting ? 50 : 120 + Math.round(Math.random() * 40));
+      timer = window.setTimeout(tick, deleting ? TIMING.deleteMs : TIMING.typeMin + Math.round(Math.random() * (TIMING.typeMax - TIMING.typeMin)));
     };
 
     timer = window.setTimeout(tick, 0);
@@ -42,9 +48,10 @@ export function Typewriter() {
     <p
       className="lead type-line"
       data-motion="typewriter"
-      data-type-delay="120-160"
-      data-delete-speed="50"
-      data-hold="1500"
+      data-type-delay={`${TIMING.typeMin}-${TIMING.typeMax}`}
+      data-delete-speed={TIMING.deleteMs}
+      data-hold={TIMING.holdMs}
+      data-variant={variant}
     >
       <span aria-hidden="true">
         {text}

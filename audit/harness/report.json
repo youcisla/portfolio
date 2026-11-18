@@ -1,0 +1,205 @@
+{
+  "measured_at": "2026-11-18T17:47:36.848Z",
+  "results": [
+    {
+      "target": "reference",
+      "url": "http://localhost:3000/",
+      "particles": null,
+      "typewriter": {
+        "typing": {
+          "n": 18,
+          "min": 132,
+          "max": 300,
+          "mean": 156
+        },
+        "deleting": {
+          "n": 19,
+          "min": 50,
+          "max": 68,
+          "mean": 62
+        }
+      },
+      "frame": {
+        "p95": 16.8,
+        "over20": 0
+      },
+      "tilt": [
+        {
+          "fx": 0.05,
+          "fy": 0.05,
+          "transform": "transform: perspective(1000px) rotateX(20deg) rotateY(18.0769deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.05,
+          "transform": "transform: perspective(1000px) rotateX(20deg) rotateY(-16.6346deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.05,
+          "fy": 0.95,
+          "transform": "transform: perspective(1000px) rotateX(20deg) rotateY(16.9231deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.95,
+          "transform": "transform: perspective(1000px) rotateX(20deg) rotateY(-16.7308deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.5,
+          "fy": 0.5,
+          "transform": "transform: perspective(1000px) rotateX(20deg) rotateY(-1.15385deg) scale3d(1, 1, 1);"
+        }
+      ],
+      "axe": [
+        "link-name",
+        "role-img-alt"
+      ]
+    },
+    {
+      "target": "ours-reference",
+      "url": "http://localhost:4398/",
+      "particles": {
+        "count": 160,
+        "size": 1,
+        "speed": 0.05,
+        "click": 1,
+        "variant": "reference"
+      },
+      "typewriter": {
+        "typing": {
+          "n": 24,
+          "min": 122,
+          "max": 166,
+          "mean": 142
+        },
+        "deleting": {
+          "n": 19,
+          "min": 50,
+          "max": 61,
+          "mean": 54
+        }
+      },
+      "frame": {
+        "p95": 16.8,
+        "over20": 0
+      },
+      "tilt": [
+        {
+          "fx": 0.05,
+          "fy": 0.05,
+          "transform": "transform: rotateX(18deg) rotateY(18deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.05,
+          "transform": "transform: rotateX(18deg) rotateY(-18deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.05,
+          "fy": 0.95,
+          "transform": "transform: rotateX(-18deg) rotateY(18deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.95,
+          "transform": "transform: rotateX(-18deg) rotateY(-18deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.5,
+          "fy": 0.5,
+          "transform": "transform: rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);"
+        }
+      ],
+      "axe": []
+    },
+    {
+      "target": "ours-restrained",
+      "url": "http://localhost:4398/?variant=restrained",
+      "particles": {
+        "count": 70,
+        "size": 1.1,
+        "speed": 0.025,
+        "click": 1,
+        "variant": "restrained"
+      },
+      "typewriter": {
+        "typing": {
+          "n": 24,
+          "min": 55,
+          "max": 67,
+          "mean": 60
+        },
+        "deleting": {
+          "n": 37,
+          "min": 35,
+          "max": 46,
+          "mean": 39
+        }
+      },
+      "frame": {
+        "p95": 16.7,
+        "over20": 0
+      },
+      "tilt": [
+        {
+          "fx": 0.05,
+          "fy": 0.05,
+          "transform": "transform: rotateX(1.8deg) rotateY(1.8deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.05,
+          "transform": "transform: rotateX(1.8deg) rotateY(-1.8deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.05,
+          "fy": 0.95,
+          "transform": "transform: rotateX(-1.8deg) rotateY(1.8deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.95,
+          "fy": 0.95,
+          "transform": "transform: rotateX(-1.8deg) rotateY(-1.8deg) scale3d(1, 1, 1);"
+        },
+        {
+          "fx": 0.5,
+          "fy": 0.5,
+          "transform": "transform: rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);"
+        }
+      ],
+      "axe": []
+    }
+  ],
+  "scores": {
+    "ours-reference": {
+      "checks": {
+        "particle_count": true,
+        "particle_size": true,
+        "particle_speed": true,
+        "type_typing_mean_within_25ms": true,
+        "type_delete_mean_within_15ms": true,
+        "tilt_mapping_within_2deg": true,
+        "axe_zero": true
+      },
+      "score": 7,
+      "total": 7,
+      "p95": 16.8,
+      "over20": 0
+    },
+    "ours-restrained": {
+      "checks": {
+        "particle_count": false,
+        "particle_size": false,
+        "particle_speed": false,
+        "type_typing_mean_within_25ms": false,
+        "type_delete_mean_within_15ms": false,
+        "tilt_mapping_within_2deg": false,
+        "axe_zero": true
+      },
+      "score": 1,
+      "total": 7,
+      "p95": 16.7,
+      "over20": 0
+    }
+  }
+}

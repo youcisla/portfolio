@@ -14,7 +14,9 @@ const tree = (
   </StrictMode>
 );
 
-if (container.firstElementChild) {
+const auditVariant = new URLSearchParams(window.location.search).has('variant');
+
+if (container.firstElementChild && !auditVariant) {
   hydrateRoot(container, tree);
 } else {
   createRoot(container).render(tree);

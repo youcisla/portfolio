@@ -78,23 +78,26 @@ test('product image tilts under the pointer', async ({ page }) => {
   await page.goto('/');
   test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'no hover pointer');
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
-  const image = page.locator('[data-motion="tilt"]').first();
-  await image.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const tilt = page.locator('[data-motion="tilt"]').first();
+  const image = tilt.locator('.tilt-child');
+  await tilt.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(400);
-  await expect(image).toHaveAttribute('data-max-angle', '20');
-  await expect(image).toHaveAttribute('data-perspective', '1000');
-  const transform = await image.evaluate(node => {
+  await expect(tilt).toHaveAttribute('data-max-angle', '20');
+  await expect(tilt).toHaveAttribute('data-perspective', '1000');
+  const transform = await tilt.evaluate(node => {
+    const child = node.querySelector<HTMLElement>('.tilt-child');
     const rect = node.getBoundingClientRect();
     node.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: rect.left + rect.width * 0.98, clientY: rect.top + rect.height * 0.95 }));
-    return node.style.transform;
+    return child?.style.transform ?? '';
   });
   expect(transform).toContain('rotateX');
-  await image.evaluate(node => {
-    node.style.transform = '';
+  await tilt.evaluate(node => {
+    const child = node.querySelector<HTMLElement>('.tilt-child');
+    if (child) child.style.transform = '';
     const rect = node.getBoundingClientRect();
     node.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'touch', clientX: rect.left + rect.width * 0.9, clientY: rect.top + rect.height * 0.9 }));
   });
-  expect(await image.evaluate(node => node.style.transform)).toBe('');
+  expect(await tilt.evaluate(node => node.querySelector<HTMLElement>('.tilt-child')?.style.transform ?? '')).toBe('');
   const degrees = Math.max(...[...transform.matchAll(/(-?\d+\.\d+)deg/g)].map(match => Math.abs(Number(match[1]))));
   expect(degrees).toBeGreaterThanOrEqual(18);
   expect(degrees).toBeLessThanOrEqual(20);

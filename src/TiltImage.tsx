@@ -1,34 +1,47 @@
 import { useRef } from 'react';
 import { motionAllowed } from './motion';
+import { variant } from './variant';
 
+const MAX_ANGLE = variant === 'restrained' ? 2 : 20;
+const PERSPECTIVE = variant === 'restrained' ? 700 : 1000;
+
+// Mirrors react-parallax-tilt: wrapper carries perspective, child carries rotation.
 export function TiltImage({ src, alt }: { src: string; alt: string }) {
-  const ref = useRef<HTMLImageElement>(null);
+  const child = useRef<HTMLImageElement>(null);
 
-  const move = (event: React.PointerEvent<HTMLImageElement>) => {
-    if (event.pointerType !== 'mouse' || !motionAllowed() || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-    ref.current.style.transform = `perspective(1000px) rotateX(${(-y * 20).toFixed(2)}deg) rotateY(${(x * 20).toFixed(2)}deg) scale3d(1, 1, 1)`;
+  const move = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse' || !motionAllowed() || !child.current) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const percentX = ((event.clientX - rect.left) / rect.width) * 100;
+    const percentY = ((event.clientY - rect.top) / rect.height) * 100;
+    const rotateY = -((percentX - 50) * 2 * MAX_ANGLE) / 100;
+    const rotateX = ((50 - percentY) * 2 * MAX_ANGLE) / 100;
+    child.current.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1, 1, 1)`;
   };
 
   const reset = () => {
-    if (ref.current) ref.current.style.transform = '';
+    if (child.current) child.current.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
   };
 
   return (
-    <img
-      ref={ref}
-      className="product product--inset tilt"
+    <div
+      className="tilt"
       data-motion="tilt"
-      data-max-angle="20"
-      data-perspective="1000"
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
+      data-max-angle={MAX_ANGLE}
+      data-perspective={PERSPECTIVE}
+      data-variant={variant}
+      style={{ perspective: `${PERSPECTIVE}px` }}
       onPointerMove={move}
       onPointerLeave={reset}
-    />
+    >
+      <img
+        ref={child}
+        className="product product--inset tilt-child"
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
   );
 }

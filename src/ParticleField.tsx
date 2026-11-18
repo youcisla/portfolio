@@ -1,10 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { motionAllowed } from './motion';
+import { variant } from './variant';
 
-const COUNT = 160;
-const MAX = 200;
-const SIZE = 1;
-const SPEED = 0.05;
+const REFERENCE = { count: 160, max: Number.POSITIVE_INFINITY, size: 1, speed: 0.05, opacityMax: 1 };
+const RESTRAINED = { count: 70, max: 200, size: 1.1, speed: 0.025, opacityMax: 0.35 };
+const settings = variant === 'restrained' ? RESTRAINED : REFERENCE;
+const COUNT = settings.count;
+const MAX = settings.max;
+const SIZE = settings.size;
+const SPEED = settings.speed;
 
 export function ParticleField() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -23,7 +27,7 @@ export function ParticleField() {
       vy: (Math.random() - 0.5) * 0.12,
       phase: Math.random() * Math.PI * 2,
       min: 0.05,
-      max: 0.05 + Math.random() * 0.3,
+      max: 0.05 + Math.random() * (settings.opacityMax - 0.05),
     }));
 
     const resize = () => {
@@ -43,7 +47,7 @@ export function ParticleField() {
         vy: (Math.random() - 0.5) * 0.12,
         phase: Math.random() * Math.PI * 2,
         min: 0.05,
-        max: 0.35,
+        max: settings.opacityMax,
       });
       if (points.length > MAX) points.shift();
     };
@@ -113,6 +117,7 @@ export function ParticleField() {
       className="particles"
       data-motion="particle-field"
       data-count={COUNT}
+      data-variant={variant}
       data-speed={SPEED}
       data-size={SIZE}
       data-click-push="1"

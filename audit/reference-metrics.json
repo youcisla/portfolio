@@ -80,7 +80,8 @@
     "transition_speed_ms": 400,
     "easing": "cubic-bezier(.03,.98,.52,.99)",
     "reset": true,
-    "runtime_observed": "rotateX(0deg) rotateY(0deg); target avatar sits at y=920 on a 900px document and no pointer event reached the wrapper, so rotation was unreachable in this build"
+    "runtime_observed": "rotateX(0deg) rotateY(0deg); target avatar sits at y=920 on a 900px document and no pointer event reached the wrapper, so rotation was unreachable in this build",
+    "synthetic_pointer": "transform: perspective(1000px) rotateX(20deg) rotateY(-17.9808deg) scale3d(1, 1, 1);"
   },
   "other_animations": [
     {
@@ -121,5 +122,63 @@
       "easing": "cubic-bezier(0.22,1,0.36,1)",
       "iteration": "1"
     }
-  ]
+  ],
+  "typewriter_events": {
+    "total": 73,
+    "typing": {
+      "n": 42,
+      "min": 131,
+      "max": 284,
+      "mean": 155
+    },
+    "deleting": {
+      "n": 30,
+      "min": 50,
+      "max": 1884,
+      "mean": 182
+    },
+    "first": [
+      {
+        "t": 43,
+        "len": 3,
+        "text": "Sal"
+      },
+      {
+        "t": 192,
+        "len": 4,
+        "text": "Sale"
+      },
+      {
+        "t": 342,
+        "len": 5,
+        "text": "Sales"
+      }
+    ],
+    "last": [
+      {
+        "t": 11875,
+        "len": 17,
+        "text": "AI & Full Stack D"
+      },
+      {
+        "t": 11926,
+        "len": 16,
+        "text": "AI & Full Stack "
+      },
+      {
+        "t": 11991,
+        "len": 15,
+        "text": "AI & Full Stack"
+      }
+    ]
+  },
+  "canvas_runtime": {
+    "tsParticles": "undefined",
+    "particlesKeys": [],
+    "canvas": {
+      "w": 1440,
+      "h": 900,
+      "ctx": true
+    }
+  }
 }

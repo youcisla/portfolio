@@ -40,7 +40,18 @@ This plan is the confirmation gate required before Phase 1 code.
 | Tilt | max 20°/20°, perspective 1000 px, scale 1, 400 ms cubic-bezier(.03,.98,.52,.99), reset | 20°/20° at the image edge, perspective 1000 px, scale3d(1,1,1), 400 ms same curve, reset on leave; touch ignored; reduced motion off | equal; reference transform was unreachable at runtime (target below the viewport) |
 | Reveal / stagger | absent | transform-only rise, 400 ms, 30 ms stack stagger | ours |
 
-Frame pacing A/B (substituted for `/arena`, whose CLI only runs prisoner's-dilemma strategies): variant A (160 particles) p95 16.7 ms, 0 frames over 20 ms; variant B (70 particles, half drift) p95 16.8 ms, 0 over 20 ms. Performance ties; A kept because it matches the measured reference and the user's confirmed target.
+## Harness and arena result
+
+`audit/harness.mjs` runs three targets under one viewport, pointer script and clock: the running reference, our reference variant, our restrained variant (`?variant=restrained`). It records particle attributes, typewriter mutation deltas, tilt angles at five points, rAF p95, axe violations and screenshot pairs; it writes `audit/harness/report.json` and `audit/harness/side-by-side.gif`.
+
+Scores (7 checks: particle count/size/speed, typewriter type/delete means, tilt mapping within 2°, axe zero):
+
+| Variant | Score | p95 | Frames > 20 ms | Axe |
+|---|---|---|---|---|
+| ours-reference (160 particles) | 7/7 | 16.8 ms | 0 | 0 |
+| ours-restrained (70 particles) | 1/7 | 16.7 ms | 0 | 0 |
+
+Reference site itself scores 0 on axe (link-name, role-img-alt) and reports the same 16.7 ms p95. Winner: ours-reference, kept.
 
 Bundle: JS 367,690 → 368,526 B (+836), CSS 10,891 → 10,827 B (−64); no dependency added.
 
