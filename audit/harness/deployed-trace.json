@@ -1,0 +1,17 @@
+{
+  "measured_at": "2026-11-18T17:54:58.072Z",
+  "url": "https://youcef-chehboub.vercel.app/",
+  "inp_proxy_ms": 24,
+  "long_tasks_observer": [],
+  "trace_long_tasks_over_50ms": [],
+  "draw_frames": 0,
+  "heap": {
+    "before": 10000000,
+    "after": 10000000,
+    "delta_mb": 0
+  },
+  "canvas": {
+    "count": "160",
+    "variant": "reference"
+  }
+}

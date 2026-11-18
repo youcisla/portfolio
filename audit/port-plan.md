@@ -62,3 +62,7 @@ Bundle: JS 367,690 → 368,526 B (+836), CSS 10,891 → 10,827 B (−64); no dep
 - **improve-animations (review stand-in; the request named `review-animations`, which this install does not provide)** — findings fixed: canvas restarted while offscreen after a visibility change; typewriter flashed the full role on mount before deleting; `will-change` left permanently on the tilt image.
 - **apple-design** — checked: canvas is hero-scoped and semi-transparent, pauses offscreen, tilt is 1:1 pointer mapping without springs, every loop has a reduced-motion path. No further change.
 - **animation-vocabulary** — the port uses: idle float (particles), typewriter, 3D tilt with perspective, scroll-driven animation, number ticker, hover effect, page transition (crossfade).
+
+## Deployed trace (audit/harness/deployed-trace.json)
+
+Measured on https://youcef-chehboub.vercel.app/ after deploy: INP proxy 24 ms, 0 RunTask events over 50 ms in the Chrome trace during hero animation plus 30 canvas clicks, JS heap delta 0 MB across the run, canvas reports 160 particles on the reference variant. Frame pacing from the harness: p95 16.8 ms, zero frames over 20 ms.
