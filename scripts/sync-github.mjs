@@ -3,23 +3,23 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const dryRun = process.argv.includes('--dry-run');
 const selfTest = process.argv.includes('--self-test');
-const token =
+const token = () =>
   [process.env.PROFILE_TOKEN, process.env.GITHUB_TOKEN].find(value => value && value.trim()) ??
   execSync('gh auth token', { encoding: 'utf8' }).trim();
-const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
+const headers = () => ({ Authorization: `Bearer ${token()}`, Accept: 'application/vnd.github+json' });
 const LOGIN = process.env.STACK_LOGIN ?? 'youcisla';
 const APPROXIMATION = 'repository language bytes at snapshot, attributed to repository creation year (approximation)';
 const VOLATILE = new Set(['synced_at', 'sync_run_url']);
 
 const api = async path => {
-  const response = await fetch(`https://api.github.com${path}`, { headers, signal: AbortSignal.timeout(45000) });
+  const response = await fetch(`https://api.github.com${path}`, { headers: headers(), signal: AbortSignal.timeout(45000) });
   if (!response.ok) throw new Error(`${path}: ${response.status}`);
   return response.json();
 };
 const graphql = async (query, variables) => {
   const response = await fetch('https://api.github.com/graphql', {
     method: 'POST',
-    headers: { ...headers, 'Content-Type': 'application/json' },
+    headers: { ...headers(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ query, variables }),
     signal: AbortSignal.timeout(45000),
   });
