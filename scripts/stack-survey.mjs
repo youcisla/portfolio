@@ -1,7 +1,11 @@
 import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
-const token = process.env.GITHUB_TOKEN ?? execSync('gh auth token', { encoding: 'utf8' }).trim();
+const token =
+  process.env.PROFILE_TOKEN ??
+  process.env.GITHUB_TOKEN ??
+  execSync('gh auth token', { encoding: 'utf8' }).trim();
+const LOGIN = process.env.STACK_LOGIN ?? 'youcisla';
 const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
 const api = async path => {
   const response = await fetch(`https://api.github.com${path}`, { headers });
@@ -23,8 +27,15 @@ const pool = async (items, size, worker) => {
 };
 
 const repos = [];
+let listPath = '/user/repos?affiliation=owner&per_page=100&page=';
+try {
+  await api(`${listPath}1`);
+} catch {
+  // Actions installation tokens cannot read /user/repos; fall back to the public owner listing.
+  listPath = `/users/${LOGIN}/repos?type=owner&per_page=100&page=`;
+}
 for (let page = 1; ; page += 1) {
-  const batch = await api(`/user/repos?affiliation=owner&per_page=100&page=${page}`);
+  const batch = await api(`${listPath}${page}`);
   repos.push(...batch);
   if (batch.length < 100) break;
 }

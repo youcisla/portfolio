@@ -23,7 +23,7 @@ jobs:
       - name: Regenerate stack
         run: npm run stack:regen
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Regenerate contributions
         if: env.PROFILE_TOKEN != ''
         run: npm run contributions:regen
