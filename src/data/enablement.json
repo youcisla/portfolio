@@ -1,0 +1,57 @@
+{
+  "entries": [
+    {
+      "kind": "intern",
+      "name": "Nataël",
+      "period": { "start": "2024-06-17", "end": "2024-06-21" },
+      "level_before": "High school, no code",
+      "outcome": "Shipped an AI-assisted to-do web app.",
+      "artifact": null,
+      "status": "unverified_private",
+      "consent": "named"
+    },
+    {
+      "kind": "intern",
+      "name": "Kelyane",
+      "period": { "start": "2025-06-16", "end": "2025-06-20" },
+      "level_before": "High school, no code",
+      "outcome": "Shipped a maze and a snake game with AI opponents, then merged both into a Pac-Man variant where the AI plays the ghost and the player.",
+      "artifact": null,
+      "status": "unverified_private",
+      "consent": "named"
+    },
+    {
+      "kind": "intern",
+      "name": "Max",
+      "period": { "start": "2026-06-22", "end": "2026-06-26" },
+      "level_before": "High school, no code",
+      "outcome": "Shipped an AI-assisted to-do mobile app that blocks distracting apps to cut focus loss.",
+      "artifact": null,
+      "status": "unverified_private",
+      "consent": "named"
+    },
+    {
+      "kind": "apprentice",
+      "name": "Tene",
+      "period": { "start": "2025-05-20", "end": "2026-09-30" },
+      "level_before": "No platform experience",
+      "outcome": "Takes Jira tickets end to end on an enterprise platform, 80% frontend and 20% backend, from reading the ticket to deploy and pre/post-deploy tests, with daily commits.",
+      "artifact": null,
+      "status": "unverified_private",
+      "consent": "named"
+    },
+    {
+      "kind": "apprentice",
+      "name": "Georges",
+      "period": { "start": "2026-10-27" },
+      "level_before": "No platform experience",
+      "outcome": "Takes Jira tickets end to end, 80% backend and 20% frontend, through the same deploy and pre/post-deploy test loop, with daily commits.",
+      "artifact": null,
+      "status": "unverified_private",
+      "consent": "named"
+    }
+  ],
+  "method": "first-hand mentoring record; no public artifacts by request of the families and the participants",
+  "measured_at": "2026-11-18",
+  "status": "unverified_private"
+}

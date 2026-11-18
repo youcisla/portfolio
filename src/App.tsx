@@ -2,6 +2,7 @@ import { track } from '@vercel/analytics';
 import { CountUp, useReveal } from './motion';
 import { ContributionCalendar } from './ContributionCalendar';
 import stack from './data/stack.json';
+import enablement from './data/enablement.json';
 import { CV, EMAIL, GITHUB, LEDGER, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
@@ -24,6 +25,15 @@ const experience = [
     body: 'Builds and ships agent systems with limited authority: schema-validated output, evaluation harnesses, human approval gates and audit trails. Products include Sentio, Agent Foundry and TradeBot, alongside the n8n content stack.',
   },
 ];
+
+const month = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const period = (start: string, end?: string) => {
+  const from = month(start);
+  if (!end) return `From ${from}`;
+  const to = month(end);
+  return from === to ? from : `${from} to ${to}`;
+};
 
 const topLanguages = stack.languages.slice(0, 8);
 const topTools = stack.tools.slice(0, 24);
@@ -103,6 +113,7 @@ export function App() {
         <div className="nav-links">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
+          <a href="#enablement">Enablement</a>
           <a href="#skills">Stack</a>
           <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>Contact</a>
         </div>
@@ -194,6 +205,28 @@ export function App() {
                 </article>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="tile tile--parchment" id="enablement" data-reveal="pending">
+          <div className="wrap stack" style={{ gap: 24 }}>
+            <h2 className="display-lg">AI enablement</h2>
+            <p className="caption muted">
+              First-hand mentoring record. Builds stayed private at the interns&rsquo; request; apprentice
+              evidence is a private commit log, so nothing here is externally verifiable.
+            </p>
+            <ol className="timeline">
+              {enablement.entries.map(entry => (
+                <li key={entry.name} className="timeline-item">
+                  <p className="caption muted">{period(entry.period.start, entry.period.end)}</p>
+                  <p className="body-strong">
+                    {entry.name} · {entry.kind}
+                  </p>
+                  <p className="caption muted">{entry.level_before}</p>
+                  <p>{entry.outcome}</p>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 

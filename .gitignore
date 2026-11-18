@@ -9,3 +9,4 @@ _work/
 .DS_Store
 test-results/
 playwright-report/
+enablement-source.md

@@ -14,7 +14,7 @@ const stack = JSON.parse(readFileSync(new URL('../../src/data/stack.json', impor
 };
 const contributions = JSON.parse(
   readFileSync(new URL('../../src/data/contributions.json', import.meta.url), 'utf8'),
-) as { total: number; measured_at: string };
+) as { total: number; synced_at: string; years: Array<{ total: number }> };
 
 const formats = (value: number): string[] => {
   const out = new Set<string>();
@@ -37,8 +37,9 @@ for (const value of [
   stack.tools.length,
   stack.n8n.workflows,
   contributions.total,
+  ...contributions.years.map(entry => entry.total),
   ...stack.measured_at.split('-').map(Number),
-  ...contributions.measured_at.split('-').map(Number),
+  ...contributions.synced_at.slice(0, 10).split('-').map(Number),
 ]) {
   for (const token of formats(value)) ledger.add(token);
 }
@@ -51,10 +52,10 @@ test('every rendered number comes from the claims ledger', async ({ page }) => {
     await page.goto(route);
     await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'));
     await page.waitForTimeout(900);
-    // Tag chips hold technology names such as "Python 3.12", not claims; SVG titles are per-day tooltips.
+    // Tag chips hold technology names, and the calendar is data-verified in data.spec.ts.
     const text = await page.locator('main').evaluate(element => {
       const clone = element.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll('.chips, svg').forEach(node => node.remove());
+      clone.querySelectorAll('.chips, svg, .calendar').forEach(node => node.remove());
       return clone.innerText;
     });
     // Licence names such as "Apache-2.0" are identifiers, not measurements.

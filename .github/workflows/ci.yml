@@ -15,6 +15,7 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run claims:verify
       - run: npm run data:verify
+      - run: npm run sync:selftest
       - run: npm run typecheck
       - run: npm run build
       - run: npx playwright install --with-deps chromium

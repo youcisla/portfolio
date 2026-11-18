@@ -638,8 +638,30 @@ html[data-motion="ready"] .hero-intro > :nth-child(3) {
   white-space: nowrap;
 }
 
+.timeline {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  border-top: 1px solid var(--hairline);
+}
+
+.timeline-item {
+  display: grid;
+  gap: 6px;
+  padding: 20px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+}
+
 .calendar {
   margin: 0;
+  width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -647,8 +669,74 @@ html[data-motion="ready"] .hero-intro > :nth-child(3) {
 
 .calendar svg {
   display: block;
-  max-width: 100%;
-  height: auto;
+}
+
+.calendar-scroll {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.calendar-scroll:focus-visible {
+  outline: 2px solid var(--primary-dark);
+  outline-offset: 4px;
+}
+
+.calendar-year {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.calendar-year-label {
+  font-size: 12px;
+  letter-spacing: -0.12px;
+  color: var(--body-muted);
+}
+
+.calendar-years {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.calendar-years li {
+  display: grid;
+  grid-template-columns: 40px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+  color: var(--body-muted);
+}
+
+.calendar-bar-year {
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-bar-track {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.calendar-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--primary-dark);
+}
+
+.calendar-bar-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .calendar-cell--0 {

@@ -42,7 +42,7 @@ Statuses: `verified` (regenerated from a committed artifact), `verified_live` (r
 
 ## Stack and contributions data
 
-`src/data/stack.json` and `src/data/contributions.json` are snapshots, not hand-typed lists. `npm run stack:regen` reads language bytes, manifests and workflow files for every owned repository; `npm run contributions:regen` reads the trailing twelve months from the GitHub GraphQL API. `npm run data:verify` checks both snapshots for schema, totals and freshness; the stack section and the calendar render from those files only. The N8N workflow count stays labelled `unverified_private`.
+`src/data/stack.json` and `src/data/contributions.json` are snapshots, not hand-typed lists. One script, `npm run sync:github`, rebuilds both: contribution history from the account creation date through today, one GraphQL window per year; language bytes, manifests and workflow files for every owned repository; per-year language bytes attributed to repository creation year, marked as an approximation. The daily `sync-github` workflow runs the same script, commits when `src/data` changes and links itself from the page. `npm run sync:check` is the dry run and exits 1 on drift; `npm run sync:selftest` proves the comparison detects a mutation. `npm run data:verify` checks schema, year coverage, totals against day sums and a 48-hour staleness bound. The N8N workflow count stays labelled `unverified_private`.
 
 ## Motion
 
@@ -52,7 +52,7 @@ Six animations, from three primitives: an IntersectionObserver reveal, a `reques
 
 `.github/workflows/ci.yml` runs on pull requests and on pushes to `portfolio` and `main`: claims verification against the committed snapshot, strict TypeScript, build and prerender, Playwright with axe at WCAG 2.2 AA, link checking with lychee, and Lighthouse budgets. Failures appear in CI; `npm run build` itself runs no browser checks.
 
-Budget in `lighthouserc.json`: performance ≥ 0.85, accessibility 1.00, best practices 0.90, SEO 1.00. `.github/workflows/monthly.yml` regenerates the ledger, the stack snapshot and the contribution calendar, re-verifies them, rebuilds, re-checks links and opens an issue on any failure. Contribution regeneration needs a `PROFILE_TOKEN` secret with the `read:user` scope; the step is skipped without it.
+Budget in `lighthouserc.json`: performance ≥ 0.85, accessibility 1.00, best practices 0.90, SEO 1.00. `.github/workflows/monthly.yml` regenerates the ledger, runs the GitHub sync, re-verifies, rebuilds, re-checks links and opens an issue on any failure. Both scheduled workflows need a `PROFILE_TOKEN` secret with the `read:user` scope; their sync steps are skipped without it, and `data:verify` then fails the 48-hour freshness gate.
 
 ## Deployment
 

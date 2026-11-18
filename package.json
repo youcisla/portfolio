@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Portfolio for Youcef Chehboub: AI and automation engineer.",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,10 +15,11 @@
     "lighthouse": "lhci autorun --config=lighthouserc.json",
     "claims:regen": "node scripts/regenerate-claims.mjs",
     "claims:verify": "node scripts/verify-claims.mjs",
-    "stack:regen": "node scripts/stack-survey.mjs",
-    "contributions:regen": "node scripts/survey-contributions.mjs",
     "data:verify": "node scripts/verify-data.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "sync:github": "node scripts/sync-github.mjs",
+    "sync:check": "node scripts/sync-github.mjs --dry-run",
+    "sync:selftest": "node scripts/sync-github.mjs --self-test"
   },
   "keywords": [],
   "author": "Youcef Chehboub",

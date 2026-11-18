@@ -20,13 +20,11 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run claims:regen
       - run: npm run claims:verify
-      - name: Regenerate stack
-        run: npm run stack:regen
-        env:
-          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
-      - name: Regenerate contributions
+      - name: Sync GitHub data
         if: env.PROFILE_TOKEN != ''
-        run: npm run contributions:regen
+        run: npm run sync:github
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN }}
       - run: npm run data:verify
       - run: npm run build
       - name: Link check
