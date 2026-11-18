@@ -3,10 +3,10 @@ import { CV, EMAIL, GITHUB, LINKEDIN, m, pct } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
 const stats: Array<[string, string]> = [
-  [pct(m.af_routing_top1.value), `routing top-1 across ${m.af_routing_cases.value} evaluation cases`],
-  [String(m.af_skills.value), `original skills and ${m.af_gates.value} gates in Agent Foundry`],
-  [`${m.nyc_parquet_gb.value} GB`, 'of NYC taxi parquet reconciled across legacy and modern schemas'],
-  [m.datalake_gold_rows.value.toLocaleString('en-US'), 'rows aggregated in the DataLake Gold layer'],
+  [pct(m.af_routing_top1.value), `Agent Foundry: right skill ranked first across ${m.af_routing_cases.value} routing cases`],
+  [String(m.af_skills.value), `Agent Foundry skills, backed by ${m.af_gates.value} verification gates`],
+  [`${m.nyc_parquet_gb.value} GB`, 'NYC TLC parquet in DataLakeNYCtaxi, legacy and modern schemas reconciled'],
+  [m.datalake_gold_rows.value.toLocaleString('en-US'), 'weather readings aggregated into the Gold layer of DataLake Météo'],
 ];
 
 const experience = [
