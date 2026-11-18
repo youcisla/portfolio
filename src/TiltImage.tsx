@@ -2,8 +2,8 @@ import { useRef } from 'react';
 import { motionAllowed } from './motion';
 import { variant } from './variant';
 
-const MAX_ANGLE = variant === 'restrained' ? 2 : 20;
-const PERSPECTIVE = variant === 'restrained' ? 700 : 1000;
+const MAX_ANGLE = variant === 'restrained' ? 1 : 2;
+const PERSPECTIVE = 1000;
 
 // Mirrors react-parallax-tilt: wrapper carries perspective, child carries rotation.
 export function TiltImage({ src, alt }: { src: string; alt: string }) {

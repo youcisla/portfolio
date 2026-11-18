@@ -6,14 +6,14 @@ const stack = JSON.parse(readFileSync(new URL('../../src/data/stack.json', impor
   tools: Array<{ name: string }>;
 };
 
-test('hero intro runs once on load', async ({ page }) => {
-  await page.goto('/');
+test('hero intro uses the measured 400ms entrance without hiding content', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready');
   const animation = await page
     .locator('[data-motion="hero-intro"] > *')
     .first()
-    .evaluate(node => getComputedStyle(node).animationName);
-  expect(animation).toBe('rise-only');
+    .evaluate(node => ({ name: getComputedStyle(node).animationName, duration: getComputedStyle(node).animationDuration, easing: getComputedStyle(node).animationTimingFunction, opacity: getComputedStyle(node).opacity }));
+  expect(animation).toEqual({ name: 'rise-only', duration: '0.4s', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', opacity: '1' });
 });
 
 test('reveal shows sections once they are in view', async ({ page }) => {
@@ -21,16 +21,52 @@ test('reveal shows sections once they are in view', async ({ page }) => {
   const target = page.locator('#skills[data-reveal]');
   await target.scrollIntoViewIfNeeded();
   await expect(target).toHaveAttribute('data-reveal', 'shown');
+  const timing = await target.evaluate(node => ({ duration: getComputedStyle(node).animationDuration, easing: getComputedStyle(node).animationTimingFunction, opacity: getComputedStyle(node).opacity }));
+  expect(timing).toEqual({ duration: '0.4s', easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', opacity: '1' });
 });
 
 test('key numbers count up to the ledger values', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 450 });
   await page.goto('/');
   const values = page.locator('[data-motion="count-up"]');
+  await values.first().evaluate(node => {
+    const samples: Array<{ time: number; value: string | null }> = [];
+    (window as any).countSamples = samples;
+    new MutationObserver(() => samples.push({ time: performance.now(), value: node.textContent })).observe(node, { childList: true, characterData: true, subtree: true });
+  });
+  await values.first().scrollIntoViewIfNeeded();
+  await expect.poll(() => page.evaluate(() => (window as any).countSamples.length)).toBeGreaterThan(2);
   await expect(values.nth(0)).toHaveText('85.8%');
   await expect(values.nth(1)).toHaveText('41');
   await expect(values.nth(2)).toHaveText('7.8');
   await expect(values.nth(3)).toHaveText('13,425');
+  const samples = await page.evaluate(() => (window as any).countSamples as Array<{ time: number; value: string }>);
+  expect(new Set(samples.map(sample => sample.value)).size).toBeGreaterThan(2);
+  expect(samples.at(-1)!.time - samples[0]!.time).toBeGreaterThan(500);
+  expect(samples.at(-1)!.time - samples[0]!.time).toBeLessThan(900);
 });
+
+for (const process of ['agent', 'automation', 'pipeline']) {
+  test(`${process} process animates three readable stages within 700ms`, async ({ page }) => {
+    await page.goto('/');
+    const tile = page.locator(`[data-process="${process}"]`);
+    await tile.scrollIntoViewIfNeeded();
+    await expect(tile).toHaveAttribute('data-process-state', 'shown');
+    const steps = tile.locator('.process-step');
+    await expect(steps).toHaveCount(3);
+    for (let index = 0; index < 3; index++) {
+      await expect(steps.nth(index)).toBeVisible();
+      const timing = await steps.nth(index).evaluate(node => {
+        const style = getComputedStyle(node, '::after');
+        return { name: style.animationName, duration: parseFloat(style.animationDuration) * 1000, delay: parseFloat(style.animationDelay) * 1000, easing: style.animationTimingFunction };
+      });
+      expect(timing.name).toBe('process-highlight');
+      expect(timing.duration).toBeCloseTo(700 / 3, 0);
+      expect(timing.delay).toBeCloseTo(700 * index / 3, 0);
+      expect(timing.easing).toBe('cubic-bezier(0.2, 0.7, 0.2, 1)');
+    }
+  });
+}
 
 test('work cards lift on hover', async ({ page }) => {
   await page.goto('/');
@@ -41,6 +77,35 @@ test('work cards lift on hover', async ({ page }) => {
   await expect
     .poll(() => card.evaluate(node => getComputedStyle(node).transform))
     .not.toBe('none');
+  const style = await card.evaluate(node => ({ duration: getComputedStyle(node).transitionDuration, easing: getComputedStyle(node).transitionTimingFunction }));
+  expect(style.duration.split(',')[0]?.trim()).toBe('0.25s');
+  expect(style.easing).toContain('cubic-bezier(0.2, 0.7, 0.2, 1)');
+});
+
+test('project card hover remains active after its reveal finishes', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!(await page.evaluate(() => matchMedia('(hover: hover) and (pointer: fine)').matches)), 'no fine hover pointer');
+  const card = page.locator('.project-card[data-lift]').first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveAttribute('data-reveal', 'shown');
+  await page.waitForTimeout(450);
+  await card.hover();
+  await expect.poll(() => card.evaluate(node => new DOMMatrixReadOnly(getComputedStyle(node).transform).m42)).toBeLessThan(-1.5);
+});
+
+test('button press gives immediate 150ms feedback', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'no hover pointer');
+  const button = page.getByRole('link', { name: 'View selected work' });
+  const box = await button.boundingBox();
+  expect(box).not.toBeNull();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  await expect.poll(() => button.evaluate(node => getComputedStyle(node).transform)).not.toBe('none');
+  const style = await button.evaluate(node => ({ duration: getComputedStyle(node).transitionDuration, easing: getComputedStyle(node).transitionTimingFunction }));
+  expect(style.duration).toContain('0.15s');
+  expect(style.easing).toContain('cubic-bezier(0.2, 0.7, 0.2, 1)');
+  await page.mouse.up();
 });
 
 test('stack tools wrap in place without sideways scroll', async ({ page }) => {
@@ -52,27 +117,54 @@ test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('particle field matches the reference count, size, speed and click push', async ({ page }) => {
+test('particle field stops drawing offscreen and does not grow on pointer presses', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = CanvasRenderingContext2D.prototype.arc;
+    const clear = CanvasRenderingContext2D.prototype.clearRect;
+    const counts = { arcs: 0, frames: 0 };
+    (window as typeof window & { canvasCounts: typeof counts }).canvasCounts = counts;
+    CanvasRenderingContext2D.prototype.arc = function (...args) { counts.arcs++; return original.apply(this, args); };
+    CanvasRenderingContext2D.prototype.clearRect = function (...args) { counts.frames++; return clear.apply(this, args); };
+  });
   await page.goto('/');
   const canvas = page.locator('[data-motion="particle-field"]');
   await expect(canvas).toHaveCount(1);
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
-  await expect(canvas).toHaveAttribute('data-count', '160');
-  await expect(canvas).toHaveAttribute('data-size', '1');
-  await expect(canvas).toHaveAttribute('data-speed', '0.05');
-  await expect(canvas).toHaveAttribute('data-click-push', '1');
+  await expect(canvas).toHaveAttribute('data-running', 'true');
+  await page.waitForTimeout(100);
+  const before = await page.evaluate(() => ({ ...(window as any).canvasCounts }));
+  await page.locator('.hero').evaluate(node => {
+    for (let index = 0; index < 200; index++) node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }));
+  });
+  await page.waitForTimeout(100);
+  const after = await page.evaluate(() => ({ ...(window as any).canvasCounts }));
+  expect(after.frames - before.frames).toBeGreaterThan(0);
+  expect((after.arcs - before.arcs) / (after.frames - before.frames)).toBeLessThanOrEqual(120);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(canvas).toHaveAttribute('data-running', 'false');
+  const hidden = await page.evaluate(() => (window as any).canvasCounts.frames);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(() => (window as any).canvasCounts.frames)).toBe(hidden);
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, 'hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(canvas).toHaveAttribute('data-running', 'true');
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await expect(canvas).toHaveAttribute('data-running', 'false');
+  const stopped = await page.evaluate(() => (window as any).canvasCounts.frames);
+  await page.waitForTimeout(150);
+  expect(await page.evaluate(() => (window as any).canvasCounts.frames)).toBe(stopped);
 });
 
-test('typewriter matches the reference cadence and keeps accessible text', async ({ page }) => {
+test('all three roles are immediately visible', async ({ page }) => {
   await page.goto('/');
-  const line = page.locator('[data-motion="typewriter"]');
-  await expect(line).toHaveAttribute('data-type-delay', '120-160');
-  await expect(line).toHaveAttribute('data-delete-speed', '50');
-  await expect(line).toHaveAttribute('data-hold', '1500');
-  await expect(line.locator('.sr-only')).toHaveText('AI engineer, full-stack developer and automation engineer.');
-  await page.waitForTimeout(1200);
-  const visible = await line.locator('span[aria-hidden="true"]').innerText();
-  expect(visible.length).toBeGreaterThan(0);
+  await expect(page.locator('.hero .type-line')).toHaveText('AI engineer, full-stack developer and automation engineer.');
+  await expect(page.locator('.hero .type-line')).toBeVisible();
+  await expect(page.locator('.type-caret')).toHaveCount(0);
 });
 
 test('product image tilts under the pointer', async ({ page }) => {
@@ -83,8 +175,6 @@ test('product image tilts under the pointer', async ({ page }) => {
   const image = tilt.locator('.tilt-child');
   await tilt.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(400);
-  await expect(tilt).toHaveAttribute('data-max-angle', '20');
-  await expect(tilt).toHaveAttribute('data-perspective', '1000');
   const transform = await tilt.evaluate(node => {
     const child = node.querySelector<HTMLElement>('.tilt-child');
     const rect = node.getBoundingClientRect();
@@ -100,11 +190,14 @@ test('product image tilts under the pointer', async ({ page }) => {
   });
   expect(await tilt.evaluate(node => node.querySelector<HTMLElement>('.tilt-child')?.style.transform ?? '')).toBe('');
   const degrees = Math.max(...[...transform.matchAll(/(-?\d+\.\d+)deg/g)].map(match => Math.abs(Number(match[1]))));
-  expect(degrees).toBeGreaterThanOrEqual(18);
-  expect(degrees).toBeLessThanOrEqual(20);
+  expect(degrees).toBeGreaterThan(0);
+  expect(degrees).toBeLessThanOrEqual(2);
+  const transition = await image.evaluate(node => ({ duration: getComputedStyle(node).transitionDuration, easing: getComputedStyle(node).transitionTimingFunction }));
+  expect(transition.duration).toBe('0.25s');
+  expect(transition.easing).toBe('cubic-bezier(0.2, 0.7, 0.2, 1)');
 });
 
-test('page navigation still works without view transitions', async ({ page }) => {
+test('keyboard navigation preserves content', async ({ page }) => {
   await page.goto('/');
   await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   const link = page.locator('a[href="/work/agent-foundry/"]').first();
@@ -113,21 +206,60 @@ test('page navigation still works without view transitions', async ({ page }) =>
   await expect(page.locator('h1')).toContainText('Agent Foundry');
 });
 
+test('route transition uses the measured duration and easing', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Emulated mobile did not dispatch a view transition; navigation is tested separately.');
+  await page.addInitScript(() => {
+    window.addEventListener('pagereveal', event => {
+      if (!(event as Event & { viewTransition?: unknown }).viewTransition) return;
+      requestAnimationFrame(() => {
+        const style = getComputedStyle(document.documentElement, '::view-transition-new(root)');
+        sessionStorage.setItem('route-motion', JSON.stringify({ duration: style.animationDuration, easing: style.animationTimingFunction }));
+      });
+    });
+  });
+  await page.goto('/');
+  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  const link = page.locator('a[href="/work/agent-foundry/"]').first();
+  await link.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('h1')).toContainText('Agent Foundry');
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('route-motion'))).not.toBeNull();
+  const timing = await page.evaluate(() => JSON.parse(sessionStorage.getItem('route-motion')!));
+  expect(timing.duration).toBe('0.4s');
+  expect(timing.easing).toBe('cubic-bezier(0.2, 0.7, 0.2, 1)');
+});
+
 test('reduced motion disables animation and keeps content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'ready');
   await expect(page.locator('[data-motion="particle-field"]')).toHaveCount(1);
-  await expect(page.locator('[data-motion="typewriter"] .sr-only')).toHaveText(
+  await expect(page.locator('[data-motion="particle-field"]')).toHaveAttribute('data-running', 'false');
+  await expect(page.locator('.hero .type-line')).toHaveText(
     'AI engineer, full-stack developer and automation engineer.',
   );
   await expect(page.locator('[data-motion="count-up"]').first()).toHaveText('85.8%');
   await expect(page.locator('h1').first()).toBeVisible();
+  for (const process of ['agent', 'automation', 'pipeline']) {
+    const stages = page.locator(`[data-process="${process}"] .process-step`);
+    await expect(stages).toHaveCount(3);
+    expect(await stages.first().evaluate(node => getComputedStyle(node, '::after').animationName)).toBe('none');
+  }
 });
 
 test('axe passes during the hero entrance', async ({ page }) => {
   await page.goto('/');
-  await page.waitForTimeout(120);
+  const hero = page.locator('[data-motion="hero-intro"] > *').first();
+  await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready');
+  await hero.evaluate(node => {
+    const animation = node.getAnimations().find(item => item instanceof CSSAnimation && item.animationName === 'rise-only');
+    if (!animation) throw new Error('Hero entrance animation is unavailable');
+    animation.currentTime = 120;
+    animation.playbackRate = 0.01;
+    animation.play();
+  });
+  expect(await hero.evaluate(node => node.getAnimations().some(item => item.playState === 'running' && Number(item.currentTime) > 0 && Number(item.currentTime) < 400))).toBe(true);
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
   expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
+  expect(await hero.evaluate(node => node.getAnimations().some(item => item.playState === 'running' && Number(item.currentTime) < 400))).toBe(true);
 });

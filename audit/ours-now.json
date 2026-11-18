@@ -1,0 +1,222 @@
+{
+  "url": "https://youcef-chehboub.vercel.app/",
+  "audited_at": "2026-11-18",
+  "method": {
+    "browser": "Playwright, Chrome 155.0.8059.40, CDP protocol 1.3",
+    "viewport_css_px": [
+      1038,
+      802
+    ],
+    "device_pixel_ratio": 1.25,
+    "cpu_throttle": "none",
+    "inspection": "Live DOM and computed styles, CSSOM, Web Animations API, deployed JavaScript bundle; CDP Performance.enable/getMetrics; prefers-reduced-motion emulation; PerformanceObserver longtask and requestAnimationFrame sampling.",
+    "frame_measurement": "Three-second page-wide rAF interval samples. These measure all concurrent work in each window, not individual effect cost or compositor frames. p95 is the sorted interval at floor(n*0.95). Hover was sampled after the pointer entered the first project card, so does not isolate its transient transition. No CPU throttle, deployment trace, per-effect isolation, or 60-second heap test was performed.",
+    "long_task_measurement": "PerformanceObserver longtask entries during each 3-second sample, threshold 50ms; cannot attribute work to a particular effect. Startup outside the samples is not assessed.",
+    "effects_without_independent_samples": "Some effects remain unsampled as individually triggered windows; null denotes unavailable values. Triggered windows still include concurrent work and cannot attribute costs to individual effects.",
+    "follow_up": "Independent headless Playwright Chromium using CDP Performance.enable, same viewport and DPR, no CPU throttle; rAF intervals and long tasks measured during triggered windows. Hero covers 1200ms from observed hero animationstart; other windows include trigger and 1100ms observation. Results are page-wide, not effect-attributed."
+  },
+  "samples": [
+    {
+      "id": "hero-idle",
+      "duration_ms": 3000,
+      "frames": 178,
+      "frame_time_p95_ms": 16.9,
+      "frame_time_max_ms": 33.4,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "first-project-card-hover-steady",
+      "duration_ms": 3000,
+      "frames": 180,
+      "frame_time_p95_ms": 16.8,
+      "frame_time_max_ms": 17.3,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "hero-reduced-motion",
+      "duration_ms": 3000,
+      "frames": 173,
+      "frame_time_p95_ms": 17.2,
+      "frame_time_max_ms": 33.4,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "hero-entrance",
+      "start_ms": 4723.5999999940395,
+      "duration_ms": 1200,
+      "frames": 71,
+      "frame_time_p95_ms": 16.800000000000182,
+      "frame_time_max_ms": 50,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "count-up-intersection",
+      "start_ms": 6192.5999999940395,
+      "duration_ms": 1251.800000011921,
+      "frames": 75,
+      "frame_time_p95_ms": null,
+      "frame_time_max_ms": 17.199999999999818,
+      "long_tasks_over_50ms": null,
+      "observed_count_changes": 0,
+      "reason": "Count-up did not change during this window; likely started before scrolling."
+    },
+    {
+      "id": "scroll-reveal",
+      "start_ms": 7450.5999999940395,
+      "duration_ms": 1168.2000000178814,
+      "frames": 62,
+      "frame_time_p95_ms": 16.899999999999636,
+      "frame_time_max_ms": 133.19999999999982,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "tilt-pointer-movement",
+      "start_ms": 8624.699999988079,
+      "duration_ms": 1772.6000000238419,
+      "frames": 107,
+      "frame_time_p95_ms": 16.799999999999272,
+      "frame_time_max_ms": 17.200000000000728,
+      "long_tasks_over_50ms": []
+    },
+    {
+      "id": "button-press",
+      "start_ms": 10421.09999999404,
+      "duration_ms": 1564.4000000059605,
+      "frames": 94,
+      "frame_time_p95_ms": 16.799999999999272,
+      "frame_time_max_ms": 17,
+      "long_tasks_over_50ms": []
+    }
+  ],
+  "effects": [
+    {
+      "element": ".particles canvas",
+      "trigger": "mount with no-preference; animation loop while visible and intersecting; pointerdown adds a particle",
+      "keyframes_or_timeline": "2D canvas particles move and pulse continuously; initial count 160, speed 0.05, size 1; default variant has no maximum for pointer-added particles",
+      "duration_ms": null,
+      "easing": "continuous simulation, not a CSS easing",
+      "frame_time_p95_ms": 16.9,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "hero-idle sample; concurrent effects",
+      "canvas_or_webgl": "Canvas 2D observed via getContext instrumentation; no WebGL context observed",
+      "reduced_motion": "Canvas remains in DOM but initialization is skipped; no static particle drawing observed.",
+      "lifecycle": "Deployed bundle cancels rAF while document hidden or parent is offscreen, and restarts on return."
+    },
+    {
+      "element": ".hero-copy and .hero-visual",
+      "trigger": "page mount",
+      "keyframes_or_timeline": "rise-only: translateY(12px) to none; hero visual delay 60ms",
+      "duration_ms": 400,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "frame_time_p95_ms": 16.800000000000182,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "hero-entrance triggered page-wide sample; concurrent work remains and effect cost is not isolated",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Computed animation duration 0.01ms; content visible."
+    },
+    {
+      "element": ".type-line [data-motion=typewriter]",
+      "trigger": "page mount; cycles through three role labels",
+      "keyframes_or_timeline": "delete characters at 50ms each, type characters at random 120–160ms each, hold 1500ms; repeating",
+      "duration_ms": null,
+      "easing": "discrete timed character changes",
+      "frame_time_p95_ms": 16.9,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "hero-idle sample; concurrent effects",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Effect disabled; visual text stays AI engineer; screen-reader-only text contains all three roles."
+    },
+    {
+      "element": ".type-caret",
+      "trigger": "page mount",
+      "keyframes_or_timeline": "opacity 0 at 0%, 1 at 50%, 0 at 100%; repeats",
+      "duration_ms": 1000,
+      "easing": "ease",
+      "frame_time_p95_ms": 16.9,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "hero-idle sample; concurrent effects",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Computed duration 0.01ms and one iteration; static caret remains."
+    },
+    {
+      "element": "[data-reveal] sections and cards",
+      "trigger": "viewport entry where animation-timeline view() is supported; IntersectionObserver threshold 0.15 and bottom root margin -10% fallback",
+      "keyframes_or_timeline": "rise-only: translateY(12px) to none; view timeline entry to entry 20%; fallback 400ms; content stays opaque",
+      "duration_ms": null,
+      "easing": "linear on view timeline; fallback cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "frame_time_p95_ms": 16.899999999999636,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "scroll-reveal triggered page-wide sample; concurrent work remains and effect cost is not isolated",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Transform removed, content visible; animation/transition duration 0.01ms."
+    },
+    {
+      "element": ".stack-tools li",
+      "trigger": "parent reveal",
+      "keyframes_or_timeline": "rise-only with 30ms increment per item; observed 0–690ms delays",
+      "duration_ms": 400,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "frame_time_p95_ms": null,
+      "long_tasks_over_50ms": null,
+      "measurement_scope": "not independently sampled",
+      "canvas_or_webgl": false,
+      "reduced_motion": "CSS global reduction applies; content visible."
+    },
+    {
+      "element": "[data-motion=count-up]",
+      "trigger": "IntersectionObserver at 50% visibility",
+      "keyframes_or_timeline": "numeric value to final value over requestAnimationFrame; cubic ease-out formula 1-(1-p)^3",
+      "duration_ms": 700,
+      "easing": "cubic ease-out",
+      "frame_time_p95_ms": null,
+      "long_tasks_over_50ms": null,
+      "measurement_scope": "Not measured: no numeric changes observed in attempted intersection window; count-up may already have finished.",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Effect disabled; final numeric value displayed immediately."
+    },
+    {
+      "element": ".project-card .tilt-child",
+      "trigger": "mouse pointer move and leave",
+      "keyframes_or_timeline": "perspective 1000px; pointer-mapped rotateX/rotateY up to 20 degrees; reset to zero on leave",
+      "duration_ms": 400,
+      "easing": "cubic-bezier(0.03, 0.98, 0.52, 0.99)",
+      "frame_time_p95_ms": 16.799999999999272,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "tilt-pointer-movement triggered page-wide sample; concurrent work remains and effect cost is not isolated",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Pointer animation guarded by no-preference media query; disabled."
+    },
+    {
+      "element": ".card and .tile[data-lift]",
+      "trigger": "hover",
+      "keyframes_or_timeline": "translateY(-2px) and box-shadow change",
+      "duration_ms": 250,
+      "easing": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "frame_time_p95_ms": null,
+      "long_tasks_over_50ms": null,
+      "measurement_scope": "not independently sampled; first project card is not this selector",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Hover transform removed."
+    },
+    {
+      "element": ".btn",
+      "trigger": "active press",
+      "keyframes_or_timeline": "scale(0.95); hover background changes separately",
+      "duration_ms": 150,
+      "easing": "ease",
+      "frame_time_p95_ms": 16.799999999999272,
+      "long_tasks_over_50ms": [],
+      "measurement_scope": "button-press triggered page-wide sample; concurrent work remains and effect cost is not isolated",
+      "canvas_or_webgl": false,
+      "reduced_motion": "Active transform removed; global transition duration 0.01ms."
+    }
+  ],
+  "limitations": [
+    "Metrics are a short baseline on this machine, not a 60fps certification or 4x CPU-throttle trace.",
+    "The performance observer detects long tasks but cannot associate them with a particular effect; unsampled effects remain unknown.",
+    "The deployment already offers a restrained query variant, but this audit measures the default reference variant only.",
+    "Canvas heap stability over 60 seconds and JavaScript-off parity were not measured in this baseline.",
+    "Triggered samples include concurrent page activity; observer data cannot establish which effect caused any frame or task.",
+    "Triggered samples include concurrent page activity; observer data cannot establish which effect caused any frame or task."
+  ]
+}

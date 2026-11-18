@@ -1,0 +1,93 @@
+{
+  "collection_command": "npx lhci collect --config=lighthouserc.json",
+  "collection_exit": 0,
+  "assertion_command": "npx lhci assert --config=lighthouserc.json",
+  "assertion_exit": 0,
+  "aggregation": "LHCI default optimistic aggregation; individual home performance run reached 0.72.",
+  "runs": [
+    {
+      "url": "/",
+      "perf": 0.87,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/",
+      "perf": 0.72,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/",
+      "perf": 0.99,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/sentio/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/sentio/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/sentio/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/agent-foundry/",
+      "perf": 0.99,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/agent-foundry/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/agent-foundry/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/tradebot/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/tradebot/",
+      "perf": 1,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    },
+    {
+      "url": "/work/tradebot/",
+      "perf": 0.97,
+      "access": 1,
+      "best": 0.96,
+      "seo": 1
+    }
+  ]
+}

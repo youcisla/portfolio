@@ -32,6 +32,12 @@ test('prerendered text survives with JavaScript off', async ({ browser }) => {
   const noJsContext = await browser.newContext({ javaScriptEnabled: false });
   const noJsPage = await noJsContext.newPage();
   await noJsPage.goto('/');
+  await expect(noJsPage.locator('.hero .type-line')).toHaveText('AI engineer, full-stack developer and automation engineer.');
+  for (const process of ['agent', 'automation', 'pipeline']) {
+    const steps = noJsPage.locator(`[data-process="${process}"] .process-step`);
+    await expect(steps).toHaveCount(3);
+    for (let index = 0; index < 3; index++) await expect(steps.nth(index)).toBeVisible();
+  }
   const withoutJs = (await noJsPage.locator('body').innerText()).split(/\s+/).filter(Boolean);
   await noJsContext.close();
 

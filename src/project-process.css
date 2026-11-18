@@ -1,0 +1,68 @@
+.project-process {
+  padding: 4px 0 8px;
+}
+
+.project-process-label {
+  color: var(--ink-80);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.project-process-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.process-step {
+  position: relative;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 2px solid var(--hairline);
+  color: var(--ink-80);
+  font-size: 12px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.process-step::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-process-state='shown'] .process-step::after {
+    animation: process-highlight calc(var(--motion-count) / 3) var(--ease-out) both;
+    animation-play-state: running;
+  }
+
+  [data-process-state='shown'] .process-step:nth-child(2)::after {
+    animation-delay: calc(var(--motion-count) / 3);
+  }
+
+  [data-process-state='shown'] .process-step:nth-child(3)::after {
+    animation-delay: calc(var(--motion-count) * 2 / 3);
+  }
+
+  [data-process-active='false'] .process-step::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes process-highlight {
+  0% { opacity: 0; transform: scaleX(0); }
+  35%, 65% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}

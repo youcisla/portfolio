@@ -1,0 +1,147 @@
+{
+  "url": "https://60fps.design/",
+  "captured_at": "2026-11-18T20:01:52.975Z",
+  "status": "partial: representative homepage inspection; exact effect internals and attribution remain unmeasured",
+  "method": {
+    "tool": "Playwright Chromium plus CDP Performance.enable and Performance.getMetrics",
+    "browser": "HeadlessChrome 159.0.8154.6",
+    "viewport_css_px": [
+      1440,
+      900
+    ],
+    "device_scale_factor": 1,
+    "cpu_throttle": "none",
+    "sample": "requestAnimationFrame intervals and PerformanceObserver longtask entries during a roughly two-second Watch-link hover after navigation and 2s settling; one run; not a Chrome frame trace",
+    "limitations": [
+      "This gallery contains third-party videos; their internal keyframes/easing are baked into media and not inspectable as DOM animation.",
+      "The observed frame sample is page-wide, not attributable to an individual effect, and is not a 4x CPU test.",
+      "No early-load trace or frame-by-frame hover visual diff was captured; initial long tasks and unobserved effects are not characterized.",
+      "Canvas context type was not instrumented before page load, so 2D vs WebGL remains unknown.",
+      "Reduced-motion behavior is a brief snapshot, not a complete interaction audit."
+    ]
+  },
+  "effects": [
+    {
+      "element": "a[href=\"./shots/watch\"]",
+      "trigger": "pointer hover",
+      "keyframes_timeline": "No Web Animations API animations captured; sampled link and parent computed transform, opacity and background remained unchanged at 150ms and after 1s. Other descendant changes not ruled out.",
+      "duration_ms": null,
+      "easing": null,
+      "frame_time_p95_ms": 33.5,
+      "frame_sample_count": 104,
+      "frame_time_max_ms": 66.80000000000018,
+      "long_tasks": [],
+      "canvas_webgl": "No canvas attached to this link was identified",
+      "reduced_motion": "Link present after reload with reduced motion; hover not resampled under reduced motion."
+    },
+    {
+      "element": "video[slot=\"media\"] shot gallery",
+      "trigger": "Initial load; pointer hover over first video",
+      "keyframes_timeline": "Embedded MP4s; first video had preload none and remained paused at currentTime 0 after hover in headless session.",
+      "duration_ms": null,
+      "easing": null,
+      "frame_time_p95_ms": null,
+      "long_tasks": null,
+      "canvas_webgl": "video, not canvas",
+      "reduced_motion": "First three shot videos paused at time 0 after reload; does not establish behavior after activation."
+    },
+    {
+      "element": "Sponsor video",
+      "trigger": "autoplay attribute, loop",
+      "keyframes_timeline": "Embedded MP4, duration 7283ms according to media metadata; playback was paused in this browser snapshot.",
+      "duration_ms": 7283.333,
+      "easing": null,
+      "frame_time_p95_ms": null,
+      "long_tasks": null,
+      "canvas_webgl": "video, not canvas",
+      "reduced_motion": "autoplay and loop attributes remain present; video paused at time 0 in snapshot, reason undetermined."
+    },
+    {
+      "element": "39x39 canvas",
+      "trigger": "Unknown; present at initial and reduced-motion snapshots",
+      "keyframes_timeline": null,
+      "duration_ms": null,
+      "easing": null,
+      "frame_time_p95_ms": null,
+      "long_tasks": null,
+      "canvas_webgl": "One canvas element observed; context type and purpose unknown.",
+      "reduced_motion": "Canvas remained in DOM with same intrinsic size; no claim about its drawing behavior."
+    }
+  ],
+  "page_observations": {
+    "video_elements": 33,
+    "visible_video_elements": 3,
+    "active_dom_animations_at_snapshot": 0,
+    "cdp_performance_metrics_cumulative": [
+      {
+        "name": "LayoutDuration",
+        "value": 8.057305
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 29.549954
+      },
+      {
+        "name": "TaskDuration",
+        "value": 136.443542
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 56599560
+      }
+    ]
+  },
+  "reduced_snapshot": {
+    "matches": true,
+    "canvas": [
+      {
+        "width": 39,
+        "height": 39,
+        "outer": "<canvas style=\"width: 100%; height: 100%; background-color: rgba(255, 255, 255, 0);\" width=\"39\" height=\"39\"></canvas>"
+      }
+    ],
+    "videos": [
+      {
+        "autoplay": false,
+        "loop": false,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "src": "https://video.gumlet.io/66b49d08225b7b88f78b7b44/6ac725cf1bbc375977910ca3/main.mp4"
+      },
+      {
+        "autoplay": false,
+        "loop": false,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "src": "https://video.gumlet.io/66b49d08225b7b88f78b7b44/6a9e9ba32f578a19ae2569ae/main.mp4"
+      },
+      {
+        "autoplay": false,
+        "loop": false,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "src": "https://video.gumlet.io/66b49d08225b7b88f78b7b44/6a9e9e212f578a19ae25f6c8/main.mp4"
+      },
+      {
+        "autoplay": true,
+        "loop": true,
+        "paused": true,
+        "readyState": 4,
+        "currentTime": 0,
+        "src": "https://storage.googleapis.com/mobbin-external-assets/mobbin-mcp_1080x1080_60fps.mp4"
+      },
+      {
+        "autoplay": false,
+        "loop": false,
+        "paused": true,
+        "readyState": 0,
+        "currentTime": 0,
+        "src": "https://video.gumlet.io/66b49d08225b7b88f78b7b44/6ac725b141d1f14ce0974139/main.mp4"
+      }
+    ],
+    "animations": 0
+  }
+}

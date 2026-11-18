@@ -3,7 +3,7 @@ import { track } from '@vercel/analytics';
 import { CountUp, useReveal } from './motion';
 import { ParticleField } from './ParticleField';
 import { TiltImage } from './TiltImage';
-import { Typewriter } from './Typewriter';
+import { ProjectProcess } from './ProjectProcess';
 import { ContributionCalendar } from './ContributionCalendar';
 import stack from './data/stack.json';
 import enablement from './data/enablement.json';
@@ -46,10 +46,11 @@ function ProjectTile({ project }: { project: Project; index: number }) {
   return (
     <article className="project-card" data-reveal="pending" data-lift>
       <div className="project-card-view">
-        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : <div className="project-thumb" aria-hidden="true" />}
+        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : null}
         <p className="project-kicker">{project.kicker}</p>
         <h3 className="project-name">{project.name}</h3>
         <p className="project-body">{project.body}</p>
+        <ProjectProcess project={project.name} />
         <div className="chips">
           {project.tags.map(tag => (
             <span key={tag} className="chip">
@@ -122,7 +123,7 @@ export function App() {
             <div className="hero-copy">
               <p className="hero-greeting">Hi there, I am</p>
               <h1 className="hero-name">Youcef Chehboub</h1>
-              <Typewriter />
+              <p className="lead type-line">AI engineer, full-stack developer and automation engineer.</p>
               <p className="hero-lead">
                 I build agent products, web platforms and the data pipelines behind them. Measurement
                 first: a number earns trust, or it does not ship.
@@ -140,9 +141,6 @@ export function App() {
                 <a className="social-dot" href={LINKEDIN} target="_blank" rel="noreferrer" aria-label="LinkedIn" onClick={() => track('social_click', { network: 'linkedin' })}>LI</a>
                 <a className="social-dot" href={`mailto:${EMAIL}`} aria-label="Email" onClick={() => track('email_click')}>@</a>
               </div>
-            </div>
-            <div className="hero-visual" aria-hidden="true">
-              <span className="hero-monogram">YC</span>
             </div>
           </div>
         </section>

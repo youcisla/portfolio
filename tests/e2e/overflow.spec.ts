@@ -24,3 +24,19 @@ test('no horizontal overflow at 200 percent zoom', async ({ page }) => {
   }));
   expect(result.scroll).toBeLessThanOrEqual(result.viewport + 1);
 });
+
+test('hero actions fit in the first 320 by 640 viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/');
+  await page.waitForTimeout(450);
+  const actions = page.locator('.hero-actions a');
+  await expect(actions).toHaveCount(2);
+  for (let index = 0; index < 2; index++) {
+    const bounds = await actions.nth(index).boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x).toBeGreaterThanOrEqual(0);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320);
+    expect(bounds!.y).toBeGreaterThanOrEqual(0);
+    expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(640);
+  }
+});

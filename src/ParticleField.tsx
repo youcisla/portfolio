@@ -2,13 +2,9 @@ import { useEffect, useRef } from 'react';
 import { motionAllowed } from './motion';
 import { variant } from './variant';
 
-const REFERENCE = { count: 160, max: Number.POSITIVE_INFINITY, size: 1, speed: 0.05, opacityMax: 1 };
-const RESTRAINED = { count: 70, max: 200, size: 1.1, speed: 0.025, opacityMax: 0.35 };
-const settings = variant === 'restrained' ? RESTRAINED : REFERENCE;
-const COUNT = settings.count;
-const MAX = settings.max;
-const SIZE = settings.size;
-const SPEED = settings.speed;
+const settings = variant === 'restrained'
+  ? { count: 70, speed: 0.025, opacity: 0.22 }
+  : { count: 120, speed: 0.05, opacity: 0.3 };
 
 export function ParticleField() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -16,98 +12,92 @@ export function ParticleField() {
   useEffect(() => {
     const canvas = ref.current;
     const host = canvas?.parentElement;
-    if (!canvas || !host || !motionAllowed()) return;
-    const context = canvas.getContext('2d');
-    if (!context) return;
+    if (!canvas || !host) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let dispose = () => {};
 
-    const points = Array.from({ length: COUNT }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: SPEED,
-      vy: (Math.random() - 0.5) * 0.12,
-      phase: Math.random() * Math.PI * 2,
-      min: 0.05,
-      max: 0.05 + Math.random() * (settings.opacityMax - 0.05),
-    }));
+    const setup = () => {
+      dispose();
+      if (!motionAllowed()) return;
+      const context = canvas.getContext('2d');
+      if (!context) return;
+      const points = Array.from({ length: settings.count }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        vy: (Math.random() - 0.5) * 0.05,
+      }));
+      let dpr = 1;
+      let width = 1;
+      let height = 1;
+      const resize = () => {
+        const rect = canvas.getBoundingClientRect();
+        width = Math.max(1, rect.width);
+        height = Math.max(1, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(2_000_000 / (width * height)), 4096 / width, 4096 / height);
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+      };
+      resize();
+      window.addEventListener('resize', resize);
 
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width * devicePixelRatio));
-      canvas.height = Math.max(1, Math.floor(rect.height * devicePixelRatio));
-    };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const push = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      points.push({
-        x: (event.clientX - rect.left) / rect.width,
-        y: (event.clientY - rect.top) / rect.height,
-        vx: SPEED,
-        vy: (Math.random() - 0.5) * 0.12,
-        phase: Math.random() * Math.PI * 2,
-        min: 0.05,
-        max: settings.opacityMax,
-      });
-      if (points.length > MAX) points.shift();
-    };
-    host.addEventListener('pointerdown', push);
-
-    let frame = 0;
-    let running = true;
-    let last = performance.now();
-    let elapsed = 0;
-    const step = (now: number) => {
-      if (!running) return;
-      const delta = Math.min(50, now - last) / (1000 / 60);
-      last = now;
-      elapsed += delta;
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      for (const point of points) {
-        point.x += (point.vx / (canvas.width / devicePixelRatio)) * delta;
-        point.y += (point.vy / (canvas.height / devicePixelRatio)) * delta;
-        if (point.x > 1.02) point.x = -0.02;
-        if (point.y < -0.02) point.y = 1.02;
-        if (point.y > 1.02) point.y = -0.02;
-        const pulse = 0.5 + 0.5 * Math.sin(elapsed / 60 + point.phase);
-        const opacity = point.min + (point.max - point.min) * pulse;
+      let frame = 0;
+      let running = false;
+      let visible = false;
+      let last = 0;
+      const step = (now: number) => {
+        if (!running) return;
+        const delta = Math.min(50, now - last) / (1000 / 60);
+        last = now;
+        context.clearRect(0, 0, canvas.width, canvas.height);
         context.beginPath();
-        context.arc(point.x * canvas.width, point.y * canvas.height, SIZE * devicePixelRatio, 0, Math.PI * 2);
-        context.fillStyle = `rgba(29, 29, 31, ${opacity.toFixed(3)})`;
+        for (const point of points) {
+          point.x += settings.speed / width * delta;
+          point.y += point.vy / height * delta;
+          if (point.x > 1.02) point.x = -0.02;
+          if (point.y < -0.02) point.y = 1.02;
+          if (point.y > 1.02) point.y = -0.02;
+          const x = point.x * canvas.width;
+          const y = point.y * canvas.height;
+          context.moveTo(x + dpr, y);
+          context.arc(x, y, dpr, 0, Math.PI * 2);
+        }
+        context.fillStyle = 'rgba(180, 215, 255, ' + settings.opacity + ')';
         context.fill();
-      }
-      frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-
-    let visible = true;
-    const visibility = () => {
-      running = !document.hidden && visible;
-      if (running) {
-        last = performance.now();
         frame = requestAnimationFrame(step);
-      } else {
-        cancelAnimationFrame(frame);
-      }
-    };
-    document.addEventListener('visibilitychange', visibility);
-    const observer = new IntersectionObserver(entries => {
-      visible = entries[0]?.isIntersecting ?? true;
-      if (visible && !running && !document.hidden) visibility();
-      if (!visible) {
+      };
+      const update = () => {
+        const shouldRun = visible && !document.hidden;
+        if (shouldRun === running) return;
+        running = shouldRun;
+        canvas.dataset.running = String(running);
+        if (running) {
+          last = performance.now();
+          frame = requestAnimationFrame(step);
+        } else {
+          cancelAnimationFrame(frame);
+        }
+      };
+      const observer = new IntersectionObserver(entries => {
+        visible = entries[0]?.isIntersecting ?? false;
+        update();
+      });
+      observer.observe(host);
+      document.addEventListener('visibilitychange', update);
+      dispose = () => {
         running = false;
+        canvas.dataset.running = 'false';
         cancelAnimationFrame(frame);
-      }
-    });
-    observer.observe(host);
-
+        observer.disconnect();
+        document.removeEventListener('visibilitychange', update);
+        window.removeEventListener('resize', resize);
+        context.clearRect(0, 0, canvas.width, canvas.height);
+      };
+    };
+    setup();
+    preference.addEventListener('change', setup);
     return () => {
-      running = false;
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      document.removeEventListener('visibilitychange', visibility);
-      window.removeEventListener('resize', resize);
-      host.removeEventListener('pointerdown', push);
+      preference.removeEventListener('change', setup);
+      dispose();
     };
   }, []);
 
@@ -116,11 +106,12 @@ export function ParticleField() {
       ref={ref}
       className="particles"
       data-motion="particle-field"
-      data-count={COUNT}
+      data-count={settings.count}
+      data-max={settings.count}
       data-variant={variant}
-      data-speed={SPEED}
-      data-size={SIZE}
-      data-click-push="1"
+      data-speed={settings.speed}
+      data-click-push="0"
+      data-running="false"
       aria-hidden="true"
     />
   );

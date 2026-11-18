@@ -56,6 +56,9 @@ test('every rendered number comes from the claims ledger', async ({ page }) => {
     const text = await page.locator('main').evaluate(element => {
       const clone = element.cloneNode(true) as HTMLElement;
       clone.querySelectorAll('.chips, svg, .calendar').forEach(node => node.remove());
+      clone.querySelectorAll('[data-motion="count-up"]').forEach(node => {
+        if (node.previousElementSibling?.classList.contains('sr-only')) node.previousElementSibling.remove();
+      });
       return clone.innerText;
     });
     // Licence names such as "Apache-2.0" are identifiers, not measurements.

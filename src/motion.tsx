@@ -7,10 +7,6 @@ export const motionAllowed = () =>
 export function useReveal() {
   useEffect(() => {
     if (!motionAllowed()) return;
-    if (CSS.supports('animation-timeline: view()')) {
-      document.querySelectorAll('[data-reveal]').forEach(node => node.setAttribute('data-reveal', 'shown'));
-      return;
-    }
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
@@ -26,6 +22,34 @@ export function useReveal() {
     });
     return () => observer.disconnect();
   }, []);
+}
+
+// Keep the labels visible at all times; only their decorative emphasis is animated.
+export function useProcessReveal() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !motionAllowed()) return;
+    let visible = false;
+    const sync = () => {
+      node.setAttribute('data-process-active', String(visible && document.visibilityState === 'visible'));
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        visible = entry.isIntersecting;
+        if (visible) node.setAttribute('data-process-state', 'shown');
+        sync();
+      }
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    document.addEventListener('visibilitychange', sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+  return ref;
 }
 
 type Format = 'percent' | 'integer' | 'decimal';
@@ -66,8 +90,9 @@ export function CountUp({ value, format }: { value: number; format: Format }) {
   }, [value, format]);
 
   return (
-    <span ref={ref} data-motion="count-up">
-      {render(value, format)}
+    <span>
+      <span className="sr-only">{render(value, format)}</span>
+      <span ref={ref} data-motion="count-up" aria-hidden="true">{render(value, format)}</span>
     </span>
   );
 }
