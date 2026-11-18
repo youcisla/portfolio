@@ -2,8 +2,7 @@ import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const token =
-  process.env.PROFILE_TOKEN ??
-  process.env.GITHUB_TOKEN ??
+  [process.env.PROFILE_TOKEN, process.env.GITHUB_TOKEN].find(value => value && value.trim()) ??
   execSync('gh auth token', { encoding: 'utf8' }).trim();
 const LOGIN = process.env.STACK_LOGIN ?? 'youcisla';
 const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' };
