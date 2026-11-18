@@ -28,6 +28,8 @@
       "max_age_days": 120,
       "status": "verified"
     },
+    "af_npm_weekly": {"value": 14, "unit": "downloads/week", "source": "https://api.npmjs.org/downloads/point/last-week/@youcisla/agent-foundry", "method": "npm weekly downloads for the published package, last full week", "measured_at": "2026-11-17", "max_age_days": 30, "status": "verified"},
+    "af_github_stars": {"value": 1, "unit": "stars", "source": "github:youcisla/Agent-Foundry", "method": "stargazers_count from the GitHub API", "measured_at": "2026-11-18", "max_age_days": 30, "status": "verified"},
     "af_routing_top1": {
       "value": 0.858407,
       "unit": "rate",

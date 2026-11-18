@@ -1,37 +1,45 @@
 {
-  "generated_at": "2026-11-17T22:41:12.387Z",
+  "generated_at": "2026-11-18T11:04:53.985Z",
   "metrics": {
     "af_skills": {
       "value": 41,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_agents": {
       "value": 3,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_gates": {
       "value": 20,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_routing_top1": {
       "value": 0.858407,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_routing_top3": {
       "value": 0.99115,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_routing_cases": {
       "value": 113,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_routing_dev": {
       "value": 82,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     },
     "af_routing_holdout": {
       "value": 31,
+      "measured_at": "2026-11-18"
+    },
+    "af_npm_weekly": {
+      "value": 14,
       "measured_at": "2026-11-17"
+    },
+    "af_github_stars": {
+      "value": 1,
+      "measured_at": "2026-11-18"
     },
     "tradebot_positions": {
       "value": 1074,
@@ -55,7 +63,7 @@
     },
     "nyc_parquet_gb": {
       "value": 7.8,
-      "measured_at": "2026-11-17"
+      "measured_at": "2026-11-18"
     }
   }
 }

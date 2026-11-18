@@ -34,6 +34,12 @@ metrics.af_routing_cases = { value: routing.corpus.cases, measured_at: today };
 metrics.af_routing_dev = { value: routing.corpus.splits.dev, measured_at: today };
 metrics.af_routing_holdout = { value: routing.corpus.splits.holdout, measured_at: today };
 
+const npmWeek = await json('https://api.npmjs.org/downloads/point/last-week/@youcisla/agent-foundry');
+metrics.af_npm_weekly = { value: npmWeek.downloads, measured_at: npmWeek.end };
+
+const repoApi = await json('https://api.github.com/repos/youcisla/Agent-Foundry');
+metrics.af_github_stars = { value: repoApi.stargazers_count, measured_at: today };
+
 const measurement = await json(`${RAW}/TradeBot/main/state/measurement.json`);
 const measuredAt = measurement.generated_at.slice(0, 10);
 metrics.tradebot_positions = { value: measurement.pooled.positions, measured_at: measuredAt };

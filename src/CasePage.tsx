@@ -8,6 +8,7 @@ type CaseStudy = {
   sections: Array<[string, string]>;
   limits: string;
   reproduce: string;
+  packages?: Array<[string, string]>;
 };
 
 const cases: CaseStudy[] = [
@@ -33,12 +34,16 @@ const cases: CaseStudy[] = [
       ['Problem', 'Coding agents drift: they over-comment, over-install, and skip verification.'],
       ['Constraint', 'Local-first, no cloud account, no telemetry, one Python package.'],
       ['Decision', `Encode the workflow as skills, ${m.af_agents.value} agent roles, and ${m.af_gates.value} verification gates run from a single script.`],
-      ['Result', `${m.af_skills.value} original skills and ${m.af_agents.value} agent roles, with a routing evaluation at ${pct(m.af_routing_top1.value)} top-1 and ${pct(m.af_routing_top3.value)} top-3 across ${m.af_routing_cases.value} cases (${m.af_routing_dev.value} dev, ${m.af_routing_holdout.value} holdout).`],
+      ['Result', `${m.af_skills.value} original skills and ${m.af_agents.value} agent roles, with a routing evaluation at ${pct(m.af_routing_top1.value)} top-1 and ${pct(m.af_routing_top3.value)} top-3 across ${m.af_routing_cases.value} cases (${m.af_routing_dev.value} dev, ${m.af_routing_holdout.value} holdout). Published on npm and PyPI with ${m.af_github_stars.value} GitHub star and ${m.af_npm_weekly.value} npm downloads in the last week at snapshot.`],
     ],
     limits:
       'No hosted service and no guarantee that a skill helps every task. Two optional skills carry their own Apache-2.0 licence. The routing corpus is small and English-only.',
     reproduce:
       'python scripts/check.py --gate route-eval --json, then compare evals/routing/baseline.json.',
+    packages: [
+      ['npm', 'https://www.npmjs.com/package/@youcisla/agent-foundry'],
+      ['PyPI', 'https://pypi.org/project/agent-foundry-runtime/'],
+    ],
   },
   {
     slug: 'tradebot',
@@ -113,6 +118,20 @@ export function CasePage({ slug }: { slug: string }) {
                 </a>
               ) : null}
             </div>
+            {study.packages ? (
+              <p className="caption">
+                Published on{' '}
+                {study.packages.map(([label, href], index) => (
+                  <span key={label}>
+                    {index > 0 ? ' and ' : ''}
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {label}
+                    </a>
+                  </span>
+                ))}
+                .
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
