@@ -52,7 +52,7 @@ Six animations, from three primitives: an IntersectionObserver reveal, a `reques
 
 `.github/workflows/ci.yml` runs on pull requests and on pushes to `portfolio` and `main`: claims verification against the committed snapshot, strict TypeScript, build and prerender, Playwright with axe at WCAG 2.2 AA, link checking with lychee, and Lighthouse budgets. Failures appear in CI; `npm run build` itself runs no browser checks.
 
-Budget in `lighthouserc.json`: performance ≥ 0.85, accessibility 1.00, best practices 0.90, SEO 1.00. `.github/workflows/monthly.yml` regenerates the ledger, re-verifies it, re-checks links and opens an issue on any failure.
+Budget in `lighthouserc.json`: performance ≥ 0.85, accessibility 1.00, best practices 0.90, SEO 1.00. `.github/workflows/monthly.yml` regenerates the ledger, the stack snapshot and the contribution calendar, re-verifies them, rebuilds, re-checks links and opens an issue on any failure. Contribution regeneration needs a `PROFILE_TOKEN` secret with the `read:user` scope; the step is skipped without it.
 
 ## Deployment
 

@@ -9,6 +9,8 @@ permissions:
 jobs:
   drift:
     runs-on: ubuntu-latest
+    env:
+      PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,6 +20,14 @@ jobs:
       - run: npm ci --legacy-peer-deps
       - run: npm run claims:regen
       - run: npm run claims:verify
+      - name: Regenerate stack
+        run: npm run stack:regen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Regenerate contributions
+        if: env.PROFILE_TOKEN != ''
+        run: npm run contributions:regen
+      - run: npm run data:verify
       - run: npm run build
       - name: Link check
         uses: lycheeverse/lychee-action@v2
@@ -31,4 +41,4 @@ jobs:
         run: |
           gh issue create \
             --title "Monthly drift check failed" \
-            --body "Claims or links drifted. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --body "Claims, data or links drifted. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
