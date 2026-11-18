@@ -698,7 +698,7 @@ html[data-motion="ready"] [data-reveal="shown"] .stack-tools li {
   transition: transform 400ms cubic-bezier(0.03, 0.98, 0.52, 0.99);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .nav-links {
     gap: 14px;
   }
@@ -1110,6 +1110,14 @@ h3 {
   width: 100%;
   height: auto;
   border-radius: 4px;
+}
+
+.project-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 4px;
+  background: var(--parchment);
+  border: 1px solid var(--hairline);
 }
 
 .project-kicker {

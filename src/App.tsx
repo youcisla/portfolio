@@ -46,7 +46,7 @@ function ProjectTile({ project }: { project: Project; index: number }) {
   return (
     <article className="project-card" data-reveal="pending" data-lift>
       <div className="project-card-view">
-        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : null}
+        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : <div className="project-thumb" aria-hidden="true" />}
         <p className="project-kicker">{project.kicker}</p>
         <h3 className="project-name">{project.name}</h3>
         <p className="project-body">{project.body}</p>
