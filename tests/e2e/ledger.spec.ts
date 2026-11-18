@@ -5,6 +5,16 @@ import { ROUTES } from '../../scripts/routes.mjs';
 const { metrics } = JSON.parse(
   readFileSync(new URL('../../src/data/claims.json', import.meta.url), 'utf8'),
 ) as { metrics: Record<string, { value: number }> };
+const stack = JSON.parse(readFileSync(new URL('../../src/data/stack.json', import.meta.url), 'utf8')) as {
+  repositories: number;
+  workflowRepositories: number;
+  tools: unknown[];
+  n8n: { workflows: number };
+  measured_at: string;
+};
+const contributions = JSON.parse(
+  readFileSync(new URL('../../src/data/contributions.json', import.meta.url), 'utf8'),
+) as { total: number; measured_at: string };
 
 const formats = (value: number): string[] => {
   const out = new Set<string>();
@@ -21,6 +31,17 @@ const formats = (value: number): string[] => {
 };
 
 const ledger = new Set(Object.values(metrics).flatMap(metric => formats(metric.value)));
+for (const value of [
+  stack.repositories,
+  stack.workflowRepositories,
+  stack.tools.length,
+  stack.n8n.workflows,
+  contributions.total,
+  ...stack.measured_at.split('-').map(Number),
+  ...contributions.measured_at.split('-').map(Number),
+]) {
+  for (const token of formats(value)) ledger.add(token);
+}
 
 const isYearOrSmallCount = (token: string) =>
   /^(19|20)\d\d$/.test(token) || /^\d{1,2}$/.test(token);
@@ -28,10 +49,12 @@ const isYearOrSmallCount = (token: string) =>
 test('every rendered number comes from the claims ledger', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(route);
-    // Tag chips hold technology names such as "Python 3.12", not claims.
+    await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'));
+    await page.waitForTimeout(900);
+    // Tag chips hold technology names such as "Python 3.12", not claims; SVG titles are per-day tooltips.
     const text = await page.locator('main').evaluate(element => {
       const clone = element.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll('.chips').forEach(chip => chip.remove());
+      clone.querySelectorAll('.chips, svg').forEach(node => node.remove());
       return clone.innerText;
     });
     // Licence names such as "Apache-2.0" are identifiers, not measurements.

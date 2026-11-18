@@ -541,16 +541,205 @@ dd {
   }
 }
 
+
+/* Motion system: tokens, one reveal primitive, one hover primitive. */
+:root {
+  --motion-fast: 150ms;
+  --motion-medium: 250ms;
+  --motion-slow: 400ms;
+  --motion-count: 700ms;
+  --motion-distance: 12px;
+  --motion-stagger: 60ms;
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(calc(-50% - 16px));
+  }
+}
+
+html[data-motion="ready"] [data-reveal]:not([data-reveal="shown"]) {
+  opacity: 0;
+}
+
+html[data-motion="ready"] [data-reveal="shown"] {
+  animation: rise-in var(--motion-slow) var(--ease-out) both;
+}
+
+html[data-motion="ready"] .hero-intro > * {
+  animation: rise-in var(--motion-slow) var(--ease-out) both;
+}
+
+html[data-motion="ready"] .hero-intro > :nth-child(2) {
+  animation-delay: var(--motion-stagger);
+}
+
+html[data-motion="ready"] .hero-intro > :nth-child(3) {
+  animation-delay: calc(var(--motion-stagger) * 2);
+}
+
+.card,
+.tile[data-lift] {
+  transition:
+    transform var(--motion-medium) var(--ease-out),
+    box-shadow var(--motion-medium) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover,
+  .tile[data-lift]:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--product-shadow);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee ul {
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0 32px 0 0;
+  list-style: none;
+}
+
+.marquee li {
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  color: var(--body-muted);
+  white-space: nowrap;
+}
+
+.calendar {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.calendar-cell--0 {
+  fill: #d9d9de;
+}
+
+.calendar-cell--1 {
+  fill: #a8cdf2;
+}
+
+.calendar-cell--2 {
+  fill: #61a5e6;
+}
+
+.calendar-cell--3 {
+  fill: #297fd6;
+}
+
+.calendar-cell--4 {
+  fill: #0066cc;
+}
+
+.tile--dark .calendar-cell--0 {
+  fill: #3a3a3c;
+}
+
+.tile--dark .calendar-cell--1 {
+  fill: #1f4d7a;
+}
+
+.tile--dark .calendar-cell--2 {
+  fill: #146fb8;
+}
+
+.tile--dark .calendar-cell--3 {
+  fill: #2997ff;
+}
+
+.tile--dark .calendar-cell--4 {
+  fill: #86c5ff;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-fast);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .btn {
-    transition: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .btn:active {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn:active,
+  .card:hover,
+  .tile[data-lift]:hover {
     transform: none;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .marquee ul[aria-hidden="true"] {
+    display: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }

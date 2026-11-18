@@ -1,0 +1,848 @@
+{
+  "languages": [
+    {
+      "name": "TypeScript",
+      "bytes": 42761997,
+      "share": 0.3735
+    },
+    {
+      "name": "HTML",
+      "bytes": 19284581,
+      "share": 0.1684
+    },
+    {
+      "name": "Python",
+      "bytes": 19089017,
+      "share": 0.1667
+    },
+    {
+      "name": "Jupyter Notebook",
+      "bytes": 9367574,
+      "share": 0.0818
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 7645626,
+      "share": 0.0668
+    },
+    {
+      "name": "PHP",
+      "bytes": 5771648,
+      "share": 0.0504
+    },
+    {
+      "name": "Twig",
+      "bytes": 3570870,
+      "share": 0.0312
+    },
+    {
+      "name": "CSS",
+      "bytes": 3083651,
+      "share": 0.0269
+    },
+    {
+      "name": "Rust",
+      "bytes": 1371724,
+      "share": 0.012
+    },
+    {
+      "name": "Shell",
+      "bytes": 1122428,
+      "share": 0.0098
+    },
+    {
+      "name": "PLpgSQL",
+      "bytes": 603896,
+      "share": 0.0053
+    },
+    {
+      "name": "SCSS",
+      "bytes": 147976,
+      "share": 0.0013
+    },
+    {
+      "name": "Makefile",
+      "bytes": 115636,
+      "share": 0.001
+    },
+    {
+      "name": "Jinja",
+      "bytes": 96374,
+      "share": 0.0008
+    },
+    {
+      "name": "PowerShell",
+      "bytes": 88628,
+      "share": 0.0008
+    },
+    {
+      "name": "Swift",
+      "bytes": 86447,
+      "share": 0.0008
+    },
+    {
+      "name": "Batchfile",
+      "bytes": 75104,
+      "share": 0.0007
+    },
+    {
+      "name": "Java",
+      "bytes": 37424,
+      "share": 0.0003
+    },
+    {
+      "name": "Go",
+      "bytes": 33564,
+      "share": 0.0003
+    },
+    {
+      "name": "Hack",
+      "bytes": 23397,
+      "share": 0.0002
+    },
+    {
+      "name": "Apex",
+      "bytes": 17953,
+      "share": 0.0002
+    },
+    {
+      "name": "C",
+      "bytes": 17408,
+      "share": 0.0002
+    },
+    {
+      "name": "HCL",
+      "bytes": 15630,
+      "share": 0.0001
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 13969,
+      "share": 0.0001
+    },
+    {
+      "name": "OCaml",
+      "bytes": 11037,
+      "share": 0.0001
+    },
+    {
+      "name": "C++",
+      "bytes": 10428,
+      "share": 0.0001
+    },
+    {
+      "name": "Tape",
+      "bytes": 10041,
+      "share": 0.0001
+    },
+    {
+      "name": "TSQL",
+      "bytes": 5969,
+      "share": 0.0001
+    },
+    {
+      "name": "Go Template",
+      "bytes": 4796,
+      "share": 0
+    },
+    {
+      "name": "Dart",
+      "bytes": 3201,
+      "share": 0
+    },
+    {
+      "name": "Procfile",
+      "bytes": 37,
+      "share": 0
+    }
+  ],
+  "tools": [
+    {
+      "name": "GitHub Actions",
+      "repos": 6
+    },
+    {
+      "name": "Docker Compose",
+      "repos": 4
+    },
+    {
+      "name": "fastapi",
+      "repos": 3
+    },
+    {
+      "name": "httpx",
+      "repos": 3
+    },
+    {
+      "name": "numpy",
+      "repos": 3
+    },
+    {
+      "name": "pandas",
+      "repos": 3
+    },
+    {
+      "name": "pyspark",
+      "repos": 3
+    },
+    {
+      "name": "pytest",
+      "repos": 3
+    },
+    {
+      "name": "python-dotenv",
+      "repos": 3
+    },
+    {
+      "name": "uvicorn",
+      "repos": 3
+    },
+    {
+      "name": "MetaTrader5",
+      "repos": 2
+    },
+    {
+      "name": "mypy",
+      "repos": 2
+    },
+    {
+      "name": "psycopg2-binary",
+      "repos": 2
+    },
+    {
+      "name": "pydantic",
+      "repos": 2
+    },
+    {
+      "name": "pytest-cov",
+      "repos": 2
+    },
+    {
+      "name": "pytest-mock",
+      "repos": 2
+    },
+    {
+      "name": "pyyaml",
+      "repos": 2
+    },
+    {
+      "name": "react",
+      "repos": 2
+    },
+    {
+      "name": "react-dom",
+      "repos": 2
+    },
+    {
+      "name": "requests",
+      "repos": 2
+    },
+    {
+      "name": "ruff",
+      "repos": 2
+    },
+    {
+      "name": "tzdata",
+      "repos": 2
+    },
+    {
+      "name": "aiohttp",
+      "repos": 1
+    },
+    {
+      "name": "aiokafka",
+      "repos": 1
+    },
+    {
+      "name": "aiosqlite",
+      "repos": 1
+    },
+    {
+      "name": "arch",
+      "repos": 1
+    },
+    {
+      "name": "argon2-cffi",
+      "repos": 1
+    },
+    {
+      "name": "bcrypt",
+      "repos": 1
+    },
+    {
+      "name": "cli",
+      "repos": 1
+    },
+    {
+      "name": "click",
+      "repos": 1
+    },
+    {
+      "name": "core",
+      "repos": 1
+    },
+    {
+      "name": "cryptography",
+      "repos": 1
+    },
+    {
+      "name": "datasketch",
+      "repos": 1
+    },
+    {
+      "name": "defusedxml",
+      "repos": 1
+    },
+    {
+      "name": "dom",
+      "repos": 1
+    },
+    {
+      "name": "drei",
+      "repos": 1
+    },
+    {
+      "name": "faiss-cpu",
+      "repos": 1
+    },
+    {
+      "name": "fastmcp",
+      "repos": 1
+    },
+    {
+      "name": "fiber",
+      "repos": 1
+    },
+    {
+      "name": "framer-motion",
+      "repos": 1
+    },
+    {
+      "name": "fredapi",
+      "repos": 1
+    },
+    {
+      "name": "freezegun",
+      "repos": 1
+    },
+    {
+      "name": "googleapis",
+      "repos": 1
+    },
+    {
+      "name": "hdfs",
+      "repos": 1
+    },
+    {
+      "name": "hmmlearn",
+      "repos": 1
+    },
+    {
+      "name": "import-linter",
+      "repos": 1
+    },
+    {
+      "name": "ipykernel",
+      "repos": 1
+    }
+  ],
+  "repositories": 121,
+  "repositoryLanguages": [
+    {
+      "name": "Accelerated-Admission-Application-Form",
+      "language": null
+    },
+    {
+      "name": "Agent-Foundry",
+      "language": "Python"
+    },
+    {
+      "name": "AI-Tests",
+      "language": "Python"
+    },
+    {
+      "name": "AiFramework",
+      "language": "HTML"
+    },
+    {
+      "name": "AirBNB",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "Algorithme-Of-HUFFMAN",
+      "language": "OCaml"
+    },
+    {
+      "name": "allepsteinfiles",
+      "language": "TypeScript"
+    },
+    {
+      "name": "AngluarDjango",
+      "language": "JavaScript"
+    },
+    {
+      "name": "APOL-Home-Email-Issue",
+      "language": null
+    },
+    {
+      "name": "APOLgraph",
+      "language": "HTML"
+    },
+    {
+      "name": "APOLnpm",
+      "language": "HTML"
+    },
+    {
+      "name": "ApolSch",
+      "language": "HTML"
+    },
+    {
+      "name": "APOLv2",
+      "language": null
+    },
+    {
+      "name": "application-online",
+      "language": "TypeScript"
+    },
+    {
+      "name": "ArchitechtureBigData",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "ASL-AI",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "AutoMusic",
+      "language": "Python"
+    },
+    {
+      "name": "aylin-aesthetics",
+      "language": "TypeScript"
+    },
+    {
+      "name": "BidVerse",
+      "language": "TypeScript"
+    },
+    {
+      "name": "BigDataProject",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Challenge-Big-Data",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "ChicagoCrimes",
+      "language": "HTML"
+    },
+    {
+      "name": "Communicate-AI",
+      "language": "JavaScript"
+    },
+    {
+      "name": "Configuration-r-seau-Debian",
+      "language": null
+    },
+    {
+      "name": "ContentFactory",
+      "language": "Python"
+    },
+    {
+      "name": "Creating-an-AI-Model-for-Queue-Management",
+      "language": "Python"
+    },
+    {
+      "name": "CRMdashboardAnalytics",
+      "language": "HTML"
+    },
+    {
+      "name": "Crowdin",
+      "language": "PHP"
+    },
+    {
+      "name": "Crucible",
+      "language": null
+    },
+    {
+      "name": "Data-validator",
+      "language": "TypeScript"
+    },
+    {
+      "name": "DataLakeHouse",
+      "language": "Python"
+    },
+    {
+      "name": "DataLakeModule",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "DataLakeNYCtaxi",
+      "language": "HTML"
+    },
+    {
+      "name": "Django-Week",
+      "language": "Python"
+    },
+    {
+      "name": "DockerTP",
+      "language": "Makefile"
+    },
+    {
+      "name": "DocuBrief",
+      "language": "Python"
+    },
+    {
+      "name": "DZ",
+      "language": "Rust"
+    },
+    {
+      "name": "DZcode",
+      "language": "TypeScript"
+    },
+    {
+      "name": "echo-of-eloquence",
+      "language": "TypeScript"
+    },
+    {
+      "name": "ecopulse-front",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "fair-stream-flair",
+      "language": "TypeScript"
+    },
+    {
+      "name": "FFPmeg-n8n",
+      "language": "PowerShell"
+    },
+    {
+      "name": "FitVision",
+      "language": "JavaScript"
+    },
+    {
+      "name": "FlexRank",
+      "language": "JavaScript"
+    },
+    {
+      "name": "GamesPrompt",
+      "language": null
+    },
+    {
+      "name": "Gmail-Accounts",
+      "language": "Python"
+    },
+    {
+      "name": "halalalpha",
+      "language": "TypeScript"
+    },
+    {
+      "name": "InseadAssistance",
+      "language": "TypeScript"
+    },
+    {
+      "name": "INSEADwiki",
+      "language": null
+    },
+    {
+      "name": "IPSSI",
+      "language": "HTML"
+    },
+    {
+      "name": "Jeu-Quantik-en-C",
+      "language": "C"
+    },
+    {
+      "name": "Kafka",
+      "language": "Python"
+    },
+    {
+      "name": "KelyanGame",
+      "language": null
+    },
+    {
+      "name": "kindred-connect",
+      "language": "TypeScript"
+    },
+    {
+      "name": "LeBonChoix",
+      "language": "PHP"
+    },
+    {
+      "name": "leboncoin-mern",
+      "language": "JavaScript"
+    },
+    {
+      "name": "Lf9ihYoutube",
+      "language": "JavaScript"
+    },
+    {
+      "name": "liveInsta",
+      "language": "TypeScript"
+    },
+    {
+      "name": "MachineLearningCours",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "MakeMeConfused",
+      "language": "JavaScript"
+    },
+    {
+      "name": "MERN-FINAL",
+      "language": "JavaScript"
+    },
+    {
+      "name": "Mielle",
+      "language": null
+    },
+    {
+      "name": "Movies",
+      "language": "Python"
+    },
+    {
+      "name": "MyCommunity",
+      "language": "Python"
+    },
+    {
+      "name": "myYoutube",
+      "language": "JavaScript"
+    },
+    {
+      "name": "N8N",
+      "language": "JavaScript"
+    },
+    {
+      "name": "neighborly-deliveries",
+      "language": "TypeScript"
+    },
+    {
+      "name": "ParaHub",
+      "language": "TypeScript"
+    },
+    {
+      "name": "parahub-7a4eddaa",
+      "language": "TypeScript"
+    },
+    {
+      "name": "portfolio",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Projet",
+      "language": "PHP"
+    },
+    {
+      "name": "PS2SF",
+      "language": "Python"
+    },
+    {
+      "name": "Queen-Burger",
+      "language": "PHP"
+    },
+    {
+      "name": "Quest2Terraform",
+      "language": "HCL"
+    },
+    {
+      "name": "React",
+      "language": "JavaScript"
+    },
+    {
+      "name": "ReacteNative",
+      "language": "JavaScript"
+    },
+    {
+      "name": "reactJS",
+      "language": "HTML"
+    },
+    {
+      "name": "Referral-Community",
+      "language": "HTML"
+    },
+    {
+      "name": "Responsive-Design-Functions-and-Properties",
+      "language": null
+    },
+    {
+      "name": "RustProject",
+      "language": "Rust"
+    },
+    {
+      "name": "S",
+      "language": null
+    },
+    {
+      "name": "Salesforce-Button-Migration-Guide",
+      "language": null
+    },
+    {
+      "name": "Scholarships-API",
+      "language": null
+    },
+    {
+      "name": "Scrapy",
+      "language": "Python"
+    },
+    {
+      "name": "Sentinel",
+      "language": null
+    },
+    {
+      "name": "Sentio",
+      "language": "JavaScript"
+    },
+    {
+      "name": "Sentio-444",
+      "language": "Swift"
+    },
+    {
+      "name": "Sentio-feel-understood",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Simple-Story",
+      "language": "HTML"
+    },
+    {
+      "name": "Skills",
+      "language": "Python"
+    },
+    {
+      "name": "SkillSwap",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Sora2",
+      "language": "Batchfile"
+    },
+    {
+      "name": "Streams",
+      "language": "TypeScript"
+    },
+    {
+      "name": "style-bridge-direct",
+      "language": "TypeScript"
+    },
+    {
+      "name": "SwapSkill",
+      "language": null
+    },
+    {
+      "name": "Symfony-ERD",
+      "language": null
+    },
+    {
+      "name": "SynapseForge",
+      "language": "HTML"
+    },
+    {
+      "name": "TAI",
+      "language": "HTML"
+    },
+    {
+      "name": "team-compass",
+      "language": "TypeScript"
+    },
+    {
+      "name": "Terraform",
+      "language": "HCL"
+    },
+    {
+      "name": "Terraform_AWS_Ansible",
+      "language": "HCL"
+    },
+    {
+      "name": "TestApp",
+      "language": "HTML"
+    },
+    {
+      "name": "TPs-Docker",
+      "language": "Dockerfile"
+    },
+    {
+      "name": "TradeBot",
+      "language": "Python"
+    },
+    {
+      "name": "TradeBotV2",
+      "language": "Python"
+    },
+    {
+      "name": "TradingBot",
+      "language": "HTML"
+    },
+    {
+      "name": "TradingTube",
+      "language": "Shell"
+    },
+    {
+      "name": "TradingView",
+      "language": null
+    },
+    {
+      "name": "Trivia",
+      "language": "TypeScript"
+    },
+    {
+      "name": "trust-chat",
+      "language": "TypeScript"
+    },
+    {
+      "name": "UMMG",
+      "language": "Python"
+    },
+    {
+      "name": "Urgex",
+      "language": "Jupyter Notebook"
+    },
+    {
+      "name": "UX-Guidelines",
+      "language": null
+    },
+    {
+      "name": "Verdictum",
+      "language": "TypeScript"
+    },
+    {
+      "name": "visage-weave-lab",
+      "language": "TypeScript"
+    },
+    {
+      "name": "youcisla",
+      "language": null
+    },
+    {
+      "name": "Youtube-Hours-Bot",
+      "language": "Python"
+    },
+    {
+      "name": "Youtube-Views-Bot",
+      "language": "Python"
+    },
+    {
+      "name": "YoutubeBot-2.0",
+      "language": "Python"
+    },
+    {
+      "name": "YoutubeVids",
+      "language": "HTML"
+    },
+    {
+      "name": "Zero-Trust-Trader",
+      "language": "HTML"
+    }
+  ],
+  "workflowRepositories": 6,
+  "n8n": {
+    "workflows": 8,
+    "status": "unverified_private"
+  },
+  "sources": [
+    "https://api.github.com/user/repos",
+    "https://api.github.com/repos/{repo}/languages",
+    "repository manifests"
+  ],
+  "measured_at": "2026-11-18",
+  "status": "verified"
+}

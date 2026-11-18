@@ -1,4 +1,5 @@
 import { EMAIL, LEDGER, m, pct } from './data/site';
+import { useReveal } from './motion';
 import { work } from './data/projects';
 
 type CaseStudy = {
@@ -60,11 +61,12 @@ export function findCase(slug: string): CaseStudy | undefined {
 }
 
 export function CasePage({ slug }: { slug: string }) {
+  useReveal();
   const study = findCase(slug);
   const project = work.find(item => item.caseSlug === slug);
   if (!study || !project) {
     return (
-      <section className="tile tile--light">
+      <section className="tile tile--light" data-reveal="pending">
         <div className="wrap">
           <h1 className="display-lg">Not found</h1>
           <p>
@@ -115,7 +117,7 @@ export function CasePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="tile tile--parchment">
+      <section className="tile tile--parchment" data-reveal="pending">
         <div className="wrap">
           <dl>
             {study.sections.map(([term, detail]) => (

@@ -8,7 +8,7 @@ Contact: chehbouby@gmail.com · [GitHub](https://github.com/youcisla) · [Linked
 
 ## In thirty seconds
 
-Enterprise platform engineering at INSEAD, plus agent products, content automations and data pipelines. Every number on the site is published with its source, method and measurement date; the build fails when a number cannot be traced. One project is shown as a negative result on purpose.
+AI engineer, full-stack developer and automation engineer. Enterprise platform engineering at INSEAD, plus agent products, content automations and data pipelines. Every number on the site is published with its source, method and measurement date; the build fails when a number cannot be traced. One project is shown as a negative result on purpose.
 
 ## Start with these three
 
@@ -40,6 +40,14 @@ npm run claims:verify  # compare the committed ledger against the generated snap
 
 Statuses: `verified` (regenerated from a committed artifact), `verified_live` (read from a live dashboard), `unverified_raw` (README claim with no committed log), `unverified_private` (private stack), `unverified_internal` (internal system, no public artifact). Unverified metrics stay only with their method recorded and are labelled as self-reported on the page.
 
+## Stack and contributions data
+
+`src/data/stack.json` and `src/data/contributions.json` are snapshots, not hand-typed lists. `npm run stack:regen` reads language bytes, manifests and workflow files for every owned repository; `npm run contributions:regen` reads the trailing twelve months from the GitHub GraphQL API. `npm run data:verify` checks both snapshots for schema, totals and freshness; the stack section and the calendar render from those files only. The N8N workflow count stays labelled `unverified_private`.
+
+## Motion
+
+Six animations, from three primitives: an IntersectionObserver reveal, a `requestAnimationFrame` count-up, and CSS transitions on hover. The tool marquee and the page cross-fade are CSS only; page transitions use the View Transitions API and fall back to instant navigation. Durations are 150/250/400/700 ms, defined once in `src/apple.css`; one `prefers-reduced-motion` block disables every animation, and the E2E suite asserts the reduced-motion path.
+
 ## CI
 
 `.github/workflows/ci.yml` runs on pull requests and on pushes to `portfolio` and `main`: claims verification against the committed snapshot, strict TypeScript, build and prerender, Playwright with axe at WCAG 2.2 AA, link checking with lychee, and Lighthouse budgets. Failures appear in CI; `npm run build` itself runs no browser checks.
@@ -56,6 +64,9 @@ Vercel project `youcef-chehboub`, deployed from `github.com/youcisla/portfolio` 
 - `src/data/projects.ts` — project records shared by the home page and the case studies; `src/data/site.ts` — contact details, ledger access, formatting.
 - `src/Root.tsx` — path routing, analytics and Speed Insights; `src/apple.css` — the Apple design system.
 - `src/data/claims.json` — the claims ledger; `scripts/regenerate-claims.mjs`, `scripts/verify-claims.mjs` — its checks.
+- `src/motion.tsx` — one reveal primitive, one count-up primitive; motion tokens live in `src/apple.css`.
+- `src/ContributionCalendar.tsx` — SVG calendar rendered from `src/data/contributions.json`.
+- `src/data/stack.json` — languages and tools measured from GitHub by `scripts/stack-survey.mjs`; `src/data/contributions.json` — trailing twelve months from the GitHub GraphQL API.
 - `scripts/routes.mjs` — the route manifest, used by prerendering and the E2E suite; `lighthouserc.json` repeats the URLs because LHCI cannot import them.
 - `scripts/prerender.mjs` — prerenders every route to static HTML and writes the sitemap.
 - `public/youcef-chehboub-cv.pdf` — the CV linked from the site and checked by the E2E suite.

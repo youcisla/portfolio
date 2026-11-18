@@ -1,12 +1,15 @@
 import { track } from '@vercel/analytics';
-import { CV, EMAIL, GITHUB, LEDGER, LINKEDIN, m, pct } from './data/site';
+import { CountUp, useReveal } from './motion';
+import { ContributionCalendar } from './ContributionCalendar';
+import stack from './data/stack.json';
+import { CV, EMAIL, GITHUB, LEDGER, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
-const stats: Array<[string, string]> = [
-  [pct(m.af_routing_top1.value), `Agent Foundry skill routing: right skill ranked first across ${m.af_routing_cases.value} cases`],
-  [String(m.af_skills.value), `Agent Foundry skills, backed by ${m.af_gates.value} verification gates`],
-  [`${m.nyc_parquet_gb.value} GB`, 'NYC TLC trip files, 2009 legacy and 2016 schemas, merged by DataLakeNYCtaxi'],
-  [m.datalake_gold_rows.value.toLocaleString('en-US'), 'weather readings aggregated into the Gold layer of DataLake Météo'],
+const stats: Array<{ value: number; format: 'percent' | 'integer' | 'decimal'; suffix?: string; label: string }> = [
+  { value: m.af_routing_top1.value, format: 'percent', label: `Agent Foundry skill routing: right skill ranked first across ${m.af_routing_cases.value} cases` },
+  { value: m.af_skills.value, format: 'integer', label: `Agent Foundry skills, backed by ${m.af_gates.value} verification gates` },
+  { value: m.nyc_parquet_gb.value, format: 'decimal', suffix: ' GB', label: 'NYC TLC trip files, 2009 legacy and 2016 schemas, merged by DataLakeNYCtaxi' },
+  { value: m.datalake_gold_rows.value, format: 'integer', label: 'weather readings aggregated into the Gold layer of DataLake Météo' },
 ];
 
 const experience = [
@@ -22,18 +25,13 @@ const experience = [
   },
 ];
 
-const skills: Array<[string, string[]]> = [
-  ['Languages', ['TypeScript', 'Python', 'PHP 8', 'SQL', 'T-SQL']],
-  ['Frontend', ['React 19', 'Next.js 15', 'Symfony', 'Twig', 'Node.js']],
-  ['Backend & data', ['FastAPI', 'Prisma', 'Doctrine', 'PostgreSQL', 'SQL Server', 'MySQL']],
-  ['AI engineering', ['multi-agent orchestration', 'structured output', 'prompt evaluation', 'RAG', 'MCP', 'Anthropic', 'OpenAI', 'Ollama']],
-  ['Automation', ['n8n', 'Docker', 'GitHub Actions', 'Vercel', 'Supabase', 'Playwright', 'Spark', 'Kafka', 'Airflow']],
-];
+const topLanguages = stack.languages.slice(0, 8);
+const topTools = stack.tools.slice(0, 24);
 
 function ProjectTile({ project, index }: { project: Project; index: number }) {
   const tone = index % 3 === 0 ? 'tile--light' : index % 3 === 1 ? 'tile--dark' : 'tile--parchment';
   return (
-    <section className={`tile ${tone}`}>
+    <section className={`tile ${tone}`} data-reveal="pending" data-lift>
       <div className="wrap stack">
         <p className="caption muted">{project.kicker}</p>
         <h2 className="display-lg">{project.name}</h2>
@@ -92,6 +90,7 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
 }
 
 export function App() {
+  useReveal();
   return (
     <>
       <a className="skip-link" href="#main">
@@ -104,12 +103,12 @@ export function App() {
         <div className="nav-links">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
+          <a href="#skills">Stack</a>
           <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>Contact</a>
         </div>
       </nav>
       <div className="subnav">
-        <p className="tagline">AI &amp; Automation Engineer</p>
+        <p className="tagline">AI Engineer · Full-Stack Developer · Automation Engineer</p>
         <a className="btn btn--utility" href={CV} onClick={() => track('cv_download')}>
           Download CV
         </a>
@@ -117,11 +116,12 @@ export function App() {
 
       <main id="main">
         <section className="tile tile--light">
-          <div className="wrap stack">
+          <div className="wrap stack hero-intro" data-motion="hero-intro">
             <h1 className="hero-display">Youcef Chehboub</h1>
             <p className="lead">
-              AI &amp; automation engineer. I build enterprise platforms and ship agent products, content
-              automations and data pipelines. Measurement first: a number earns trust, or it does not ship.
+              AI engineer, full-stack developer and automation engineer. I build agent products, web
+              platforms and the data pipelines behind them. Measurement first: a number earns trust, or
+              it does not ship.
             </p>
             <div className="actions">
               <a className="btn btn--primary" href="#work">
@@ -134,13 +134,16 @@ export function App() {
           </div>
         </section>
 
-        <section className="tile tile--parchment" aria-label="Key numbers">
+        <section className="tile tile--parchment" aria-label="Key numbers" data-reveal="pending">
           <h2 className="sr-only">Key numbers</h2>
           <div className="wrap grid grid--stats">
-            {stats.map(([value, label]) => (
-              <div key={label}>
-                <p className="stat-value">{value}</p>
-                <p className="caption muted">{label}</p>
+            {stats.map(item => (
+              <div key={item.label}>
+                <p className="stat-value">
+                  <CountUp value={item.value} format={item.format} />
+                  {item.suffix ?? ''}
+                </p>
+                <p className="caption muted">{item.label}</p>
               </div>
             ))}
           </div>
@@ -157,7 +160,7 @@ export function App() {
             <h2 className="display-lg">More work</h2>
             <div className="grid grid--cards">
               {moreWork.map(item => (
-                <article key={item.name} className="card">
+                <article key={item.name} className="card" data-reveal="pending">
                   <h3>{item.name}</h3>
                   <p>{item.line}</p>
                   <div>
@@ -184,7 +187,7 @@ export function App() {
             <h2 className="display-lg">Experience</h2>
             <div className="grid grid--two">
               {experience.map(item => (
-                <article key={item.role}>
+                <article key={item.role} data-reveal="pending">
                   <h3 className="tagline">{item.role}</h3>
                   <p className="caption muted">{item.meta}</p>
                   <p>{item.body}</p>
@@ -194,21 +197,35 @@ export function App() {
           </div>
         </section>
 
-        <section className="tile tile--dark" id="skills">
-          <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-            <h2 className="display-lg">Skills</h2>
-            {skills.map(([label, items]) => (
-              <div key={label} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <p className="body-strong">{label}</p>
-                <div className="chips">
-                  {items.map(item => (
-                    <span key={item} className="chip">
-                      {item}
-                    </span>
-                  ))}
-                </div>
+        <section className="tile tile--dark" id="skills" data-reveal="pending">
+          <div className="wrap stack" style={{ gap: 32 }}>
+            <h2 className="display-lg">Stack</h2>
+            <p className="caption">
+              Measured {stack.measured_at} from {stack.repositories} public repositories: language bytes
+              from the GitHub API, tools from repository manifests; the snapshot is src/data/stack.json.
+            </p>
+            <div className="chips">
+              {topLanguages.map(language => (
+                <span key={language.name} className="chip">
+                  {language.name} {(language.share * 100).toFixed(1)}%
+                </span>
+              ))}
+            </div>
+            <div className="marquee" data-motion="marquee" aria-label={`Tools: ${topTools.map(tool => tool.name).join(', ')}`}>
+              <div className="marquee-track">
+                {[0, 1].map(copy => (
+                  <ul key={copy} aria-hidden={copy === 1}>
+                    {topTools.map(tool => (
+                      <li key={tool.name}>{tool.name}</li>
+                    ))}
+                  </ul>
+                ))}
               </div>
-            ))}
+            </div>
+            <p className="caption">
+              Also {stack.n8n.workflows} private n8n workflows (self-reported, not publicly reproducible).
+            </p>
+            <ContributionCalendar />
           </div>
         </section>
       </main>
@@ -216,7 +233,7 @@ export function App() {
       <footer className="footer">
         <div className="wrap">
           <p className="heading">Youcef Chehboub</p>
-          <p className="caption">AI &amp; automation engineer. Fontainebleau, France.</p>
+          <p className="caption">AI engineer, full-stack developer and automation engineer. Fontainebleau, France.</p>
           <div>
             <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>{EMAIL}</a>
             <br />

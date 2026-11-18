@@ -13,6 +13,9 @@
     "lighthouse": "lhci autorun --config=lighthouserc.json",
     "claims:regen": "node scripts/regenerate-claims.mjs",
     "claims:verify": "node scripts/verify-claims.mjs",
+    "stack:regen": "node scripts/stack-survey.mjs",
+    "contributions:regen": "node scripts/survey-contributions.mjs",
+    "data:verify": "node scripts/verify-data.mjs",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [],
