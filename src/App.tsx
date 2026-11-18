@@ -1,5 +1,9 @@
+import type { CSSProperties } from 'react';
 import { track } from '@vercel/analytics';
 import { CountUp, useReveal } from './motion';
+import { ParticleField } from './ParticleField';
+import { TiltImage } from './TiltImage';
+import { Typewriter } from './Typewriter';
 import { ContributionCalendar } from './ContributionCalendar';
 import stack from './data/stack.json';
 import enablement from './data/enablement.json';
@@ -70,15 +74,7 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
             </a>
           ) : null}
         </div>
-        {project.image ? (
-          <img
-            className="product product--inset"
-            src={project.image}
-            alt={`${project.name} screenshot`}
-            loading="lazy"
-            decoding="async"
-          />
-        ) : null}
+        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : null}
         {project.metric ? (
           <div>
             <p className="stat-value">{project.metric.value}</p>
@@ -126,13 +122,14 @@ export function App() {
       </div>
 
       <main id="main">
-        <section className="tile tile--light">
+        <section className="tile tile--light hero">
+          <ParticleField />
           <div className="wrap stack hero-intro" data-motion="hero-intro">
             <h1 className="hero-display">Youcef Chehboub</h1>
+            <Typewriter />
             <p className="lead">
-              AI engineer, full-stack developer and automation engineer. I build agent products, web
-              platforms and the data pipelines behind them. Measurement first: a number earns trust, or
-              it does not ship.
+              I build agent products, web platforms and the data pipelines behind them. Measurement
+              first: a number earns trust, or it does not ship.
             </p>
             <div className="actions">
               <a className="btn btn--primary" href="#work">
@@ -244,17 +241,13 @@ export function App() {
                 </span>
               ))}
             </div>
-            <div className="marquee" data-motion="marquee" aria-label={`Tools: ${topTools.map(tool => tool.name).join(', ')}`}>
-              <div className="marquee-track">
-                {[0, 1].map(copy => (
-                  <ul key={copy} aria-hidden={copy === 1}>
-                    {topTools.map(tool => (
-                      <li key={tool.name}>{tool.name}</li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
-            </div>
+            <ul className="stack-tools" data-motion="stack-wrap" aria-label={`Tools: ${topTools.map(tool => tool.name).join(', ')}`}>
+              {topTools.map((tool, index) => (
+                <li key={tool.name} style={{ '--delay': `${index * 30}ms` } as CSSProperties}>
+                  {tool.name}
+                </li>
+              ))}
+            </ul>
             <p className="caption">
               Also {stack.n8n.workflows} private n8n workflows (self-reported, not publicly reproducible).
             </p>

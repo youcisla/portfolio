@@ -50,7 +50,7 @@ const isYearOrSmallCount = (token: string) =>
 test('every rendered number comes from the claims ledger', async ({ page }) => {
   for (const route of ROUTES) {
     await page.goto(route);
-    await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'));
+    await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.timeline !== document.timeline || a.playState !== 'running'));
     await page.waitForTimeout(900);
     // Tag chips hold technology names, and the calendar is data-verified in data.spec.ts.
     const text = await page.locator('main').evaluate(element => {

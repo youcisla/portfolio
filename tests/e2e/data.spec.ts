@@ -11,11 +11,22 @@ const contributions = read('contributions.json') as {
   synced_at: string;
 };
 
-test('calendar renders every synced day', async ({ page }) => {
+test('calendar renders every synced day for the selected year', async ({ page }) => {
   await page.goto('/');
-  const cells = page.locator('.calendar-scroll rect');
-  await expect(cells).toHaveCount(contributions.days.length);
-  await expect(page.locator('.calendar-year')).toHaveCount(contributions.years.length);
+  const latest = contributions.years.filter(year => year.total > 0).at(-1)!;
+  const expected = contributions.days.filter(day => Number(day.date.slice(0, 4)) === latest.year).length;
+  await expect(page.locator('.calendar-grid rect')).toHaveCount(expected);
+  await expect(page.locator('.calendar-year-button')).toHaveCount(
+    contributions.years.filter(year => year.total > 0).length,
+  );
+});
+
+test('year selector switches the rendered year without scrolling', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: '2020', exact: true }).first().click();
+  await expect(page.locator('.calendar-total')).toContainText('2020');
+  const cells = await page.locator('.calendar-grid rect').count();
+  expect(cells).toBe(contributions.days.filter(day => day.date.startsWith('2020')).length);
 });
 
 test('yearly totals equal the stored total', async ({ page }) => {
@@ -24,7 +35,11 @@ test('yearly totals equal the stored total', async ({ page }) => {
   await expect(bars).toHaveCount(contributions.years.length);
   const rendered = await bars.allTextContents();
   const values = rendered.map(text => Number(text.replace(/,/g, '')));
-  expect(values).toEqual(contributions.years.map(entry => entry.total));
+  const descending = contributions.years
+    .filter(entry => entry.total > 0)
+    .sort((a, b) => b.year - a.year)
+    .map(entry => entry.total);
+  expect(values).toEqual(descending);
   expect(values.reduce((sum, value) => sum + value, 0)).toBe(contributions.total);
 });
 

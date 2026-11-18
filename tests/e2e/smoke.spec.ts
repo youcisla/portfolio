@@ -9,7 +9,7 @@ for (const route of routes) {
     await page.goto(route);
     // Let the reveal observer fire and its 400ms fade finish before axe samples contrast.
     await page.waitForTimeout(700);
-    await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.playState !== 'running'));
+    await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.timeline !== document.timeline || a.playState !== 'running'));
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('main#main')).toBeAttached();
     await expect(page.locator('a.skip-link')).toBeAttached();

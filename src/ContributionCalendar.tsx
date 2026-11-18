@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import contributions from './data/contributions.json';
 
-const CELL = 10;
-const GAP = 3;
+const GAP = 2;
+const LEVELS = 5;
 const SYNC_URL =
   contributions.sync_run_url ?? 'https://github.com/youcisla/portfolio/actions/workflows/sync.yml';
 
@@ -21,15 +21,10 @@ const weeksOf = (days: Array<{ date: string; count: number; weekday: number }>) 
   return weeks;
 };
 
-const byYear = () => {
-  const groups = new Map<string, typeof contributions.days>();
-  for (const day of contributions.days) {
-    const year = day.date.slice(0, 4);
-    if (!groups.has(year)) groups.set(year, []);
-    groups.get(year)!.push(day);
-  }
-  return [...groups.entries()].map(([year, days]) => ({ year, days, weeks: weeksOf(days) }));
-};
+const years = contributions.years
+  .filter(entry => entry.total > 0)
+  .sort((a, b) => b.year - a.year);
+const maxYear = Math.max(...years.map(entry => entry.total));
 
 const relative = (iso: string) => {
   const hours = Math.max(0, (Date.now() - Date.parse(iso)) / 3_600_000);
@@ -39,64 +34,78 @@ const relative = (iso: string) => {
 };
 
 export function ContributionCalendar() {
+  const [selected, setSelected] = useState(years[0]?.year ?? 0);
   const [synced, setSynced] = useState(contributions.synced_at.slice(0, 10));
 
   useEffect(() => {
     setSynced(relative(contributions.synced_at));
   }, []);
 
-  const years = byYear();
-  const maxYear = Math.max(...contributions.years.map(entry => entry.total));
+  const yearDays = contributions.days.filter(
+    day => Number(day.date.slice(0, 4)) === selected,
+  );
+  const weeks = weeksOf(yearDays);
+  const yearTotal = yearDays.reduce((sum, day) => sum + day.count, 0);
+  const width = weeks.length * (LEVELS + GAP);
+  const height = 7 * (LEVELS + GAP);
 
   return (
-    <figure className="calendar" data-motion="contributions">
-      <div
-        className="calendar-scroll"
-        tabIndex={0}
-        role="group"
-        aria-label={`Contribution calendar from ${contributions.created_at} to ${contributions.to}`}
-      >
-        {years.map(group => {
-          const total = group.days.reduce((sum, day) => sum + day.count, 0);
-          const width = group.weeks.length * (CELL + GAP);
-          return (
-            <div className="calendar-year" key={group.year}>
-              <p className="calendar-year-label">{group.year}</p>
-              <svg
-                width={width}
-                height={7 * (CELL + GAP)}
-                viewBox={`0 0 ${width} ${7 * (CELL + GAP)}`}
-                role="img"
-                aria-label={`${total} contributions in ${group.year}`}
-                preserveAspectRatio="xMinYMin meet"
-              >
-                <title>{`${total} contributions in ${group.year}`}</title>
-                {group.weeks.map((week, column) =>
-                  week.map((day, row) =>
-                    day ? (
-                      <rect
-                        key={day.date}
-                        x={column * (CELL + GAP)}
-                        y={row * (CELL + GAP)}
-                        width={CELL}
-                        height={CELL}
-                        rx={2}
-                        className={`calendar-cell calendar-cell--${level(day.count)}`}
-                      >
-                        <title>{`${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`}</title>
-                      </rect>
-                    ) : null,
-                  ),
-                )}
-              </svg>
-            </div>
-          );
-        })}
+    <figure className="calendar" data-motion="calendar-select">
+      <div className="calendar-head">
+        <p className="calendar-total" aria-live="polite">
+          {yearTotal.toLocaleString('en-US')} contributions in {selected}
+        </p>
+        <div className="calendar-years" role="group" aria-label="Choose a year">
+          {years.map(entry => (
+            <button
+              key={entry.year}
+              type="button"
+              className="calendar-year-button"
+              aria-pressed={entry.year === selected}
+              onClick={() => setSelected(entry.year)}
+            >
+              {entry.year}
+            </button>
+          ))}
+        </div>
       </div>
-      <ul className="calendar-years" aria-label="Contributions per year">
-        {contributions.years.map(entry => (
+      <svg
+        className="calendar-grid"
+        viewBox={`0 0 ${width} ${height}`}
+        preserveAspectRatio="xMinYMid meet"
+        role="img"
+        aria-label={`${yearTotal} contributions in ${selected}`}
+      >
+        <title>{`${yearTotal} contributions in ${selected}`}</title>
+        {weeks.map((week, column) =>
+          week.map((day, row) =>
+            day ? (
+              <rect
+                key={day.date}
+                x={column * (LEVELS + GAP)}
+                y={row * (LEVELS + GAP)}
+                width={LEVELS}
+                height={LEVELS}
+                rx={1}
+                className={`calendar-cell calendar-cell--${level(day.count)}`}
+              >
+                <title>{`${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`}</title>
+              </rect>
+            ) : null,
+          ),
+        )}
+      </svg>
+      <ul className="calendar-bars" aria-label="Contributions per year">
+        {years.map(entry => (
           <li key={entry.year}>
-            <span className="calendar-bar-year">{entry.year}</span>
+            <button
+              type="button"
+              className="calendar-bar-year"
+              aria-pressed={entry.year === selected}
+              onClick={() => setSelected(entry.year)}
+            >
+              {entry.year}
+            </button>
             <span className="calendar-bar-track">
               <span className="calendar-bar-fill" style={{ width: `${(entry.total / maxYear) * 100}%` }} />
             </span>

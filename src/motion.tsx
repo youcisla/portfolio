@@ -7,6 +7,10 @@ export const motionAllowed = () =>
 export function useReveal() {
   useEffect(() => {
     if (!motionAllowed()) return;
+    if (CSS.supports('animation-timeline: view()')) {
+      document.querySelectorAll('[data-reveal]').forEach(node => node.setAttribute('data-reveal', 'shown'));
+      return;
+    }
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {

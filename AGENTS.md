@@ -30,6 +30,7 @@ npm run data:verify
 - Keep CI green: claims, data, typecheck, build, Playwright/axe, lychee, Lighthouse.
 - Stack and contributions render from `src/data/stack.json` and `src/data/contributions.json` only. Regenerate with `sync:github`, prove drift detection with `sync:selftest`, then `data:verify` (48-hour staleness bound on `synced_at`).
 - Animation goes through `src/motion.tsx` and the motion tokens in `src/apple.css`; no animation dependency, no per-component reduced-motion opt-out.
+- No horizontal scroll: `tests/e2e/overflow.spec.ts` fails when the document is wider than the viewport at 320/768/1440 px or at 200% zoom. Add content that wraps, never a sideways track.
 - Content lives in `src/App.tsx` (home), `src/CasePage.tsx` (case studies), `src/Root.tsx` (routing, analytics). Project records are shared from `src/data/projects.ts`; contact details and ledger access from `src/data/site.ts`. Routes come from `scripts/routes.mjs` (prerender and E2E); `lighthouserc.json` repeats them because LHCI cannot import a module.
 - Do not add a dependency for something CSS or the platform already does.
 - Respect `prefers-reduced-motion`; keep WCAG 2.2 AA at zero axe violations.

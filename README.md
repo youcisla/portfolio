@@ -46,7 +46,9 @@ Statuses: `verified` (regenerated from a committed artifact), `verified_live` (r
 
 ## Motion
 
-Six animations, from three primitives: an IntersectionObserver reveal, a `requestAnimationFrame` count-up, and CSS transitions on hover. The tool marquee and the page cross-fade are CSS only; page transitions use the View Transitions API and fall back to instant navigation. Durations are 150/250/400/700 ms, defined once in `src/apple.css`; one `prefers-reduced-motion` block disables every animation, and the E2E suite asserts the reduced-motion path.
+No horizontal scroll surfaces: the stack is a wrapping list and the calendar is a year selector with one full-width year grid. The document never exceeds the viewport at 320, 768 or 1440 px, nor at 200% zoom, and the E2E suite asserts it.
+
+Animations, each with an ID and an assertion: `hero-intro`, `scroll-reveal` (CSS `animation-timeline: view()` with an IntersectionObserver fallback), `stagger` on stack rows, `count-up`, `hover-lift`, `route-fade`, `particle-field` (a 70-particle canvas in the hero, no dependency), `typewriter` (role line, duplicated full text for assistive tech), and pointer `tilt` on product images. Durations are 150/250/400/700 ms, defined once in `src/apple.css`; one `prefers-reduced-motion` block disables every animation, and the E2E suite asserts the reduced-motion path.
 
 ## CI
 
@@ -65,7 +67,7 @@ Vercel project `youcef-chehboub`, deployed from `github.com/youcisla/portfolio` 
 - `src/Root.tsx` — path routing, analytics and Speed Insights; `src/apple.css` — the Apple design system.
 - `src/data/claims.json` — the claims ledger; `scripts/regenerate-claims.mjs`, `scripts/verify-claims.mjs` — its checks.
 - `src/motion.tsx` — one reveal primitive, one count-up primitive; motion tokens live in `src/apple.css`.
-- `src/ContributionCalendar.tsx` — SVG calendar rendered from `src/data/contributions.json`.
+- `src/ContributionCalendar.tsx` — year-selector calendar rendered from `src/data/contributions.json`; `src/ParticleField.tsx`, `src/Typewriter.tsx`, `src/TiltImage.tsx` — the three reference effects, no library.
 - `src/data/stack.json` — languages and tools measured from GitHub by `scripts/stack-survey.mjs`; `src/data/contributions.json` — trailing twelve months from the GitHub GraphQL API.
 - `scripts/routes.mjs` — the route manifest, used by prerendering and the E2E suite; `lighthouserc.json` repeats the URLs because LHCI cannot import them.
 - `scripts/prerender.mjs` — prerenders every route to static HTML and writes the sitemap.

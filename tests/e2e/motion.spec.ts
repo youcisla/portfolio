@@ -41,17 +41,39 @@ test('work cards lift on hover', async ({ page }) => {
     .not.toBe('none');
 });
 
-test('tools marquee loops the measured stack', async ({ page }) => {
+test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   await page.goto('/');
-  const marquee = page.locator('[data-motion="marquee"]');
-  await marquee.scrollIntoViewIfNeeded();
-  expect(await marquee.evaluate(node => getComputedStyle(node.querySelector('.marquee-track')!).animationName)).toBe(
-    'marquee',
-  );
-  const copies = await marquee.locator('ul').count();
-  expect(copies).toBe(2);
-  const firstCopyItems = await marquee.locator('ul').first().locator('li').count();
-  expect(firstCopyItems).toBe(Math.min(24, stack.tools.length));
+  const tools = page.locator('[data-motion="stack-wrap"]');
+  await tools.scrollIntoViewIfNeeded();
+  await expect(tools.locator('li')).toHaveCount(Math.min(24, stack.tools.length));
+  const overflow = await tools.evaluate(node => node.scrollWidth - node.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+});
+
+test('particle field renders behind the hero', async ({ page }) => {
+  await page.goto('/');
+  const canvas = page.locator('[data-motion="particle-field"]');
+  await expect(canvas).toHaveCount(1);
+  await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('typewriter cycles roles with a static accessible text', async ({ page }) => {
+  await page.goto('/');
+  const line = page.locator('[data-motion="typewriter"]');
+  await expect(line.locator('.sr-only')).toHaveText('AI engineer, full-stack developer and automation engineer.');
+  await page.waitForTimeout(2200);
+  const visible = await line.locator('span[aria-hidden="true"]').innerText();
+  expect(visible.length).toBeGreaterThan(0);
+});
+
+test('product image tilts under the pointer', async ({ page }) => {
+  await page.goto('/');
+  const image = page.locator('[data-motion="tilt"]').first();
+  await image.scrollIntoViewIfNeeded();
+  const box = await image.boundingBox();
+  if (!box) throw new Error('no image box');
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.3);
+  await expect.poll(() => image.evaluate(node => node.style.transform)).toContain('rotateX');
 });
 
 test('page navigation still works without view transitions', async ({ page }) => {
@@ -67,10 +89,10 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'ready');
-  const marqueeAnimation = await page
-    .locator('.marquee-track')
-    .evaluate(node => getComputedStyle(node).animationName);
-  expect(marqueeAnimation).toBe('none');
+  await expect(page.locator('[data-motion="particle-field"]')).toHaveCount(1);
+  await expect(page.locator('[data-motion="typewriter"] .sr-only')).toHaveText(
+    'AI engineer, full-stack developer and automation engineer.',
+  );
   await expect(page.locator('[data-motion="count-up"]').first()).toHaveText('85.8%');
   await expect(page.locator('h1').first()).toBeVisible();
 });
