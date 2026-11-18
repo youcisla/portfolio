@@ -1,0 +1,904 @@
+{
+  "/": {
+    "classes": [
+      [
+        "[object",
+        27
+      ],
+      [
+        "SVGAnimatedString]",
+        27
+      ],
+      [
+        "purple",
+        7
+      ],
+      [
+        "social-icons",
+        6
+      ],
+      [
+        "nav-item",
+        5
+      ],
+      [
+        "nav-link",
+        5
+      ],
+      [
+        "container",
+        4
+      ],
+      [
+        "row",
+        4
+      ],
+      [
+        "col-md-4",
+        4
+      ],
+      [
+        "icon-colour",
+        4
+      ],
+      [
+        "home-social-icons",
+        4
+      ],
+      [
+        "container-fluid",
+        3
+      ],
+      [
+        "navbar",
+        2
+      ],
+      [
+        "img-fluid",
+        2
+      ],
+      [
+        "footer-copywright",
+        2
+      ],
+      [
+        "App",
+        1
+      ],
+      [
+        "navbar-expand-md",
+        1
+      ],
+      [
+        "navbar-light",
+        1
+      ],
+      [
+        "fixed-top",
+        1
+      ],
+      [
+        "d-flex",
+        1
+      ],
+      [
+        "align-items-center",
+        1
+      ],
+      [
+        "navbar-brand",
+        1
+      ],
+      [
+        "logo-brand",
+        1
+      ],
+      [
+        "navbar-toggler",
+        1
+      ],
+      [
+        "collapsed",
+        1
+      ],
+      [
+        "navbar-collapse",
+        1
+      ],
+      [
+        "collapse",
+        1
+      ],
+      [
+        "ms-auto",
+        1
+      ],
+      [
+        "navbar-nav",
+        1
+      ],
+      [
+        "home-section",
+        1
+      ],
+      [
+        "home-content",
+        1
+      ],
+      [
+        "home-header",
+        1
+      ],
+      [
+        "col-md-7",
+        1
+      ],
+      [
+        "heading",
+        1
+      ],
+      [
+        "wave",
+        1
+      ],
+      [
+        "heading-name",
+        1
+      ],
+      [
+        "main-name",
+        1
+      ],
+      [
+        "Typewriter",
+        1
+      ],
+      [
+        "Typewriter__wrapper",
+        1
+      ],
+      [
+        "Typewriter__cursor",
+        1
+      ],
+      [
+        "col-md-5",
+        1
+      ],
+      [
+        "home-about-section",
+        1
+      ],
+      [
+        "home-about-description",
+        1
+      ],
+      [
+        "col-md-8",
+        1
+      ],
+      [
+        "home-about-body",
+        1
+      ],
+      [
+        "myAvtar",
+        1
+      ],
+      [
+        "home-about-social",
+        1
+      ],
+      [
+        "col-md-12",
+        1
+      ],
+      [
+        "home-about-social-links",
+        1
+      ],
+      [
+        "footer",
+        1
+      ],
+      [
+        "footer-body",
+        1
+      ],
+      [
+        "footer-icons",
+        1
+      ]
+    ],
+    "styles": [
+      {
+        "selector": ".home-about-section",
+        "text": "LET ME INTRODUCE MYSELFI'm Salah Eddine, a Software Engineer and AI-fo",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "70px 12px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 845,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      },
+      {
+        "selector": ".footer",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 58,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      }
+    ],
+    "bodyBg": "rgb(255, 255, 255)",
+    "sectionBgs": [
+      {
+        "cls": "",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "cls": "home-section container-fluid",
+        "bg": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "cls": "home-about-section container-fluid",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  "/project": {
+    "classes": [
+      [
+        "[object",
+        67
+      ],
+      [
+        "SVGAnimatedString]",
+        67
+      ],
+      [
+        "btn",
+        12
+      ],
+      [
+        "col-md-4",
+        9
+      ],
+      [
+        "btn-primary",
+        9
+      ],
+      [
+        "project-card",
+        6
+      ],
+      [
+        "project-card-view",
+        6
+      ],
+      [
+        "card",
+        6
+      ],
+      [
+        "card-img-top",
+        6
+      ],
+      [
+        "card-body",
+        6
+      ],
+      [
+        "card-title",
+        6
+      ],
+      [
+        "h5",
+        6
+      ],
+      [
+        "card-text",
+        6
+      ],
+      [
+        "nav-item",
+        5
+      ],
+      [
+        "nav-link",
+        5
+      ],
+      [
+        "btn-secondary",
+        3
+      ],
+      [
+        "navbar",
+        2
+      ],
+      [
+        "container",
+        2
+      ],
+      [
+        "container-fluid",
+        2
+      ],
+      [
+        "row",
+        2
+      ],
+      [
+        "footer-copywright",
+        2
+      ],
+      [
+        "social-icons",
+        2
+      ],
+      [
+        "App",
+        1
+      ],
+      [
+        "navbar-expand-md",
+        1
+      ],
+      [
+        "navbar-light",
+        1
+      ],
+      [
+        "fixed-top",
+        1
+      ],
+      [
+        "d-flex",
+        1
+      ],
+      [
+        "align-items-center",
+        1
+      ],
+      [
+        "navbar-brand",
+        1
+      ],
+      [
+        "logo-brand",
+        1
+      ],
+      [
+        "navbar-toggler",
+        1
+      ],
+      [
+        "collapsed",
+        1
+      ],
+      [
+        "navbar-collapse",
+        1
+      ],
+      [
+        "collapse",
+        1
+      ],
+      [
+        "ms-auto",
+        1
+      ],
+      [
+        "navbar-nav",
+        1
+      ],
+      [
+        "project-section",
+        1
+      ],
+      [
+        "project-heading",
+        1
+      ],
+      [
+        "purple",
+        1
+      ],
+      [
+        "footer",
+        1
+      ],
+      [
+        "footer-body",
+        1
+      ],
+      [
+        "footer-icons",
+        1
+      ]
+    ],
+    "styles": [
+      {
+        "selector": ".project-card",
+        "text": "INSEAD E-PortalINSEAD Executive Education eCommerce platform is a digi",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "width": 440,
+        "height": 612,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "INSEAD E-PortalINSEAD Executive Education eCommerce platform is a digi",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "padding": "0px",
+        "margin": "0px",
+        "width": 390,
+        "height": 512,
+        "gap": "normal",
+        "display": "flex",
+        "border": "1px solid rgba(0, 0, 0, 0.176)"
+      },
+      {
+        "selector": ".btn",
+        "text": "GitHub",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "width": 119,
+        "height": 38,
+        "gap": "normal",
+        "display": "block",
+        "border": "1px solid rgb(98, 54, 134)"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "My Recent Works",
+        "font": "\"PT Mono\"",
+        "size": "36.8px",
+        "weight": "500",
+        "lh": "44.16px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "width": 1296,
+        "height": 54,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      {
+        "selector": ".project-section",
+        "text": "My Recent Works Here are a few projects I've worked on recently.INSEAD",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "150px 12px 30px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 1492,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      },
+      {
+        "selector": ".footer",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 58,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      }
+    ],
+    "bodyBg": "rgb(255, 255, 255)",
+    "sectionBgs": [
+      {
+        "cls": "project-section container-fluid",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  "/about": {
+    "classes": [
+      [
+        "[object",
+        645
+      ],
+      [
+        "SVGAnimatedString]",
+        645
+      ],
+      [
+        "tech-icons",
+        132
+      ],
+      [
+        "tech-icons-text",
+        132
+      ],
+      [
+        "tech-icon-images",
+        60
+      ],
+      [
+        "highway-lane",
+        9
+      ],
+      [
+        "highway-track",
+        9
+      ],
+      [
+        "purple",
+        7
+      ],
+      [
+        "nav-item",
+        5
+      ],
+      [
+        "nav-link",
+        5
+      ],
+      [
+        "highway-track-forward",
+        5
+      ],
+      [
+        "highway-track-reverse",
+        4
+      ],
+      [
+        "row",
+        3
+      ],
+      [
+        "about-activity",
+        3
+      ],
+      [
+        "project-heading",
+        3
+      ],
+      [
+        "col-md-4",
+        3
+      ],
+      [
+        "navbar",
+        2
+      ],
+      [
+        "container",
+        2
+      ],
+      [
+        "container-fluid",
+        2
+      ],
+      [
+        "highway-container",
+        2
+      ],
+      [
+        "footer-copywright",
+        2
+      ],
+      [
+        "social-icons",
+        2
+      ],
+      [
+        "App",
+        1
+      ],
+      [
+        "navbar-expand-md",
+        1
+      ],
+      [
+        "navbar-light",
+        1
+      ],
+      [
+        "fixed-top",
+        1
+      ],
+      [
+        "d-flex",
+        1
+      ],
+      [
+        "align-items-center",
+        1
+      ],
+      [
+        "navbar-brand",
+        1
+      ],
+      [
+        "logo-brand",
+        1
+      ],
+      [
+        "navbar-toggler",
+        1
+      ],
+      [
+        "collapsed",
+        1
+      ],
+      [
+        "navbar-collapse",
+        1
+      ],
+      [
+        "collapse",
+        1
+      ],
+      [
+        "ms-auto",
+        1
+      ],
+      [
+        "navbar-nav",
+        1
+      ],
+      [
+        "about-section",
+        1
+      ],
+      [
+        "col-md-7",
+        1
+      ],
+      [
+        "quote-card-view",
+        1
+      ],
+      [
+        "card",
+        1
+      ],
+      [
+        "card-body",
+        1
+      ],
+      [
+        "blockquote",
+        1
+      ],
+      [
+        "mb-0",
+        1
+      ],
+      [
+        "blockquote-footer",
+        1
+      ],
+      [
+        "about-img",
+        1
+      ],
+      [
+        "col-md-5",
+        1
+      ],
+      [
+        "img-fluid",
+        1
+      ],
+      [
+        "pb-4",
+        1
+      ],
+      [
+        "github-calendar-wrapper",
+        1
+      ],
+      [
+        "react-activity-calendar",
+        1
+      ],
+      [
+        "react-activity-calendar__footer",
+        1
+      ],
+      [
+        "styles_footer__ltlVl",
+        1
+      ],
+      [
+        "react-activity-calendar__count",
+        1
+      ],
+      [
+        "react-activity-calendar__legend-colors",
+        1
+      ],
+      [
+        "styles_legendColors__FYXRi",
+        1
+      ],
+      [
+        "footer",
+        1
+      ],
+      [
+        "footer-body",
+        1
+      ],
+      [
+        "footer-icons",
+        1
+      ]
+    ],
+    "styles": [
+      {
+        "selector": ".about-section",
+        "text": "Know Who I'MHi everyone! I am Salah-Eddine Jari from Paris, France.I a",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "150px 12px 30px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 2078,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "JavaScript",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "24px",
+        "shadow": "rgba(89, 4, 168, 0.137) 4px 5px 4px 3px",
+        "padding": "10px 20px",
+        "margin": "15px",
+        "width": 172,
+        "height": 46,
+        "gap": "normal",
+        "display": "flex",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      {
+        "selector": ".highway-container",
+        "text": "JavaScriptTypeScriptPythonJavaC++GoRustJavaScriptTypeScriptPythonJavaC",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "6px 0px",
+        "margin": "0px 0px 50px",
+        "width": 1296,
+        "height": 597,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "Professional Skillset",
+        "font": "\"PT Mono\"",
+        "size": "36.8px",
+        "weight": "500",
+        "lh": "44.16px",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "width": 1296,
+        "height": 54,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(255, 255, 255)"
+      },
+      {
+        "selector": ".footer",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\"",
+        "size": "16px",
+        "weight": "400",
+        "lh": "24px",
+        "color": "rgb(33, 37, 41)",
+        "bg": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "width": 1440,
+        "height": 58,
+        "gap": "normal",
+        "display": "block",
+        "border": "0px none rgb(33, 37, 41)"
+      }
+    ],
+    "bodyBg": "rgb(255, 255, 255)",
+    "sectionBgs": [
+      {
+        "cls": "about-section container-fluid",
+        "bg": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  }
+}

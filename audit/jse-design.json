@@ -1,0 +1,4677 @@
+{
+  "/": {
+    "title": "JSE | Portfolio",
+    "body": {
+      "font": "\"PT Mono\", monospace",
+      "size": "16px",
+      "color": "rgb(33, 37, 41)",
+      "background": "rgb(255, 255, 255)",
+      "lineHeight": "24px"
+    },
+    "fonts": [
+      "Outfit 400 normal",
+      "Outfit 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal"
+    ],
+    "fontLinks": [
+      "https://jse-portfolio.vercel.app/static/css/main.6acc92ff.css"
+    ],
+    "tokens": {
+      "--bs-body-font-family": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--bs-body-font-size": "1rem",
+      "--bs-body-color": "#212529",
+      "--bs-body-bg": "#fff"
+    },
+    "headings": [
+      {
+        "tag": "h1",
+        "cls": "heading",
+        "text": "Hi There! 👋🏻",
+        "font": "\"PT Mono\", monospace",
+        "size": "38.4px",
+        "weight": "500",
+        "lineHeight": "46.08px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px 0px 15px 50px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 760,
+        "height": 61
+      },
+      {
+        "tag": "h1",
+        "cls": "heading-name",
+        "text": "I'M JARI SALAH-EDDINE",
+        "font": "\"PT Mono\", monospace",
+        "size": "40px",
+        "weight": "500",
+        "lineHeight": "48px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px 0px 0px 45px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 760,
+        "height": 48
+      },
+      {
+        "tag": "h1",
+        "cls": "",
+        "text": "LET ME INTRODUCE MYSELF",
+        "font": "\"PT Mono\", monospace",
+        "size": "41.6px",
+        "weight": "500",
+        "lineHeight": "49.92px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 856,
+        "height": 50
+      },
+      {
+        "tag": "h1",
+        "cls": "",
+        "text": "Find Me On",
+        "font": "\"PT Mono\", monospace",
+        "size": "40px",
+        "weight": "500",
+        "lineHeight": "48px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1296,
+        "height": 48
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Designed and Developed by Salah-Eddine Jari",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Copyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      }
+    ],
+    "hero": [
+      {
+        "tag": "div",
+        "cls": "home-content container",
+        "text": "Hi There! 👋🏻I'M JARI SALAH-EDDINESalesforce Te|",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "144px 0px 32px",
+        "margin": "0px 48px",
+        "position": "static",
+        "width": 1320,
+        "height": 646
+      },
+      {
+        "tag": "div",
+        "cls": "home-header col-md-7",
+        "text": "Hi There! 👋🏻I'M JARI SALAH-EDDINESalesforce Te|",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "80px 12px 0px",
+        "margin": "0px",
+        "position": "static",
+        "width": 784,
+        "height": 470
+      },
+      {
+        "tag": "h1",
+        "cls": "heading",
+        "text": "Hi There! 👋🏻",
+        "font": "\"PT Mono\", monospace",
+        "size": "38.4px",
+        "weight": "500",
+        "lineHeight": "46.08px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px 0px 15px 50px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 760,
+        "height": 61
+      },
+      {
+        "tag": "span",
+        "cls": "wave",
+        "text": "👋🏻",
+        "font": "\"PT Mono\", monospace",
+        "size": "38.4px",
+        "weight": "500",
+        "lineHeight": "46.08px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "inline-block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "static",
+        "width": 56,
+        "height": 50
+      },
+      {
+        "tag": "div",
+        "cls": "Typewriter",
+        "text": "Salesforce Te|",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(245, 245, 245)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "static",
+        "width": 660,
+        "height": 58
+      }
+    ],
+    "nav": [
+      {
+        "tag": "nav",
+        "cls": "navbar navbar navbar-expand-md navbar-light fixed-top",
+        "text": "JSE Home About Projects Certifications Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "4.8px 32px",
+        "margin": "0px",
+        "position": "fixed",
+        "width": 1440,
+        "height": 69
+      },
+      {
+        "tag": "span",
+        "cls": "logo-brand",
+        "text": "JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "24px",
+        "letterSpacing": "3px",
+        "color": "rgb(199, 112, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgb(199, 112, 240) 0px 0px 6.22539px 0px, rgb(190, 80, 244) 0px 0px 12.4508px 0p",
+        "display": "block",
+        "gap": "normal",
+        "padding": "2px 10px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 62,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Home",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 109,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "About",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 120,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Projects",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 155,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 224,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 132,
+        "height": 59
+      }
+    ],
+    "cards": [],
+    "sections": [
+      {
+        "tag": "section",
+        "cls": "",
+        "text": "Hi There! 👋🏻I'M JARI SALAH-EDDINESalesforce Te|LET ME INTRODUCE MYSELFI'm Sala",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 1873
+      },
+      {
+        "tag": "div",
+        "cls": "home-section container-fluid",
+        "text": "Hi There! 👋🏻I'M JARI SALAH-EDDINESalesforce Te|",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "30px 12px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 1440,
+        "height": 706
+      }
+    ],
+    "footer": [
+      {
+        "tag": "div",
+        "cls": "footer container-fluid",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 58
+      }
+    ],
+    "buttons": [],
+    "socials": [
+      {
+        "tag": "a",
+        "cls": "icon-colour  home-social-icons",
+        "text": "",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "38.4px",
+        "letterSpacing": "normal",
+        "color": "rgb(112, 12, 134)",
+        "background": "rgba(255, 255, 255, 0.973)",
+        "radius": "50%",
+        "shadow": "none",
+        "display": "inline-block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "a",
+        "cls": "icon-colour  home-social-icons",
+        "text": "",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "38.4px",
+        "letterSpacing": "normal",
+        "color": "rgb(112, 12, 134)",
+        "background": "rgba(255, 255, 255, 0.973)",
+        "radius": "50%",
+        "shadow": "none",
+        "display": "inline-block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "a",
+        "cls": "icon-colour  home-social-icons",
+        "text": "",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "38.4px",
+        "letterSpacing": "normal",
+        "color": "rgb(112, 12, 134)",
+        "background": "rgba(255, 255, 255, 0.973)",
+        "radius": "50%",
+        "shadow": "none",
+        "display": "inline-block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 40,
+        "height": 40
+      },
+      {
+        "tag": "a",
+        "cls": "icon-colour home-social-icons",
+        "text": "",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "38.4px",
+        "letterSpacing": "normal",
+        "color": "rgb(112, 12, 134)",
+        "background": "rgba(255, 255, 255, 0.973)",
+        "radius": "50%",
+        "shadow": "none",
+        "display": "inline-block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 40,
+        "height": 40
+      }
+    ],
+    "cssSampleCount": 1335,
+    "cssSamples": [
+      {
+        "selector": "body",
+        "text": "-webkit-font-smoothing: antialiased; background-image: linear-gradient(270deg, rgb(27, 20, 41), rgb(20, 15, 35)); font-family: \"PT Mono\", monospace !important;"
+      },
+      {
+        "selector": ":root",
+        "text": "--annotation-unfocused-field-background: url('data:image/svg+xml;charset=utf-8,<svg width=\"1\" height=\"1\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" style=\"fill:rgba(0,54,255,.13)\"/></svg>');"
+      },
+      {
+        "selector": ".annotationLayer section",
+        "text": "position: absolute; text-align: initial;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a, .annotationLayer .linkAnnotation > a",
+        "text": "font-size: 1em; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > canvas",
+        "text": "left: 0px; position: relative; top: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a:hover, .annotationLayer .linkAnnotation > a:hover",
+        "text": "background: rgb(255, 255, 0); box-shadow: rgb(255, 255, 0) 0px 2px 10px; opacity: 0.2;"
+      },
+      {
+        "selector": ".annotationLayer .textAnnotation img",
+        "text": "cursor: pointer; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input, .an",
+        "text": "background-image: var(--annotation-unfocused-field-background); border: 1px solid rgba(0, 0, 0, 0); box-sizing: border-box; font-size: 9px; height: 100%; margin: 0px; padding: 0px 3px; vertical-align: top; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select option",
+        "text": "padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "border-radius: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation textarea",
+        "text": "font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; resize: none;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input[disabled], .annotationLayer .buttonWidgetAnnotation.radioButton ",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0); cursor: not-allowed;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:hover, .annotationLayer .buttonWidgetAnnotation.radioButton inpu",
+        "text": "border: 1px solid rgb(0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select:focus, .annotationLayer .textWidgetAnnotation input:focus, .annotationLa",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox :focus, .annotationLayer .buttonWidgetAnnotation.radioButton :focus, .",
+        "text": "background-color: initial; background-image: none; outline: auto;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "background-color: rgb(0, 0, 0); content: \"\"; display: block; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "height: 80%; left: 45%; width: 1px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::before",
+        "text": "transform: rotate(45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after",
+        "text": "transform: rotate(-45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input:checked::before",
+        "text": "border-radius: 50%; height: 50%; left: 30%; top: 20%; width: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb",
+        "text": "font-family: monospace; padding-left: 2px; padding-right: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb:focus",
+        "text": "width: 103%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "appearance: none; padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .popupWrapper",
+        "text": "position: absolute; width: 20em;"
+      },
+      {
+        "selector": ".annotationLayer .popup",
+        "text": "overflow-wrap: break-word; background-color: rgb(255, 255, 153); border-radius: 2px; box-shadow: rgb(136, 136, 136) 0px 2px 5px; cursor: pointer; font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; marg"
+      },
+      {
+        "selector": ".annotationLayer .popup > *",
+        "text": "font-size: 9px;"
+      },
+      {
+        "selector": ".annotationLayer .popup h1",
+        "text": "display: inline-block;"
+      },
+      {
+        "selector": ".annotationLayer .popupDate",
+        "text": "display: inline-block; margin-left: 5px;"
+      },
+      {
+        "selector": ".annotationLayer .popupContent",
+        "text": "border-top: 1px solid rgb(51, 51, 51); margin-top: 2px; padding-top: 2px;"
+      },
+      {
+        "selector": ".annotationLayer .richText > *",
+        "text": "white-space: pre-wrap;"
+      },
+      {
+        "selector": ".annotationLayer .caretAnnotation, .annotationLayer .circleAnnotation svg ellipse, .annotationLayer .fileAttachmentAnnot",
+        "text": "cursor: pointer;"
+      },
+      {
+        "selector": "html",
+        "text": "--section-background-color: linear-gradient(to bottom left,hsla(0,3%,6%,.582),rgba(12,8,24,.904)); --image-gradient: linear-gradient(to bottom left,hsla(0,3%,6%,.678),rgba(12,10,22,.863)); --imp-text-color: #c770f0;"
+      },
+      {
+        "selector": ".purple",
+        "text": "color: var(--imp-text-color) !important;"
+      },
+      {
+        "selector": "button:focus",
+        "text": "box-shadow: none !important;"
+      },
+      {
+        "selector": "#preloader",
+        "text": "background-color: rgb(12, 5, 19); background-image: url(\"/static/media/pre.d4812f51c8c80976eaab.svg\"); background-position: 50% center; background-repeat: no-repeat; height: 100%; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 999999;"
+      },
+      {
+        "selector": "#preloader-none",
+        "text": "opacity: 0;"
+      },
+      {
+        "selector": "#no-scroll",
+        "text": "height: 100vh; overflow: hidden;"
+      },
+      {
+        "selector": "::-webkit-scrollbar",
+        "text": "width: 7px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-track",
+        "text": "background: rgb(45, 25, 80);"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb",
+        "text": "background: rgba(178, 121, 216, 0.96); border-radius: 12px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb:hover",
+        "text": "background: rgba(222, 130, 235, 0.91); border-radius: 12px;"
+      },
+      {
+        "selector": ".sticky",
+        "text": "backdrop-filter: blur(15px) !important; background-color: rgba(27, 26, 46, 0.663) !important; box-shadow: rgba(9, 5, 29, 0.173) 0px 10px 10px 0px !important;"
+      },
+      {
+        "selector": ".navbar, .sticky",
+        "text": "transition: 0.3s ease-out !important;"
+      },
+      {
+        "selector": ".navbar",
+        "text": "font-size: 1.2rem !important; padding: 0.3rem 2rem !important; position: fixed !important;"
+      },
+      {
+        "selector": ".navbar-toggler",
+        "text": "background-color: initial !important; border-color: rgba(0, 0, 0, 0) !important; position: relative !important;"
+      },
+      {
+        "selector": ".navbar-toggler span",
+        "text": "background-color: rgb(190, 80, 244) !important; display: block !important; height: 4px !important; left: 0px !important; margin-bottom: 5px !important; margin-top: 5px !important; opacity: 1 !important; transform: rotate(0deg) !important; width: 27px !important;"
+      },
+      {
+        "selector": ".navbar-toggler:active, .navbar-toggler:focus",
+        "text": "outline: 0px !important;"
+      },
+      {
+        "selector": ".navbar-toggler span:first-child, .navbar-toggler span:nth-child(3)",
+        "text": "transition: transform 0.35s ease-in-out !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:first-child",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(135deg) !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(2)",
+        "text": "background-color: initial !important; height: 12px !important; visibility: hidden !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(3)",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(-135deg) !important;"
+      },
+      {
+        "selector": ".navbar-brand",
+        "text": "color: rgb(250, 250, 250) !important;"
+      },
+      {
+        "selector": ".logo",
+        "text": "height: 1.4em !important; width: 2.5em !important;"
+      },
+      {
+        "selector": ".logo-brand",
+        "text": "animation: 2.5s ease-in-out 0s infinite normal none running logoPulse; border: 2px solid rgb(199, 112, 240); border-radius: 6px; color: rgb(199, 112, 240); cursor: pointer; font-size: 1rem; font-weight: 800; letter-spacing: 3px; overflow: hidden; padding: 2px 10px; position: relative; text-transform: uppercase; transition: 0.3s;"
+      },
+      {
+        "selector": ".logo-brand::before",
+        "text": "animation: 3s ease-in-out 0s infinite normal none running logoShimmer; background: rgba(199, 112, 240, 0.25); content: \"\"; height: 200%; left: -75%; position: absolute; top: -50%; transform: skewX(-20deg); width: 50%;"
+      },
+      {
+        "selector": ".logo-brand:hover",
+        "text": "border-color: rgb(255, 255, 255); box-shadow: rgb(199, 112, 240) 0px 0px 18px, rgb(190, 80, 244) 0px 0px 35px; color: rgb(255, 255, 255); letter-spacing: 7px; transition: 0.3s;"
+      },
+      {
+        "selector": ".navbar-nav .nav-link",
+        "text": "color: rgb(255, 255, 255) !important; padding-left: 1rem !important; padding-right: 1rem !important;"
+      },
+      {
+        "selector": ".nav-link",
+        "text": "padding: 0.8rem 1rem !important;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item",
+        "text": "margin-left: 20px; position: relative;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a",
+        "text": "font-weight: 400; position: relative; transition: 0.3s ease-out; z-index: 1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a::after",
+        "text": "background: rgb(201, 91, 245); border-radius: 16px; bottom: 1px; content: \"\"; display: block; height: 5px; left: 0px; position: relative; transition: 0.3s ease-out; width: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a:hover::after",
+        "text": "width: 100%;"
+      },
+      {
+        "selector": ".wave",
+        "text": "animation-duration: 2.1s; animation-iteration-count: infinite; animation-name: wave-animation; display: inline-block; transform-origin: 70% 70%;"
+      },
+      {
+        "selector": "#tsparticles",
+        "text": "height: 100%; width: 100%; background-repeat: no-repeat !important; background-size: cover !important; position: fixed !important;"
+      },
+      {
+        "selector": ".home-header",
+        "text": "padding-top: 80px !important;"
+      },
+      {
+        "selector": ".home-section",
+        "text": "background-position: center top; background-repeat: no-repeat; position: relative; z-index: -1; padding-bottom: 30px !important; padding-top: 30px !important;"
+      },
+      {
+        "selector": ".home-content",
+        "text": "color: rgb(245, 245, 245); text-align: left; padding: 9rem 0px 2rem !important;"
+      },
+      {
+        "selector": ".heading",
+        "text": "font-size: 2.4em !important; padding-left: 50px !important;"
+      },
+      {
+        "selector": ".heading-name",
+        "text": "font-size: 2.5em !important; padding-left: 45px !important;"
+      },
+      {
+        "selector": ".main-name",
+        "text": "color: rgb(205, 95, 248);"
+      },
+      {
+        "selector": ".Typewriter__wrapper",
+        "text": "color: rgb(190, 106, 223) !important; font-size: 2.2em !important; font-weight: 600 !important;"
+      },
+      {
+        "selector": ".Typewriter__cursor",
+        "text": "color: rgb(181, 98, 214) !important; font-size: 2.4em !important;"
+      },
+      {
+        "selector": ".myAvtar",
+        "text": "justify-content: center !important; padding-top: 9em !important;"
+      },
+      {
+        "selector": ".home-about-section",
+        "text": "position: relative; padding-bottom: 70px !important; padding-top: 70px !important;"
+      },
+      {
+        "selector": ".home-about-description",
+        "text": "text-align: center; color: rgb(255, 255, 255) !important; padding-bottom: 20px !important; padding-top: 100px !important;"
+      },
+      {
+        "selector": ".home-about-body",
+        "text": "padding-top: 50px; text-align: left; font-size: 1.2em !important;"
+      },
+      {
+        "selector": ".home-about-social",
+        "text": "padding-top: 25px; color: rgb(255, 255, 255) !important; text-align: center !important;"
+      },
+      {
+        "selector": ".home-about-social-links",
+        "text": "justify-content: center !important; padding-top: 15px !important; padding-inline-start: 0px !important;"
+      },
+      {
+        "selector": ".home-about-social-links, .home-social-icons",
+        "text": "display: inline-block !important; position: relative !important;"
+      },
+      {
+        "selector": ".home-social-icons",
+        "text": "background: rgba(255, 255, 255, 0.973) !important; border-radius: 50% !important; font-size: 1.2em !important; height: 40px !important; line-height: 2em !important; text-align: center !important; transition: 0.5s !important; width: 40px !important;"
+      },
+      {
+        "selector": ".home-social-icons::before",
+        "text": "background: rgb(104, 24, 122); border-radius: 50%; content: \"\"; height: 100%; left: 0px; position: absolute; top: 0px; transform: scale(0.9); transition: 0.5s; width: 100%; z-index: -1;"
+      },
+      {
+        "selector": ".home-social-icons:hover::before",
+        "text": "box-shadow: rgb(128, 31, 149) 0px 0px 15px; transform: scale(1.1);"
+      },
+      {
+        "selector": ".home-social-icons:hover",
+        "text": "box-shadow: rgb(135, 32, 158) 0px 0px 5px; color: rgb(135, 32, 158); text-shadow: rgb(135, 32, 158) 0px 0px 2px;"
+      },
+      {
+        "selector": ".social-icons",
+        "text": "padding-left: 15px; padding-right: 15px; display: inline-block !important;"
+      },
+      {
+        "selector": ".icon-colour",
+        "text": "color: rgb(112, 12, 134) !important;"
+      },
+      {
+        "selector": ".footer",
+        "text": "background-color: rgb(10, 4, 22); bottom: 0px !important; padding-bottom: 8px !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".footer-body, .footer-copywright",
+        "text": "text-align: center !important;"
+      },
+      {
+        "selector": ".footer-body",
+        "text": "z-index: 1;"
+      },
+      {
+        "selector": ".footer h3",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 1em;"
+      },
+      {
+        "selector": ".footer h3, .footer-icons",
+        "text": "margin-bottom: 0.5em !important; margin-top: 0.5em !important;"
+      },
+      {
+        "selector": ".footer-icons",
+        "text": "padding: 0px !important;"
+      },
+      {
+        "selector": ".blockquote-footer",
+        "text": "color: rgb(165, 136, 192) !important;"
+      },
+      {
+        "selector": ".project-section",
+        "text": "background-image: var(--section-background-color) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".project-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(119, 53, 136, 0.46) 0px 4px 5px 3px !important; color: rgb(255, 255, 255) !important; display: flex !important; flex-direction: column !important; height: 100% !important; opacity: 0.9 !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".project-card-view .card-img-top",
+        "text": "height: 200px !important; object-fit: contain !important; object-position: center center !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body",
+        "text": "display: flex !important; flex: 1 1 0% !important; flex-direction: column !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body .card-text",
+        "text": "flex: 1 1 0% !important;"
+      },
+      {
+        "selector": ".project-card-view:hover",
+        "text": "box-shadow: rgba(129, 72, 144, 0.56) 0px 4px 4px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".blog-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".blog-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(145, 77, 161, 0.46) 0px 3px 3px 2px !important; color: rgb(255, 255, 255) !important; height: 100% !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".blog-link",
+        "text": "color: rgb(255, 255, 255) !important; text-decoration: none !important;"
+      },
+      {
+        "selector": ".blog-link:hover",
+        "text": "cursor: pointer !important;"
+      },
+      {
+        "selector": ".blog-card-view:hover",
+        "text": "box-shadow: rgba(155, 88, 173, 0.65) 0px 3px 3px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".card-img-top",
+        "text": "border-radius: 10px !important; opacity: 0.8 !important; padding: 20px !important;"
+      },
+      {
+        "selector": ".blog-img",
+        "text": "border-radius: 0px !important; opacity: 0.8 !important; padding: 0px !important;"
+      },
+      {
+        "selector": ".btn-primary",
+        "text": "background-color: rgb(98, 54, 134) !important; border-color: rgb(98, 54, 134) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn-primary:hover",
+        "text": "background-color: rgba(109, 32, 197, 0.843) !important; border-color: rgba(109, 32, 197, 0.843) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn:focus",
+        "text": "box-shadow: none !important; outline: none !important;"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 2.3em !important; font-weight: 500 !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".about-section",
+        "text": "color: rgb(255, 255, 255) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "color: rgb(255, 255, 255); align-self: center !important; border-radius: 24px !important; box-shadow: rgba(89, 4, 168, 0.137) 4px 5px 4px 3px !important; cursor: pointer !important; display: flex !important; font-size: 1rem !important; justify-content: center !important; margin: 15px !important; opacity: 0.93 !important; outline: 1.7px solid rgba(200, 137, 230, 0.635) !important; overflow: hidden "
+      },
+      {
+        "selector": ".tech-icons-text",
+        "text": "align-items: center; color: rgb(255, 255, 255); display: flex; margin-left: 10px;"
+      },
+      {
+        "selector": ".tech-icons:hover",
+        "text": "outline: 2.2px solid rgba(197, 115, 230, 0.882) !important; overflow: hidden !important; transform: scale(1.05) !important;"
+      },
+      {
+        "selector": ".tech-icon-images",
+        "text": "height: 1.6rem; line-height: 1.6 !important;"
+      },
+      {
+        "selector": ".quote-card-view",
+        "text": "background-color: initial !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".about-activity",
+        "text": "list-style: none !important; padding-left: 1px !important; text-align: left !important;"
+      },
+      {
+        "selector": ".github-calendar-wrapper",
+        "text": "max-width: 100%; overflow: auto hidden; padding: 0.25rem 0px 0.5rem; width: 100%;"
+      },
+      {
+        "selector": ".github-calendar-wrapper > div",
+        "text": "margin: 0px auto; min-width: fit-content;"
+      },
+      {
+        "selector": ".react-activity-calendar__legend-colors",
+        "text": "align-items: center; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; font-size: 0.9rem; gap: 0.25rem; justify-content: center; margin-top: 0.75rem; max-width: 100%; display: flex !important;"
+      }
+    ]
+  },
+  "/about": {
+    "title": "JSE | Portfolio",
+    "body": {
+      "font": "\"PT Mono\", monospace",
+      "size": "16px",
+      "color": "rgb(33, 37, 41)",
+      "background": "rgb(255, 255, 255)",
+      "lineHeight": "24px"
+    },
+    "fonts": [
+      "Outfit 400 normal",
+      "Outfit 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal"
+    ],
+    "fontLinks": [
+      "https://jse-portfolio.vercel.app/static/css/main.6acc92ff.css"
+    ],
+    "tokens": {
+      "--bs-body-font-family": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--bs-body-font-size": "1rem",
+      "--bs-body-color": "#212529",
+      "--bs-body-bg": "#fff"
+    },
+    "headings": [
+      {
+        "tag": "h1",
+        "cls": "",
+        "text": "Know Who I'M",
+        "font": "\"PT Mono\", monospace",
+        "size": "33.6px",
+        "weight": "500",
+        "lineHeight": "40.32px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px 0px 20px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 734,
+        "height": 60
+      },
+      {
+        "tag": "h1",
+        "cls": "project-heading",
+        "text": "Professional Skillset",
+        "font": "\"PT Mono\", monospace",
+        "size": "36.8px",
+        "weight": "500",
+        "lineHeight": "44.16px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1296,
+        "height": 54
+      },
+      {
+        "tag": "h1",
+        "cls": "project-heading",
+        "text": "Tools I use",
+        "font": "\"PT Mono\", monospace",
+        "size": "36.8px",
+        "weight": "500",
+        "lineHeight": "44.16px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1296,
+        "height": 54
+      },
+      {
+        "tag": "h1",
+        "cls": "project-heading pb-4",
+        "text": "Days I Code",
+        "font": "\"PT Mono\", monospace",
+        "size": "36.8px",
+        "weight": "500",
+        "lineHeight": "44.16px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 24px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1320,
+        "height": 78
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Designed and Developed by Salah-Eddine Jari",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Copyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      }
+    ],
+    "hero": [],
+    "nav": [
+      {
+        "tag": "nav",
+        "cls": "navbar navbar navbar-expand-md navbar-light fixed-top",
+        "text": "JSE Home About Projects Certifications Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "4.8px 32px",
+        "margin": "0px",
+        "position": "fixed",
+        "width": 1440,
+        "height": 69
+      },
+      {
+        "tag": "span",
+        "cls": "logo-brand",
+        "text": "JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "24px",
+        "letterSpacing": "3px",
+        "color": "rgb(199, 112, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgb(199, 112, 240) 0px 0px 7.32798px 0px, rgb(190, 80, 244) 0px 0px 14.656px 0px",
+        "display": "block",
+        "gap": "normal",
+        "padding": "2px 10px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 62,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Home",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 109,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "About",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 120,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Projects",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 155,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 224,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 132,
+        "height": 59
+      }
+    ],
+    "cards": [
+      {
+        "tag": "div",
+        "cls": "quote-card-view card",
+        "text": "Hi everyone! I am Salah-Eddine Jari from Paris, France.I am currently working as",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 734,
+        "height": 360
+      }
+    ],
+    "sections": [
+      {
+        "tag": "div",
+        "cls": "about-section container-fluid",
+        "text": "Know Who I'MHi everyone! I am Salah-Eddine Jari from Paris, France.I am currentl",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "150px 12px 30px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 1440,
+        "height": 2078
+      }
+    ],
+    "footer": [
+      {
+        "tag": "footer",
+        "cls": "blockquote-footer",
+        "text": "Salah-Eddine",
+        "font": "\"PT Mono\", monospace",
+        "size": "17.5px",
+        "weight": "400",
+        "lineHeight": "26.25px",
+        "letterSpacing": "normal",
+        "color": "rgb(165, 136, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "-16px 0px 0px",
+        "position": "static",
+        "width": 702,
+        "height": 26
+      },
+      {
+        "tag": "footer",
+        "cls": "react-activity-calendar__footer styles_footer__ltlVl",
+        "text": "131 contributions in the last yearLessMore",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "16px 0px 0px",
+        "position": "static",
+        "width": 1296,
+        "height": 34
+      },
+      {
+        "tag": "div",
+        "cls": "footer container-fluid",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 58
+      }
+    ],
+    "buttons": [],
+    "socials": [],
+    "cssSampleCount": 1334,
+    "cssSamples": [
+      {
+        "selector": "body",
+        "text": "-webkit-font-smoothing: antialiased; background-image: linear-gradient(270deg, rgb(27, 20, 41), rgb(20, 15, 35)); font-family: \"PT Mono\", monospace !important;"
+      },
+      {
+        "selector": ":root",
+        "text": "--annotation-unfocused-field-background: url('data:image/svg+xml;charset=utf-8,<svg width=\"1\" height=\"1\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" style=\"fill:rgba(0,54,255,.13)\"/></svg>');"
+      },
+      {
+        "selector": ".annotationLayer section",
+        "text": "position: absolute; text-align: initial;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a, .annotationLayer .linkAnnotation > a",
+        "text": "font-size: 1em; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > canvas",
+        "text": "left: 0px; position: relative; top: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a:hover, .annotationLayer .linkAnnotation > a:hover",
+        "text": "background: rgb(255, 255, 0); box-shadow: rgb(255, 255, 0) 0px 2px 10px; opacity: 0.2;"
+      },
+      {
+        "selector": ".annotationLayer .textAnnotation img",
+        "text": "cursor: pointer; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input, .an",
+        "text": "background-image: var(--annotation-unfocused-field-background); border: 1px solid rgba(0, 0, 0, 0); box-sizing: border-box; font-size: 9px; height: 100%; margin: 0px; padding: 0px 3px; vertical-align: top; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select option",
+        "text": "padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "border-radius: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation textarea",
+        "text": "font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; resize: none;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input[disabled], .annotationLayer .buttonWidgetAnnotation.radioButton ",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0); cursor: not-allowed;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:hover, .annotationLayer .buttonWidgetAnnotation.radioButton inpu",
+        "text": "border: 1px solid rgb(0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select:focus, .annotationLayer .textWidgetAnnotation input:focus, .annotationLa",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox :focus, .annotationLayer .buttonWidgetAnnotation.radioButton :focus, .",
+        "text": "background-color: initial; background-image: none; outline: auto;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "background-color: rgb(0, 0, 0); content: \"\"; display: block; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "height: 80%; left: 45%; width: 1px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::before",
+        "text": "transform: rotate(45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after",
+        "text": "transform: rotate(-45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input:checked::before",
+        "text": "border-radius: 50%; height: 50%; left: 30%; top: 20%; width: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb",
+        "text": "font-family: monospace; padding-left: 2px; padding-right: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb:focus",
+        "text": "width: 103%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "appearance: none; padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .popupWrapper",
+        "text": "position: absolute; width: 20em;"
+      },
+      {
+        "selector": ".annotationLayer .popup",
+        "text": "overflow-wrap: break-word; background-color: rgb(255, 255, 153); border-radius: 2px; box-shadow: rgb(136, 136, 136) 0px 2px 5px; cursor: pointer; font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; marg"
+      },
+      {
+        "selector": ".annotationLayer .popup > *",
+        "text": "font-size: 9px;"
+      },
+      {
+        "selector": ".annotationLayer .popup h1",
+        "text": "display: inline-block;"
+      },
+      {
+        "selector": ".annotationLayer .popupDate",
+        "text": "display: inline-block; margin-left: 5px;"
+      },
+      {
+        "selector": ".annotationLayer .popupContent",
+        "text": "border-top: 1px solid rgb(51, 51, 51); margin-top: 2px; padding-top: 2px;"
+      },
+      {
+        "selector": ".annotationLayer .richText > *",
+        "text": "white-space: pre-wrap;"
+      },
+      {
+        "selector": ".annotationLayer .caretAnnotation, .annotationLayer .circleAnnotation svg ellipse, .annotationLayer .fileAttachmentAnnot",
+        "text": "cursor: pointer;"
+      },
+      {
+        "selector": "html",
+        "text": "--section-background-color: linear-gradient(to bottom left,hsla(0,3%,6%,.582),rgba(12,8,24,.904)); --image-gradient: linear-gradient(to bottom left,hsla(0,3%,6%,.678),rgba(12,10,22,.863)); --imp-text-color: #c770f0;"
+      },
+      {
+        "selector": ".purple",
+        "text": "color: var(--imp-text-color) !important;"
+      },
+      {
+        "selector": "button:focus",
+        "text": "box-shadow: none !important;"
+      },
+      {
+        "selector": "#preloader",
+        "text": "background-color: rgb(12, 5, 19); background-image: url(\"/static/media/pre.d4812f51c8c80976eaab.svg\"); background-position: 50% center; background-repeat: no-repeat; height: 100%; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 999999;"
+      },
+      {
+        "selector": "#preloader-none",
+        "text": "opacity: 0;"
+      },
+      {
+        "selector": "#no-scroll",
+        "text": "height: 100vh; overflow: hidden;"
+      },
+      {
+        "selector": "::-webkit-scrollbar",
+        "text": "width: 7px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-track",
+        "text": "background: rgb(45, 25, 80);"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb",
+        "text": "background: rgba(178, 121, 216, 0.96); border-radius: 12px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb:hover",
+        "text": "background: rgba(222, 130, 235, 0.91); border-radius: 12px;"
+      },
+      {
+        "selector": ".sticky",
+        "text": "backdrop-filter: blur(15px) !important; background-color: rgba(27, 26, 46, 0.663) !important; box-shadow: rgba(9, 5, 29, 0.173) 0px 10px 10px 0px !important;"
+      },
+      {
+        "selector": ".navbar, .sticky",
+        "text": "transition: 0.3s ease-out !important;"
+      },
+      {
+        "selector": ".navbar",
+        "text": "font-size: 1.2rem !important; padding: 0.3rem 2rem !important; position: fixed !important;"
+      },
+      {
+        "selector": ".navbar-toggler",
+        "text": "background-color: initial !important; border-color: rgba(0, 0, 0, 0) !important; position: relative !important;"
+      },
+      {
+        "selector": ".navbar-toggler span",
+        "text": "background-color: rgb(190, 80, 244) !important; display: block !important; height: 4px !important; left: 0px !important; margin-bottom: 5px !important; margin-top: 5px !important; opacity: 1 !important; transform: rotate(0deg) !important; width: 27px !important;"
+      },
+      {
+        "selector": ".navbar-toggler:active, .navbar-toggler:focus",
+        "text": "outline: 0px !important;"
+      },
+      {
+        "selector": ".navbar-toggler span:first-child, .navbar-toggler span:nth-child(3)",
+        "text": "transition: transform 0.35s ease-in-out !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:first-child",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(135deg) !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(2)",
+        "text": "background-color: initial !important; height: 12px !important; visibility: hidden !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(3)",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(-135deg) !important;"
+      },
+      {
+        "selector": ".navbar-brand",
+        "text": "color: rgb(250, 250, 250) !important;"
+      },
+      {
+        "selector": ".logo",
+        "text": "height: 1.4em !important; width: 2.5em !important;"
+      },
+      {
+        "selector": ".logo-brand",
+        "text": "animation: 2.5s ease-in-out 0s infinite normal none running logoPulse; border: 2px solid rgb(199, 112, 240); border-radius: 6px; color: rgb(199, 112, 240); cursor: pointer; font-size: 1rem; font-weight: 800; letter-spacing: 3px; overflow: hidden; padding: 2px 10px; position: relative; text-transform: uppercase; transition: 0.3s;"
+      },
+      {
+        "selector": ".logo-brand::before",
+        "text": "animation: 3s ease-in-out 0s infinite normal none running logoShimmer; background: rgba(199, 112, 240, 0.25); content: \"\"; height: 200%; left: -75%; position: absolute; top: -50%; transform: skewX(-20deg); width: 50%;"
+      },
+      {
+        "selector": ".logo-brand:hover",
+        "text": "border-color: rgb(255, 255, 255); box-shadow: rgb(199, 112, 240) 0px 0px 18px, rgb(190, 80, 244) 0px 0px 35px; color: rgb(255, 255, 255); letter-spacing: 7px; transition: 0.3s;"
+      },
+      {
+        "selector": ".navbar-nav .nav-link",
+        "text": "color: rgb(255, 255, 255) !important; padding-left: 1rem !important; padding-right: 1rem !important;"
+      },
+      {
+        "selector": ".nav-link",
+        "text": "padding: 0.8rem 1rem !important;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item",
+        "text": "margin-left: 20px; position: relative;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a",
+        "text": "font-weight: 400; position: relative; transition: 0.3s ease-out; z-index: 1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a::after",
+        "text": "background: rgb(201, 91, 245); border-radius: 16px; bottom: 1px; content: \"\"; display: block; height: 5px; left: 0px; position: relative; transition: 0.3s ease-out; width: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a:hover::after",
+        "text": "width: 100%;"
+      },
+      {
+        "selector": ".wave",
+        "text": "animation-duration: 2.1s; animation-iteration-count: infinite; animation-name: wave-animation; display: inline-block; transform-origin: 70% 70%;"
+      },
+      {
+        "selector": "#tsparticles",
+        "text": "height: 100%; width: 100%; background-repeat: no-repeat !important; background-size: cover !important; position: fixed !important;"
+      },
+      {
+        "selector": ".home-header",
+        "text": "padding-top: 80px !important;"
+      },
+      {
+        "selector": ".home-section",
+        "text": "background-position: center top; background-repeat: no-repeat; position: relative; z-index: -1; padding-bottom: 30px !important; padding-top: 30px !important;"
+      },
+      {
+        "selector": ".home-content",
+        "text": "color: rgb(245, 245, 245); text-align: left; padding: 9rem 0px 2rem !important;"
+      },
+      {
+        "selector": ".heading",
+        "text": "font-size: 2.4em !important; padding-left: 50px !important;"
+      },
+      {
+        "selector": ".heading-name",
+        "text": "font-size: 2.5em !important; padding-left: 45px !important;"
+      },
+      {
+        "selector": ".main-name",
+        "text": "color: rgb(205, 95, 248);"
+      },
+      {
+        "selector": ".Typewriter__wrapper",
+        "text": "color: rgb(190, 106, 223) !important; font-size: 2.2em !important; font-weight: 600 !important;"
+      },
+      {
+        "selector": ".Typewriter__cursor",
+        "text": "color: rgb(181, 98, 214) !important; font-size: 2.4em !important;"
+      },
+      {
+        "selector": ".myAvtar",
+        "text": "justify-content: center !important; padding-top: 9em !important;"
+      },
+      {
+        "selector": ".home-about-section",
+        "text": "position: relative; padding-bottom: 70px !important; padding-top: 70px !important;"
+      },
+      {
+        "selector": ".home-about-description",
+        "text": "text-align: center; color: rgb(255, 255, 255) !important; padding-bottom: 20px !important; padding-top: 100px !important;"
+      },
+      {
+        "selector": ".home-about-body",
+        "text": "padding-top: 50px; text-align: left; font-size: 1.2em !important;"
+      },
+      {
+        "selector": ".home-about-social",
+        "text": "padding-top: 25px; color: rgb(255, 255, 255) !important; text-align: center !important;"
+      },
+      {
+        "selector": ".home-about-social-links",
+        "text": "justify-content: center !important; padding-top: 15px !important; padding-inline-start: 0px !important;"
+      },
+      {
+        "selector": ".home-about-social-links, .home-social-icons",
+        "text": "display: inline-block !important; position: relative !important;"
+      },
+      {
+        "selector": ".home-social-icons",
+        "text": "background: rgba(255, 255, 255, 0.973) !important; border-radius: 50% !important; font-size: 1.2em !important; height: 40px !important; line-height: 2em !important; text-align: center !important; transition: 0.5s !important; width: 40px !important;"
+      },
+      {
+        "selector": ".home-social-icons::before",
+        "text": "background: rgb(104, 24, 122); border-radius: 50%; content: \"\"; height: 100%; left: 0px; position: absolute; top: 0px; transform: scale(0.9); transition: 0.5s; width: 100%; z-index: -1;"
+      },
+      {
+        "selector": ".home-social-icons:hover::before",
+        "text": "box-shadow: rgb(128, 31, 149) 0px 0px 15px; transform: scale(1.1);"
+      },
+      {
+        "selector": ".home-social-icons:hover",
+        "text": "box-shadow: rgb(135, 32, 158) 0px 0px 5px; color: rgb(135, 32, 158); text-shadow: rgb(135, 32, 158) 0px 0px 2px;"
+      },
+      {
+        "selector": ".social-icons",
+        "text": "padding-left: 15px; padding-right: 15px; display: inline-block !important;"
+      },
+      {
+        "selector": ".icon-colour",
+        "text": "color: rgb(112, 12, 134) !important;"
+      },
+      {
+        "selector": ".footer",
+        "text": "background-color: rgb(10, 4, 22); bottom: 0px !important; padding-bottom: 8px !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".footer-body, .footer-copywright",
+        "text": "text-align: center !important;"
+      },
+      {
+        "selector": ".footer-body",
+        "text": "z-index: 1;"
+      },
+      {
+        "selector": ".footer h3",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 1em;"
+      },
+      {
+        "selector": ".footer h3, .footer-icons",
+        "text": "margin-bottom: 0.5em !important; margin-top: 0.5em !important;"
+      },
+      {
+        "selector": ".footer-icons",
+        "text": "padding: 0px !important;"
+      },
+      {
+        "selector": ".blockquote-footer",
+        "text": "color: rgb(165, 136, 192) !important;"
+      },
+      {
+        "selector": ".project-section",
+        "text": "background-image: var(--section-background-color) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".project-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(119, 53, 136, 0.46) 0px 4px 5px 3px !important; color: rgb(255, 255, 255) !important; display: flex !important; flex-direction: column !important; height: 100% !important; opacity: 0.9 !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".project-card-view .card-img-top",
+        "text": "height: 200px !important; object-fit: contain !important; object-position: center center !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body",
+        "text": "display: flex !important; flex: 1 1 0% !important; flex-direction: column !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body .card-text",
+        "text": "flex: 1 1 0% !important;"
+      },
+      {
+        "selector": ".project-card-view:hover",
+        "text": "box-shadow: rgba(129, 72, 144, 0.56) 0px 4px 4px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".blog-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".blog-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(145, 77, 161, 0.46) 0px 3px 3px 2px !important; color: rgb(255, 255, 255) !important; height: 100% !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".blog-link",
+        "text": "color: rgb(255, 255, 255) !important; text-decoration: none !important;"
+      },
+      {
+        "selector": ".blog-link:hover",
+        "text": "cursor: pointer !important;"
+      },
+      {
+        "selector": ".blog-card-view:hover",
+        "text": "box-shadow: rgba(155, 88, 173, 0.65) 0px 3px 3px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".card-img-top",
+        "text": "border-radius: 10px !important; opacity: 0.8 !important; padding: 20px !important;"
+      },
+      {
+        "selector": ".blog-img",
+        "text": "border-radius: 0px !important; opacity: 0.8 !important; padding: 0px !important;"
+      },
+      {
+        "selector": ".btn-primary",
+        "text": "background-color: rgb(98, 54, 134) !important; border-color: rgb(98, 54, 134) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn-primary:hover",
+        "text": "background-color: rgba(109, 32, 197, 0.843) !important; border-color: rgba(109, 32, 197, 0.843) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn:focus",
+        "text": "box-shadow: none !important; outline: none !important;"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 2.3em !important; font-weight: 500 !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".about-section",
+        "text": "color: rgb(255, 255, 255) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "color: rgb(255, 255, 255); align-self: center !important; border-radius: 24px !important; box-shadow: rgba(89, 4, 168, 0.137) 4px 5px 4px 3px !important; cursor: pointer !important; display: flex !important; font-size: 1rem !important; justify-content: center !important; margin: 15px !important; opacity: 0.93 !important; outline: 1.7px solid rgba(200, 137, 230, 0.635) !important; overflow: hidden "
+      },
+      {
+        "selector": ".tech-icons-text",
+        "text": "align-items: center; color: rgb(255, 255, 255); display: flex; margin-left: 10px;"
+      },
+      {
+        "selector": ".tech-icons:hover",
+        "text": "outline: 2.2px solid rgba(197, 115, 230, 0.882) !important; overflow: hidden !important; transform: scale(1.05) !important;"
+      },
+      {
+        "selector": ".tech-icon-images",
+        "text": "height: 1.6rem; line-height: 1.6 !important;"
+      },
+      {
+        "selector": ".quote-card-view",
+        "text": "background-color: initial !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".about-activity",
+        "text": "list-style: none !important; padding-left: 1px !important; text-align: left !important;"
+      },
+      {
+        "selector": ".github-calendar-wrapper",
+        "text": "max-width: 100%; overflow: auto hidden; padding: 0.25rem 0px 0.5rem; width: 100%;"
+      },
+      {
+        "selector": ".github-calendar-wrapper > div",
+        "text": "margin: 0px auto; min-width: fit-content;"
+      },
+      {
+        "selector": ".react-activity-calendar__legend-colors",
+        "text": "align-items: center; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; font-size: 0.9rem; gap: 0.25rem; justify-content: center; margin-top: 0.75rem; max-width: 100%; display: flex !important;"
+      }
+    ]
+  },
+  "/project": {
+    "title": "JSE | Portfolio",
+    "body": {
+      "font": "\"PT Mono\", monospace",
+      "size": "16px",
+      "color": "rgb(33, 37, 41)",
+      "background": "rgb(255, 255, 255)",
+      "lineHeight": "24px"
+    },
+    "fonts": [
+      "Outfit 400 normal",
+      "Outfit 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal"
+    ],
+    "fontLinks": [
+      "https://jse-portfolio.vercel.app/static/css/main.6acc92ff.css"
+    ],
+    "tokens": {
+      "--bs-body-font-family": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--bs-body-font-size": "1rem",
+      "--bs-body-color": "#212529",
+      "--bs-body-bg": "#fff"
+    },
+    "headings": [
+      {
+        "tag": "h1",
+        "cls": "project-heading",
+        "text": "My Recent Works",
+        "font": "\"PT Mono\", monospace",
+        "size": "36.8px",
+        "weight": "500",
+        "lineHeight": "44.16px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1296,
+        "height": 54
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Designed and Developed by Salah-Eddine Jari",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Copyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      }
+    ],
+    "hero": [],
+    "nav": [
+      {
+        "tag": "nav",
+        "cls": "navbar navbar navbar-expand-md navbar-light fixed-top",
+        "text": "JSE Home About Projects Certifications Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "4.8px 32px",
+        "margin": "0px",
+        "position": "fixed",
+        "width": 1440,
+        "height": 69
+      },
+      {
+        "tag": "span",
+        "cls": "logo-brand",
+        "text": "JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "24px",
+        "letterSpacing": "3px",
+        "color": "rgb(199, 112, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgb(199, 112, 240) 0px 0px 13.296px 0px, rgb(190, 80, 244) 0px 0px 26.592px 0px,",
+        "display": "block",
+        "gap": "normal",
+        "padding": "2px 10px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 62,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Home",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 109,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "About",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 120,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Projects",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 155,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 224,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 132,
+        "height": 59
+      }
+    ],
+    "cards": [
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "INSEAD E-PortalINSEAD Executive Education eCommerce platform is a digital portal",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 612
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "INSEAD E-PortalINSEAD Executive Education eCommerce platform is a digital portal",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 512
+      },
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "INTAKE SupportINSEAD IT Support Hub is a comprehensive rewrite of the campus ass",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 612
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "INTAKE SupportINSEAD IT Support Hub is a comprehensive rewrite of the campus ass",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 512
+      },
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "Al MAIMOUNI RestaurantAl MAIMOUNI Restaurant is a fine dining establishment offe",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 612
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "Al MAIMOUNI RestaurantAl MAIMOUNI Restaurant is a fine dining establishment offe",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 512
+      }
+    ],
+    "sections": [],
+    "footer": [
+      {
+        "tag": "div",
+        "cls": "footer container-fluid",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 58
+      }
+    ],
+    "buttons": [
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "GitHub",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 119,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "Demo",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 100,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "GitHub",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 119,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "Demo",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 100,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "GitHub",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 119,
+        "height": 38
+      }
+    ],
+    "socials": [],
+    "cssSampleCount": 1334,
+    "cssSamples": [
+      {
+        "selector": "body",
+        "text": "-webkit-font-smoothing: antialiased; background-image: linear-gradient(270deg, rgb(27, 20, 41), rgb(20, 15, 35)); font-family: \"PT Mono\", monospace !important;"
+      },
+      {
+        "selector": ":root",
+        "text": "--annotation-unfocused-field-background: url('data:image/svg+xml;charset=utf-8,<svg width=\"1\" height=\"1\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" style=\"fill:rgba(0,54,255,.13)\"/></svg>');"
+      },
+      {
+        "selector": ".annotationLayer section",
+        "text": "position: absolute; text-align: initial;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a, .annotationLayer .linkAnnotation > a",
+        "text": "font-size: 1em; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > canvas",
+        "text": "left: 0px; position: relative; top: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a:hover, .annotationLayer .linkAnnotation > a:hover",
+        "text": "background: rgb(255, 255, 0); box-shadow: rgb(255, 255, 0) 0px 2px 10px; opacity: 0.2;"
+      },
+      {
+        "selector": ".annotationLayer .textAnnotation img",
+        "text": "cursor: pointer; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input, .an",
+        "text": "background-image: var(--annotation-unfocused-field-background); border: 1px solid rgba(0, 0, 0, 0); box-sizing: border-box; font-size: 9px; height: 100%; margin: 0px; padding: 0px 3px; vertical-align: top; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select option",
+        "text": "padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "border-radius: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation textarea",
+        "text": "font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; resize: none;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input[disabled], .annotationLayer .buttonWidgetAnnotation.radioButton ",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0); cursor: not-allowed;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:hover, .annotationLayer .buttonWidgetAnnotation.radioButton inpu",
+        "text": "border: 1px solid rgb(0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select:focus, .annotationLayer .textWidgetAnnotation input:focus, .annotationLa",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox :focus, .annotationLayer .buttonWidgetAnnotation.radioButton :focus, .",
+        "text": "background-color: initial; background-image: none; outline: auto;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "background-color: rgb(0, 0, 0); content: \"\"; display: block; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "height: 80%; left: 45%; width: 1px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::before",
+        "text": "transform: rotate(45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after",
+        "text": "transform: rotate(-45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input:checked::before",
+        "text": "border-radius: 50%; height: 50%; left: 30%; top: 20%; width: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb",
+        "text": "font-family: monospace; padding-left: 2px; padding-right: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb:focus",
+        "text": "width: 103%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "appearance: none; padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .popupWrapper",
+        "text": "position: absolute; width: 20em;"
+      },
+      {
+        "selector": ".annotationLayer .popup",
+        "text": "overflow-wrap: break-word; background-color: rgb(255, 255, 153); border-radius: 2px; box-shadow: rgb(136, 136, 136) 0px 2px 5px; cursor: pointer; font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; marg"
+      },
+      {
+        "selector": ".annotationLayer .popup > *",
+        "text": "font-size: 9px;"
+      },
+      {
+        "selector": ".annotationLayer .popup h1",
+        "text": "display: inline-block;"
+      },
+      {
+        "selector": ".annotationLayer .popupDate",
+        "text": "display: inline-block; margin-left: 5px;"
+      },
+      {
+        "selector": ".annotationLayer .popupContent",
+        "text": "border-top: 1px solid rgb(51, 51, 51); margin-top: 2px; padding-top: 2px;"
+      },
+      {
+        "selector": ".annotationLayer .richText > *",
+        "text": "white-space: pre-wrap;"
+      },
+      {
+        "selector": ".annotationLayer .caretAnnotation, .annotationLayer .circleAnnotation svg ellipse, .annotationLayer .fileAttachmentAnnot",
+        "text": "cursor: pointer;"
+      },
+      {
+        "selector": "html",
+        "text": "--section-background-color: linear-gradient(to bottom left,hsla(0,3%,6%,.582),rgba(12,8,24,.904)); --image-gradient: linear-gradient(to bottom left,hsla(0,3%,6%,.678),rgba(12,10,22,.863)); --imp-text-color: #c770f0;"
+      },
+      {
+        "selector": ".purple",
+        "text": "color: var(--imp-text-color) !important;"
+      },
+      {
+        "selector": "button:focus",
+        "text": "box-shadow: none !important;"
+      },
+      {
+        "selector": "#preloader",
+        "text": "background-color: rgb(12, 5, 19); background-image: url(\"/static/media/pre.d4812f51c8c80976eaab.svg\"); background-position: 50% center; background-repeat: no-repeat; height: 100%; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 999999;"
+      },
+      {
+        "selector": "#preloader-none",
+        "text": "opacity: 0;"
+      },
+      {
+        "selector": "#no-scroll",
+        "text": "height: 100vh; overflow: hidden;"
+      },
+      {
+        "selector": "::-webkit-scrollbar",
+        "text": "width: 7px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-track",
+        "text": "background: rgb(45, 25, 80);"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb",
+        "text": "background: rgba(178, 121, 216, 0.96); border-radius: 12px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb:hover",
+        "text": "background: rgba(222, 130, 235, 0.91); border-radius: 12px;"
+      },
+      {
+        "selector": ".sticky",
+        "text": "backdrop-filter: blur(15px) !important; background-color: rgba(27, 26, 46, 0.663) !important; box-shadow: rgba(9, 5, 29, 0.173) 0px 10px 10px 0px !important;"
+      },
+      {
+        "selector": ".navbar, .sticky",
+        "text": "transition: 0.3s ease-out !important;"
+      },
+      {
+        "selector": ".navbar",
+        "text": "font-size: 1.2rem !important; padding: 0.3rem 2rem !important; position: fixed !important;"
+      },
+      {
+        "selector": ".navbar-toggler",
+        "text": "background-color: initial !important; border-color: rgba(0, 0, 0, 0) !important; position: relative !important;"
+      },
+      {
+        "selector": ".navbar-toggler span",
+        "text": "background-color: rgb(190, 80, 244) !important; display: block !important; height: 4px !important; left: 0px !important; margin-bottom: 5px !important; margin-top: 5px !important; opacity: 1 !important; transform: rotate(0deg) !important; width: 27px !important;"
+      },
+      {
+        "selector": ".navbar-toggler:active, .navbar-toggler:focus",
+        "text": "outline: 0px !important;"
+      },
+      {
+        "selector": ".navbar-toggler span:first-child, .navbar-toggler span:nth-child(3)",
+        "text": "transition: transform 0.35s ease-in-out !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:first-child",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(135deg) !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(2)",
+        "text": "background-color: initial !important; height: 12px !important; visibility: hidden !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(3)",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(-135deg) !important;"
+      },
+      {
+        "selector": ".navbar-brand",
+        "text": "color: rgb(250, 250, 250) !important;"
+      },
+      {
+        "selector": ".logo",
+        "text": "height: 1.4em !important; width: 2.5em !important;"
+      },
+      {
+        "selector": ".logo-brand",
+        "text": "animation: 2.5s ease-in-out 0s infinite normal none running logoPulse; border: 2px solid rgb(199, 112, 240); border-radius: 6px; color: rgb(199, 112, 240); cursor: pointer; font-size: 1rem; font-weight: 800; letter-spacing: 3px; overflow: hidden; padding: 2px 10px; position: relative; text-transform: uppercase; transition: 0.3s;"
+      },
+      {
+        "selector": ".logo-brand::before",
+        "text": "animation: 3s ease-in-out 0s infinite normal none running logoShimmer; background: rgba(199, 112, 240, 0.25); content: \"\"; height: 200%; left: -75%; position: absolute; top: -50%; transform: skewX(-20deg); width: 50%;"
+      },
+      {
+        "selector": ".logo-brand:hover",
+        "text": "border-color: rgb(255, 255, 255); box-shadow: rgb(199, 112, 240) 0px 0px 18px, rgb(190, 80, 244) 0px 0px 35px; color: rgb(255, 255, 255); letter-spacing: 7px; transition: 0.3s;"
+      },
+      {
+        "selector": ".navbar-nav .nav-link",
+        "text": "color: rgb(255, 255, 255) !important; padding-left: 1rem !important; padding-right: 1rem !important;"
+      },
+      {
+        "selector": ".nav-link",
+        "text": "padding: 0.8rem 1rem !important;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item",
+        "text": "margin-left: 20px; position: relative;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a",
+        "text": "font-weight: 400; position: relative; transition: 0.3s ease-out; z-index: 1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a::after",
+        "text": "background: rgb(201, 91, 245); border-radius: 16px; bottom: 1px; content: \"\"; display: block; height: 5px; left: 0px; position: relative; transition: 0.3s ease-out; width: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a:hover::after",
+        "text": "width: 100%;"
+      },
+      {
+        "selector": ".wave",
+        "text": "animation-duration: 2.1s; animation-iteration-count: infinite; animation-name: wave-animation; display: inline-block; transform-origin: 70% 70%;"
+      },
+      {
+        "selector": "#tsparticles",
+        "text": "height: 100%; width: 100%; background-repeat: no-repeat !important; background-size: cover !important; position: fixed !important;"
+      },
+      {
+        "selector": ".home-header",
+        "text": "padding-top: 80px !important;"
+      },
+      {
+        "selector": ".home-section",
+        "text": "background-position: center top; background-repeat: no-repeat; position: relative; z-index: -1; padding-bottom: 30px !important; padding-top: 30px !important;"
+      },
+      {
+        "selector": ".home-content",
+        "text": "color: rgb(245, 245, 245); text-align: left; padding: 9rem 0px 2rem !important;"
+      },
+      {
+        "selector": ".heading",
+        "text": "font-size: 2.4em !important; padding-left: 50px !important;"
+      },
+      {
+        "selector": ".heading-name",
+        "text": "font-size: 2.5em !important; padding-left: 45px !important;"
+      },
+      {
+        "selector": ".main-name",
+        "text": "color: rgb(205, 95, 248);"
+      },
+      {
+        "selector": ".Typewriter__wrapper",
+        "text": "color: rgb(190, 106, 223) !important; font-size: 2.2em !important; font-weight: 600 !important;"
+      },
+      {
+        "selector": ".Typewriter__cursor",
+        "text": "color: rgb(181, 98, 214) !important; font-size: 2.4em !important;"
+      },
+      {
+        "selector": ".myAvtar",
+        "text": "justify-content: center !important; padding-top: 9em !important;"
+      },
+      {
+        "selector": ".home-about-section",
+        "text": "position: relative; padding-bottom: 70px !important; padding-top: 70px !important;"
+      },
+      {
+        "selector": ".home-about-description",
+        "text": "text-align: center; color: rgb(255, 255, 255) !important; padding-bottom: 20px !important; padding-top: 100px !important;"
+      },
+      {
+        "selector": ".home-about-body",
+        "text": "padding-top: 50px; text-align: left; font-size: 1.2em !important;"
+      },
+      {
+        "selector": ".home-about-social",
+        "text": "padding-top: 25px; color: rgb(255, 255, 255) !important; text-align: center !important;"
+      },
+      {
+        "selector": ".home-about-social-links",
+        "text": "justify-content: center !important; padding-top: 15px !important; padding-inline-start: 0px !important;"
+      },
+      {
+        "selector": ".home-about-social-links, .home-social-icons",
+        "text": "display: inline-block !important; position: relative !important;"
+      },
+      {
+        "selector": ".home-social-icons",
+        "text": "background: rgba(255, 255, 255, 0.973) !important; border-radius: 50% !important; font-size: 1.2em !important; height: 40px !important; line-height: 2em !important; text-align: center !important; transition: 0.5s !important; width: 40px !important;"
+      },
+      {
+        "selector": ".home-social-icons::before",
+        "text": "background: rgb(104, 24, 122); border-radius: 50%; content: \"\"; height: 100%; left: 0px; position: absolute; top: 0px; transform: scale(0.9); transition: 0.5s; width: 100%; z-index: -1;"
+      },
+      {
+        "selector": ".home-social-icons:hover::before",
+        "text": "box-shadow: rgb(128, 31, 149) 0px 0px 15px; transform: scale(1.1);"
+      },
+      {
+        "selector": ".home-social-icons:hover",
+        "text": "box-shadow: rgb(135, 32, 158) 0px 0px 5px; color: rgb(135, 32, 158); text-shadow: rgb(135, 32, 158) 0px 0px 2px;"
+      },
+      {
+        "selector": ".social-icons",
+        "text": "padding-left: 15px; padding-right: 15px; display: inline-block !important;"
+      },
+      {
+        "selector": ".icon-colour",
+        "text": "color: rgb(112, 12, 134) !important;"
+      },
+      {
+        "selector": ".footer",
+        "text": "background-color: rgb(10, 4, 22); bottom: 0px !important; padding-bottom: 8px !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".footer-body, .footer-copywright",
+        "text": "text-align: center !important;"
+      },
+      {
+        "selector": ".footer-body",
+        "text": "z-index: 1;"
+      },
+      {
+        "selector": ".footer h3",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 1em;"
+      },
+      {
+        "selector": ".footer h3, .footer-icons",
+        "text": "margin-bottom: 0.5em !important; margin-top: 0.5em !important;"
+      },
+      {
+        "selector": ".footer-icons",
+        "text": "padding: 0px !important;"
+      },
+      {
+        "selector": ".blockquote-footer",
+        "text": "color: rgb(165, 136, 192) !important;"
+      },
+      {
+        "selector": ".project-section",
+        "text": "background-image: var(--section-background-color) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".project-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(119, 53, 136, 0.46) 0px 4px 5px 3px !important; color: rgb(255, 255, 255) !important; display: flex !important; flex-direction: column !important; height: 100% !important; opacity: 0.9 !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".project-card-view .card-img-top",
+        "text": "height: 200px !important; object-fit: contain !important; object-position: center center !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body",
+        "text": "display: flex !important; flex: 1 1 0% !important; flex-direction: column !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body .card-text",
+        "text": "flex: 1 1 0% !important;"
+      },
+      {
+        "selector": ".project-card-view:hover",
+        "text": "box-shadow: rgba(129, 72, 144, 0.56) 0px 4px 4px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".blog-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".blog-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(145, 77, 161, 0.46) 0px 3px 3px 2px !important; color: rgb(255, 255, 255) !important; height: 100% !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".blog-link",
+        "text": "color: rgb(255, 255, 255) !important; text-decoration: none !important;"
+      },
+      {
+        "selector": ".blog-link:hover",
+        "text": "cursor: pointer !important;"
+      },
+      {
+        "selector": ".blog-card-view:hover",
+        "text": "box-shadow: rgba(155, 88, 173, 0.65) 0px 3px 3px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".card-img-top",
+        "text": "border-radius: 10px !important; opacity: 0.8 !important; padding: 20px !important;"
+      },
+      {
+        "selector": ".blog-img",
+        "text": "border-radius: 0px !important; opacity: 0.8 !important; padding: 0px !important;"
+      },
+      {
+        "selector": ".btn-primary",
+        "text": "background-color: rgb(98, 54, 134) !important; border-color: rgb(98, 54, 134) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn-primary:hover",
+        "text": "background-color: rgba(109, 32, 197, 0.843) !important; border-color: rgba(109, 32, 197, 0.843) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn:focus",
+        "text": "box-shadow: none !important; outline: none !important;"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 2.3em !important; font-weight: 500 !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".about-section",
+        "text": "color: rgb(255, 255, 255) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "color: rgb(255, 255, 255); align-self: center !important; border-radius: 24px !important; box-shadow: rgba(89, 4, 168, 0.137) 4px 5px 4px 3px !important; cursor: pointer !important; display: flex !important; font-size: 1rem !important; justify-content: center !important; margin: 15px !important; opacity: 0.93 !important; outline: 1.7px solid rgba(200, 137, 230, 0.635) !important; overflow: hidden "
+      },
+      {
+        "selector": ".tech-icons-text",
+        "text": "align-items: center; color: rgb(255, 255, 255); display: flex; margin-left: 10px;"
+      },
+      {
+        "selector": ".tech-icons:hover",
+        "text": "outline: 2.2px solid rgba(197, 115, 230, 0.882) !important; overflow: hidden !important; transform: scale(1.05) !important;"
+      },
+      {
+        "selector": ".tech-icon-images",
+        "text": "height: 1.6rem; line-height: 1.6 !important;"
+      },
+      {
+        "selector": ".quote-card-view",
+        "text": "background-color: initial !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".about-activity",
+        "text": "list-style: none !important; padding-left: 1px !important; text-align: left !important;"
+      },
+      {
+        "selector": ".github-calendar-wrapper",
+        "text": "max-width: 100%; overflow: auto hidden; padding: 0.25rem 0px 0.5rem; width: 100%;"
+      },
+      {
+        "selector": ".github-calendar-wrapper > div",
+        "text": "margin: 0px auto; min-width: fit-content;"
+      },
+      {
+        "selector": ".react-activity-calendar__legend-colors",
+        "text": "align-items: center; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; font-size: 0.9rem; gap: 0.25rem; justify-content: center; margin-top: 0.75rem; max-width: 100%; display: flex !important;"
+      }
+    ]
+  },
+  "/certifications": {
+    "title": "JSE | Portfolio",
+    "body": {
+      "font": "\"PT Mono\", monospace",
+      "size": "16px",
+      "color": "rgb(33, 37, 41)",
+      "background": "rgb(255, 255, 255)",
+      "lineHeight": "24px"
+    },
+    "fonts": [
+      "Outfit 400 normal",
+      "Outfit 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal"
+    ],
+    "fontLinks": [
+      "https://jse-portfolio.vercel.app/static/css/main.6acc92ff.css"
+    ],
+    "tokens": {
+      "--bs-body-font-family": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--bs-body-font-size": "1rem",
+      "--bs-body-color": "#212529",
+      "--bs-body-bg": "#fff"
+    },
+    "headings": [
+      {
+        "tag": "h1",
+        "cls": "project-heading",
+        "text": "My Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "36.8px",
+        "weight": "500",
+        "lineHeight": "44.16px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 0px 0px",
+        "margin": "0px 0px 8px",
+        "position": "static",
+        "width": 1296,
+        "height": 54
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Designed and Developed by Salah-Eddine Jari",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Copyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      }
+    ],
+    "hero": [],
+    "nav": [
+      {
+        "tag": "nav",
+        "cls": "navbar navbar navbar-expand-md navbar-light fixed-top",
+        "text": "JSE Home About Projects Certifications Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "4.8px 32px",
+        "margin": "0px",
+        "position": "fixed",
+        "width": 1440,
+        "height": 69
+      },
+      {
+        "tag": "span",
+        "cls": "logo-brand",
+        "text": "JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "24px",
+        "letterSpacing": "3px",
+        "color": "rgb(199, 112, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgb(199, 112, 240) 0px 0px 7.63046px 0px, rgb(190, 80, 244) 0px 0px 15.2609px 0p",
+        "display": "block",
+        "gap": "normal",
+        "padding": "2px 10px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 62,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Home",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 109,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "About",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 120,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Projects",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 155,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 224,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 132,
+        "height": 59
+      }
+    ],
+    "cards": [
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "Google Advanced Data AnalyticsIssuer: Google / CourseraDate: Mar 8, 20267-course",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 644
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "Google Advanced Data AnalyticsIssuer: Google / CourseraDate: Mar 8, 20267-course",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 544
+      },
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "Google IT Automation with PythonIssuer: Google / CourseraDate: Jan 25, 20267-cou",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 644
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "Google IT Automation with PythonIssuer: Google / CourseraDate: Jan 25, 20267-cou",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 544
+      },
+      {
+        "tag": "div",
+        "cls": "project-card col-md-4",
+        "text": "Salesforce Certified Agentforce SpecialistIssuer: SalesforceDate: Aug 16, 2025Va",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "50px 25px",
+        "margin": "0px",
+        "position": "static",
+        "width": 440,
+        "height": 644
+      },
+      {
+        "tag": "div",
+        "cls": "project-card-view card",
+        "text": "Salesforce Certified Agentforce SpecialistIssuer: SalesforceDate: Aug 16, 2025Va",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgba(119, 53, 136, 0.46) 0px 4px 5px 3px",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 390,
+        "height": 544
+      }
+    ],
+    "sections": [],
+    "footer": [
+      {
+        "tag": "div",
+        "cls": "footer container-fluid",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 58
+      }
+    ],
+    "buttons": [
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "View Certificate",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 356,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "View Certificate",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 356,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "View Certificate",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 356,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "btn btn-primary",
+        "text": "View Certificate",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 356,
+        "height": 38
+      }
+    ],
+    "socials": [],
+    "cssSampleCount": 1334,
+    "cssSamples": [
+      {
+        "selector": "body",
+        "text": "-webkit-font-smoothing: antialiased; background-image: linear-gradient(270deg, rgb(27, 20, 41), rgb(20, 15, 35)); font-family: \"PT Mono\", monospace !important;"
+      },
+      {
+        "selector": ":root",
+        "text": "--annotation-unfocused-field-background: url('data:image/svg+xml;charset=utf-8,<svg width=\"1\" height=\"1\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" style=\"fill:rgba(0,54,255,.13)\"/></svg>');"
+      },
+      {
+        "selector": ".annotationLayer section",
+        "text": "position: absolute; text-align: initial;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a, .annotationLayer .linkAnnotation > a",
+        "text": "font-size: 1em; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > canvas",
+        "text": "left: 0px; position: relative; top: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a:hover, .annotationLayer .linkAnnotation > a:hover",
+        "text": "background: rgb(255, 255, 0); box-shadow: rgb(255, 255, 0) 0px 2px 10px; opacity: 0.2;"
+      },
+      {
+        "selector": ".annotationLayer .textAnnotation img",
+        "text": "cursor: pointer; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input, .an",
+        "text": "background-image: var(--annotation-unfocused-field-background); border: 1px solid rgba(0, 0, 0, 0); box-sizing: border-box; font-size: 9px; height: 100%; margin: 0px; padding: 0px 3px; vertical-align: top; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select option",
+        "text": "padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "border-radius: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation textarea",
+        "text": "font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; resize: none;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input[disabled], .annotationLayer .buttonWidgetAnnotation.radioButton ",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0); cursor: not-allowed;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:hover, .annotationLayer .buttonWidgetAnnotation.radioButton inpu",
+        "text": "border: 1px solid rgb(0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select:focus, .annotationLayer .textWidgetAnnotation input:focus, .annotationLa",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox :focus, .annotationLayer .buttonWidgetAnnotation.radioButton :focus, .",
+        "text": "background-color: initial; background-image: none; outline: auto;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "background-color: rgb(0, 0, 0); content: \"\"; display: block; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "height: 80%; left: 45%; width: 1px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::before",
+        "text": "transform: rotate(45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after",
+        "text": "transform: rotate(-45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input:checked::before",
+        "text": "border-radius: 50%; height: 50%; left: 30%; top: 20%; width: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb",
+        "text": "font-family: monospace; padding-left: 2px; padding-right: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb:focus",
+        "text": "width: 103%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "appearance: none; padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .popupWrapper",
+        "text": "position: absolute; width: 20em;"
+      },
+      {
+        "selector": ".annotationLayer .popup",
+        "text": "overflow-wrap: break-word; background-color: rgb(255, 255, 153); border-radius: 2px; box-shadow: rgb(136, 136, 136) 0px 2px 5px; cursor: pointer; font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; marg"
+      },
+      {
+        "selector": ".annotationLayer .popup > *",
+        "text": "font-size: 9px;"
+      },
+      {
+        "selector": ".annotationLayer .popup h1",
+        "text": "display: inline-block;"
+      },
+      {
+        "selector": ".annotationLayer .popupDate",
+        "text": "display: inline-block; margin-left: 5px;"
+      },
+      {
+        "selector": ".annotationLayer .popupContent",
+        "text": "border-top: 1px solid rgb(51, 51, 51); margin-top: 2px; padding-top: 2px;"
+      },
+      {
+        "selector": ".annotationLayer .richText > *",
+        "text": "white-space: pre-wrap;"
+      },
+      {
+        "selector": ".annotationLayer .caretAnnotation, .annotationLayer .circleAnnotation svg ellipse, .annotationLayer .fileAttachmentAnnot",
+        "text": "cursor: pointer;"
+      },
+      {
+        "selector": "html",
+        "text": "--section-background-color: linear-gradient(to bottom left,hsla(0,3%,6%,.582),rgba(12,8,24,.904)); --image-gradient: linear-gradient(to bottom left,hsla(0,3%,6%,.678),rgba(12,10,22,.863)); --imp-text-color: #c770f0;"
+      },
+      {
+        "selector": ".purple",
+        "text": "color: var(--imp-text-color) !important;"
+      },
+      {
+        "selector": "button:focus",
+        "text": "box-shadow: none !important;"
+      },
+      {
+        "selector": "#preloader",
+        "text": "background-color: rgb(12, 5, 19); background-image: url(\"/static/media/pre.d4812f51c8c80976eaab.svg\"); background-position: 50% center; background-repeat: no-repeat; height: 100%; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 999999;"
+      },
+      {
+        "selector": "#preloader-none",
+        "text": "opacity: 0;"
+      },
+      {
+        "selector": "#no-scroll",
+        "text": "height: 100vh; overflow: hidden;"
+      },
+      {
+        "selector": "::-webkit-scrollbar",
+        "text": "width: 7px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-track",
+        "text": "background: rgb(45, 25, 80);"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb",
+        "text": "background: rgba(178, 121, 216, 0.96); border-radius: 12px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb:hover",
+        "text": "background: rgba(222, 130, 235, 0.91); border-radius: 12px;"
+      },
+      {
+        "selector": ".sticky",
+        "text": "backdrop-filter: blur(15px) !important; background-color: rgba(27, 26, 46, 0.663) !important; box-shadow: rgba(9, 5, 29, 0.173) 0px 10px 10px 0px !important;"
+      },
+      {
+        "selector": ".navbar, .sticky",
+        "text": "transition: 0.3s ease-out !important;"
+      },
+      {
+        "selector": ".navbar",
+        "text": "font-size: 1.2rem !important; padding: 0.3rem 2rem !important; position: fixed !important;"
+      },
+      {
+        "selector": ".navbar-toggler",
+        "text": "background-color: initial !important; border-color: rgba(0, 0, 0, 0) !important; position: relative !important;"
+      },
+      {
+        "selector": ".navbar-toggler span",
+        "text": "background-color: rgb(190, 80, 244) !important; display: block !important; height: 4px !important; left: 0px !important; margin-bottom: 5px !important; margin-top: 5px !important; opacity: 1 !important; transform: rotate(0deg) !important; width: 27px !important;"
+      },
+      {
+        "selector": ".navbar-toggler:active, .navbar-toggler:focus",
+        "text": "outline: 0px !important;"
+      },
+      {
+        "selector": ".navbar-toggler span:first-child, .navbar-toggler span:nth-child(3)",
+        "text": "transition: transform 0.35s ease-in-out !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:first-child",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(135deg) !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(2)",
+        "text": "background-color: initial !important; height: 12px !important; visibility: hidden !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(3)",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(-135deg) !important;"
+      },
+      {
+        "selector": ".navbar-brand",
+        "text": "color: rgb(250, 250, 250) !important;"
+      },
+      {
+        "selector": ".logo",
+        "text": "height: 1.4em !important; width: 2.5em !important;"
+      },
+      {
+        "selector": ".logo-brand",
+        "text": "animation: 2.5s ease-in-out 0s infinite normal none running logoPulse; border: 2px solid rgb(199, 112, 240); border-radius: 6px; color: rgb(199, 112, 240); cursor: pointer; font-size: 1rem; font-weight: 800; letter-spacing: 3px; overflow: hidden; padding: 2px 10px; position: relative; text-transform: uppercase; transition: 0.3s;"
+      },
+      {
+        "selector": ".logo-brand::before",
+        "text": "animation: 3s ease-in-out 0s infinite normal none running logoShimmer; background: rgba(199, 112, 240, 0.25); content: \"\"; height: 200%; left: -75%; position: absolute; top: -50%; transform: skewX(-20deg); width: 50%;"
+      },
+      {
+        "selector": ".logo-brand:hover",
+        "text": "border-color: rgb(255, 255, 255); box-shadow: rgb(199, 112, 240) 0px 0px 18px, rgb(190, 80, 244) 0px 0px 35px; color: rgb(255, 255, 255); letter-spacing: 7px; transition: 0.3s;"
+      },
+      {
+        "selector": ".navbar-nav .nav-link",
+        "text": "color: rgb(255, 255, 255) !important; padding-left: 1rem !important; padding-right: 1rem !important;"
+      },
+      {
+        "selector": ".nav-link",
+        "text": "padding: 0.8rem 1rem !important;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item",
+        "text": "margin-left: 20px; position: relative;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a",
+        "text": "font-weight: 400; position: relative; transition: 0.3s ease-out; z-index: 1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a::after",
+        "text": "background: rgb(201, 91, 245); border-radius: 16px; bottom: 1px; content: \"\"; display: block; height: 5px; left: 0px; position: relative; transition: 0.3s ease-out; width: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a:hover::after",
+        "text": "width: 100%;"
+      },
+      {
+        "selector": ".wave",
+        "text": "animation-duration: 2.1s; animation-iteration-count: infinite; animation-name: wave-animation; display: inline-block; transform-origin: 70% 70%;"
+      },
+      {
+        "selector": "#tsparticles",
+        "text": "height: 100%; width: 100%; background-repeat: no-repeat !important; background-size: cover !important; position: fixed !important;"
+      },
+      {
+        "selector": ".home-header",
+        "text": "padding-top: 80px !important;"
+      },
+      {
+        "selector": ".home-section",
+        "text": "background-position: center top; background-repeat: no-repeat; position: relative; z-index: -1; padding-bottom: 30px !important; padding-top: 30px !important;"
+      },
+      {
+        "selector": ".home-content",
+        "text": "color: rgb(245, 245, 245); text-align: left; padding: 9rem 0px 2rem !important;"
+      },
+      {
+        "selector": ".heading",
+        "text": "font-size: 2.4em !important; padding-left: 50px !important;"
+      },
+      {
+        "selector": ".heading-name",
+        "text": "font-size: 2.5em !important; padding-left: 45px !important;"
+      },
+      {
+        "selector": ".main-name",
+        "text": "color: rgb(205, 95, 248);"
+      },
+      {
+        "selector": ".Typewriter__wrapper",
+        "text": "color: rgb(190, 106, 223) !important; font-size: 2.2em !important; font-weight: 600 !important;"
+      },
+      {
+        "selector": ".Typewriter__cursor",
+        "text": "color: rgb(181, 98, 214) !important; font-size: 2.4em !important;"
+      },
+      {
+        "selector": ".myAvtar",
+        "text": "justify-content: center !important; padding-top: 9em !important;"
+      },
+      {
+        "selector": ".home-about-section",
+        "text": "position: relative; padding-bottom: 70px !important; padding-top: 70px !important;"
+      },
+      {
+        "selector": ".home-about-description",
+        "text": "text-align: center; color: rgb(255, 255, 255) !important; padding-bottom: 20px !important; padding-top: 100px !important;"
+      },
+      {
+        "selector": ".home-about-body",
+        "text": "padding-top: 50px; text-align: left; font-size: 1.2em !important;"
+      },
+      {
+        "selector": ".home-about-social",
+        "text": "padding-top: 25px; color: rgb(255, 255, 255) !important; text-align: center !important;"
+      },
+      {
+        "selector": ".home-about-social-links",
+        "text": "justify-content: center !important; padding-top: 15px !important; padding-inline-start: 0px !important;"
+      },
+      {
+        "selector": ".home-about-social-links, .home-social-icons",
+        "text": "display: inline-block !important; position: relative !important;"
+      },
+      {
+        "selector": ".home-social-icons",
+        "text": "background: rgba(255, 255, 255, 0.973) !important; border-radius: 50% !important; font-size: 1.2em !important; height: 40px !important; line-height: 2em !important; text-align: center !important; transition: 0.5s !important; width: 40px !important;"
+      },
+      {
+        "selector": ".home-social-icons::before",
+        "text": "background: rgb(104, 24, 122); border-radius: 50%; content: \"\"; height: 100%; left: 0px; position: absolute; top: 0px; transform: scale(0.9); transition: 0.5s; width: 100%; z-index: -1;"
+      },
+      {
+        "selector": ".home-social-icons:hover::before",
+        "text": "box-shadow: rgb(128, 31, 149) 0px 0px 15px; transform: scale(1.1);"
+      },
+      {
+        "selector": ".home-social-icons:hover",
+        "text": "box-shadow: rgb(135, 32, 158) 0px 0px 5px; color: rgb(135, 32, 158); text-shadow: rgb(135, 32, 158) 0px 0px 2px;"
+      },
+      {
+        "selector": ".social-icons",
+        "text": "padding-left: 15px; padding-right: 15px; display: inline-block !important;"
+      },
+      {
+        "selector": ".icon-colour",
+        "text": "color: rgb(112, 12, 134) !important;"
+      },
+      {
+        "selector": ".footer",
+        "text": "background-color: rgb(10, 4, 22); bottom: 0px !important; padding-bottom: 8px !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".footer-body, .footer-copywright",
+        "text": "text-align: center !important;"
+      },
+      {
+        "selector": ".footer-body",
+        "text": "z-index: 1;"
+      },
+      {
+        "selector": ".footer h3",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 1em;"
+      },
+      {
+        "selector": ".footer h3, .footer-icons",
+        "text": "margin-bottom: 0.5em !important; margin-top: 0.5em !important;"
+      },
+      {
+        "selector": ".footer-icons",
+        "text": "padding: 0px !important;"
+      },
+      {
+        "selector": ".blockquote-footer",
+        "text": "color: rgb(165, 136, 192) !important;"
+      },
+      {
+        "selector": ".project-section",
+        "text": "background-image: var(--section-background-color) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".project-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(119, 53, 136, 0.46) 0px 4px 5px 3px !important; color: rgb(255, 255, 255) !important; display: flex !important; flex-direction: column !important; height: 100% !important; opacity: 0.9 !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".project-card-view .card-img-top",
+        "text": "height: 200px !important; object-fit: contain !important; object-position: center center !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body",
+        "text": "display: flex !important; flex: 1 1 0% !important; flex-direction: column !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body .card-text",
+        "text": "flex: 1 1 0% !important;"
+      },
+      {
+        "selector": ".project-card-view:hover",
+        "text": "box-shadow: rgba(129, 72, 144, 0.56) 0px 4px 4px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".blog-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".blog-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(145, 77, 161, 0.46) 0px 3px 3px 2px !important; color: rgb(255, 255, 255) !important; height: 100% !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".blog-link",
+        "text": "color: rgb(255, 255, 255) !important; text-decoration: none !important;"
+      },
+      {
+        "selector": ".blog-link:hover",
+        "text": "cursor: pointer !important;"
+      },
+      {
+        "selector": ".blog-card-view:hover",
+        "text": "box-shadow: rgba(155, 88, 173, 0.65) 0px 3px 3px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".card-img-top",
+        "text": "border-radius: 10px !important; opacity: 0.8 !important; padding: 20px !important;"
+      },
+      {
+        "selector": ".blog-img",
+        "text": "border-radius: 0px !important; opacity: 0.8 !important; padding: 0px !important;"
+      },
+      {
+        "selector": ".btn-primary",
+        "text": "background-color: rgb(98, 54, 134) !important; border-color: rgb(98, 54, 134) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn-primary:hover",
+        "text": "background-color: rgba(109, 32, 197, 0.843) !important; border-color: rgba(109, 32, 197, 0.843) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn:focus",
+        "text": "box-shadow: none !important; outline: none !important;"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 2.3em !important; font-weight: 500 !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".about-section",
+        "text": "color: rgb(255, 255, 255) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "color: rgb(255, 255, 255); align-self: center !important; border-radius: 24px !important; box-shadow: rgba(89, 4, 168, 0.137) 4px 5px 4px 3px !important; cursor: pointer !important; display: flex !important; font-size: 1rem !important; justify-content: center !important; margin: 15px !important; opacity: 0.93 !important; outline: 1.7px solid rgba(200, 137, 230, 0.635) !important; overflow: hidden "
+      },
+      {
+        "selector": ".tech-icons-text",
+        "text": "align-items: center; color: rgb(255, 255, 255); display: flex; margin-left: 10px;"
+      },
+      {
+        "selector": ".tech-icons:hover",
+        "text": "outline: 2.2px solid rgba(197, 115, 230, 0.882) !important; overflow: hidden !important; transform: scale(1.05) !important;"
+      },
+      {
+        "selector": ".tech-icon-images",
+        "text": "height: 1.6rem; line-height: 1.6 !important;"
+      },
+      {
+        "selector": ".quote-card-view",
+        "text": "background-color: initial !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".about-activity",
+        "text": "list-style: none !important; padding-left: 1px !important; text-align: left !important;"
+      },
+      {
+        "selector": ".github-calendar-wrapper",
+        "text": "max-width: 100%; overflow: auto hidden; padding: 0.25rem 0px 0.5rem; width: 100%;"
+      },
+      {
+        "selector": ".github-calendar-wrapper > div",
+        "text": "margin: 0px auto; min-width: fit-content;"
+      },
+      {
+        "selector": ".react-activity-calendar__legend-colors",
+        "text": "align-items: center; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; font-size: 0.9rem; gap: 0.25rem; justify-content: center; margin-top: 0.75rem; max-width: 100%; display: flex !important;"
+      }
+    ]
+  },
+  "/resume": {
+    "title": "JSE | Portfolio",
+    "body": {
+      "font": "\"PT Mono\", monospace",
+      "size": "16px",
+      "color": "rgb(33, 37, 41)",
+      "background": "rgb(255, 255, 255)",
+      "lineHeight": "24px"
+    },
+    "fonts": [
+      "Outfit 400 normal",
+      "Outfit 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "PT Mono 400 normal",
+      "g_d0_f1 normal normal",
+      "g_d0_f2 normal normal"
+    ],
+    "fontLinks": [
+      "https://jse-portfolio.vercel.app/static/css/main.6acc92ff.css"
+    ],
+    "tokens": {
+      "--bs-body-font-family": "system-ui,-apple-system,\"Segoe UI\",Roboto,\"Helvetica Neue\",\"Noto Sans\",\"Liberation Sans\",Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\",\"Segoe UI Symbol\",\"Noto Color Emoji\"",
+      "--bs-body-font-size": "1rem",
+      "--bs-body-color": "#212529",
+      "--bs-body-bg": "#fff"
+    },
+    "headings": [
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Designed and Developed by Salah-Eddine Jari",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      },
+      {
+        "tag": "h3",
+        "cls": "",
+        "text": "Copyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "500",
+        "lineHeight": "19.2px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "0px",
+        "margin": "8px 0px",
+        "position": "static",
+        "width": 456,
+        "height": 19
+      }
+    ],
+    "hero": [],
+    "nav": [
+      {
+        "tag": "nav",
+        "cls": "navbar navbar navbar-expand-md navbar-light fixed-top",
+        "text": "JSE Home About Projects Certifications Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "flex",
+        "gap": "normal",
+        "padding": "4.8px 32px",
+        "margin": "0px",
+        "position": "fixed",
+        "width": 1440,
+        "height": 69
+      },
+      {
+        "tag": "span",
+        "cls": "logo-brand",
+        "text": "JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "800",
+        "lineHeight": "24px",
+        "letterSpacing": "3px",
+        "color": "rgb(199, 112, 240)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "6px",
+        "shadow": "rgb(199, 112, 240) 0px 0px 7.05566px 0px, rgb(190, 80, 244) 0px 0px 14.1113px 0p",
+        "display": "block",
+        "gap": "normal",
+        "padding": "2px 10px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 62,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Home",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 109,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "About",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 120,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Projects",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 155,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Certifications",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 224,
+        "height": 59
+      },
+      {
+        "tag": "a",
+        "cls": "nav-link",
+        "text": "Resume",
+        "font": "\"PT Mono\", monospace",
+        "size": "19.2px",
+        "weight": "400",
+        "lineHeight": "28.8px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "12.8px 16px",
+        "margin": "0px",
+        "position": "relative",
+        "width": 132,
+        "height": 59
+      }
+    ],
+    "cards": [],
+    "sections": [],
+    "footer": [
+      {
+        "tag": "div",
+        "cls": "footer container-fluid",
+        "text": "Designed and Developed by Salah-Eddine JariCopyright © 2026 JSE",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(33, 37, 41)",
+        "background": "rgb(10, 4, 22)",
+        "radius": "0px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "10px 12px 8px",
+        "margin": "0px",
+        "position": "static",
+        "width": 1440,
+        "height": 58
+      }
+    ],
+    "buttons": [
+      {
+        "tag": "a",
+        "cls": "resume-download-btn btn btn-primary",
+        "text": "Download CV",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 157,
+        "height": 38
+      },
+      {
+        "tag": "a",
+        "cls": "resume-download-btn btn btn-primary",
+        "text": "Download CV",
+        "font": "\"PT Mono\", monospace",
+        "size": "16px",
+        "weight": "400",
+        "lineHeight": "24px",
+        "letterSpacing": "normal",
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(98, 54, 134)",
+        "radius": "6px",
+        "shadow": "none",
+        "display": "block",
+        "gap": "normal",
+        "padding": "6px 12px",
+        "margin": "0px",
+        "position": "static",
+        "width": 157,
+        "height": 38
+      }
+    ],
+    "socials": [],
+    "cssSampleCount": 1334,
+    "cssSamples": [
+      {
+        "selector": "body",
+        "text": "-webkit-font-smoothing: antialiased; background-image: linear-gradient(270deg, rgb(27, 20, 41), rgb(20, 15, 35)); font-family: \"PT Mono\", monospace !important;"
+      },
+      {
+        "selector": ":root",
+        "text": "--annotation-unfocused-field-background: url('data:image/svg+xml;charset=utf-8,<svg width=\"1\" height=\"1\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"100%\" height=\"100%\" style=\"fill:rgba(0,54,255,.13)\"/></svg>');"
+      },
+      {
+        "selector": ".annotationLayer section",
+        "text": "position: absolute; text-align: initial;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a, .annotationLayer .linkAnnotation > a",
+        "text": "font-size: 1em; height: 100%; left: 0px; position: absolute; top: 0px; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > canvas",
+        "text": "left: 0px; position: relative; top: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.pushButton > a:hover, .annotationLayer .linkAnnotation > a:hover",
+        "text": "background: rgb(255, 255, 0); box-shadow: rgb(255, 255, 0) 0px 2px 10px; opacity: 0.2;"
+      },
+      {
+        "selector": ".annotationLayer .textAnnotation img",
+        "text": "cursor: pointer; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input, .an",
+        "text": "background-image: var(--annotation-unfocused-field-background); border: 1px solid rgba(0, 0, 0, 0); box-sizing: border-box; font-size: 9px; height: 100%; margin: 0px; padding: 0px 3px; vertical-align: top; width: 100%;"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select option",
+        "text": "padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "border-radius: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation textarea",
+        "text": "font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; resize: none;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input[disabled], .annotationLayer .buttonWidgetAnnotation.radioButton ",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0); cursor: not-allowed;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:hover, .annotationLayer .buttonWidgetAnnotation.radioButton inpu",
+        "text": "border: 1px solid rgb(0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .choiceWidgetAnnotation select:focus, .annotationLayer .textWidgetAnnotation input:focus, .annotationLa",
+        "text": "background: none; border: 1px solid rgba(0, 0, 0, 0);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox :focus, .annotationLayer .buttonWidgetAnnotation.radioButton :focus, .",
+        "text": "background-color: initial; background-image: none; outline: auto;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "background-color: rgb(0, 0, 0); content: \"\"; display: block; position: absolute;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after, .annotationLayer .buttonWidgetAnnotation.checkBo",
+        "text": "height: 80%; left: 45%; width: 1px;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::before",
+        "text": "transform: rotate(45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input:checked::after",
+        "text": "transform: rotate(-45deg);"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.radioButton input:checked::before",
+        "text": "border-radius: 50%; height: 50%; left: 30%; top: 20%; width: 50%;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb",
+        "text": "font-family: monospace; padding-left: 2px; padding-right: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .textWidgetAnnotation input.comb:focus",
+        "text": "width: 103%;"
+      },
+      {
+        "selector": ".annotationLayer .buttonWidgetAnnotation.checkBox input, .annotationLayer .buttonWidgetAnnotation.radioButton input",
+        "text": "appearance: none; padding: 0px;"
+      },
+      {
+        "selector": ".annotationLayer .popupWrapper",
+        "text": "position: absolute; width: 20em;"
+      },
+      {
+        "selector": ".annotationLayer .popup",
+        "text": "overflow-wrap: break-word; background-color: rgb(255, 255, 153); border-radius: 2px; box-shadow: rgb(136, 136, 136) 0px 2px 5px; cursor: pointer; font-style: ; font-variant: normal; font-weight: ; font-stretch: ; line-height: ; font-family: ; font-optical-sizing: ; font-size-adjust: ; font-kerning: ; font-feature-settings: ; font-variation-settings: ; font-language-override: ; font-size: 9px; marg"
+      },
+      {
+        "selector": ".annotationLayer .popup > *",
+        "text": "font-size: 9px;"
+      },
+      {
+        "selector": ".annotationLayer .popup h1",
+        "text": "display: inline-block;"
+      },
+      {
+        "selector": ".annotationLayer .popupDate",
+        "text": "display: inline-block; margin-left: 5px;"
+      },
+      {
+        "selector": ".annotationLayer .popupContent",
+        "text": "border-top: 1px solid rgb(51, 51, 51); margin-top: 2px; padding-top: 2px;"
+      },
+      {
+        "selector": ".annotationLayer .richText > *",
+        "text": "white-space: pre-wrap;"
+      },
+      {
+        "selector": ".annotationLayer .caretAnnotation, .annotationLayer .circleAnnotation svg ellipse, .annotationLayer .fileAttachmentAnnot",
+        "text": "cursor: pointer;"
+      },
+      {
+        "selector": "html",
+        "text": "--section-background-color: linear-gradient(to bottom left,hsla(0,3%,6%,.582),rgba(12,8,24,.904)); --image-gradient: linear-gradient(to bottom left,hsla(0,3%,6%,.678),rgba(12,10,22,.863)); --imp-text-color: #c770f0;"
+      },
+      {
+        "selector": ".purple",
+        "text": "color: var(--imp-text-color) !important;"
+      },
+      {
+        "selector": "button:focus",
+        "text": "box-shadow: none !important;"
+      },
+      {
+        "selector": "#preloader",
+        "text": "background-color: rgb(12, 5, 19); background-image: url(\"/static/media/pre.d4812f51c8c80976eaab.svg\"); background-position: 50% center; background-repeat: no-repeat; height: 100%; left: 0px; position: fixed; top: 0px; width: 100%; z-index: 999999;"
+      },
+      {
+        "selector": "#preloader-none",
+        "text": "opacity: 0;"
+      },
+      {
+        "selector": "#no-scroll",
+        "text": "height: 100vh; overflow: hidden;"
+      },
+      {
+        "selector": "::-webkit-scrollbar",
+        "text": "width: 7px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-track",
+        "text": "background: rgb(45, 25, 80);"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb",
+        "text": "background: rgba(178, 121, 216, 0.96); border-radius: 12px;"
+      },
+      {
+        "selector": "::-webkit-scrollbar-thumb:hover",
+        "text": "background: rgba(222, 130, 235, 0.91); border-radius: 12px;"
+      },
+      {
+        "selector": ".sticky",
+        "text": "backdrop-filter: blur(15px) !important; background-color: rgba(27, 26, 46, 0.663) !important; box-shadow: rgba(9, 5, 29, 0.173) 0px 10px 10px 0px !important;"
+      },
+      {
+        "selector": ".navbar, .sticky",
+        "text": "transition: 0.3s ease-out !important;"
+      },
+      {
+        "selector": ".navbar",
+        "text": "font-size: 1.2rem !important; padding: 0.3rem 2rem !important; position: fixed !important;"
+      },
+      {
+        "selector": ".navbar-toggler",
+        "text": "background-color: initial !important; border-color: rgba(0, 0, 0, 0) !important; position: relative !important;"
+      },
+      {
+        "selector": ".navbar-toggler span",
+        "text": "background-color: rgb(190, 80, 244) !important; display: block !important; height: 4px !important; left: 0px !important; margin-bottom: 5px !important; margin-top: 5px !important; opacity: 1 !important; transform: rotate(0deg) !important; width: 27px !important;"
+      },
+      {
+        "selector": ".navbar-toggler:active, .navbar-toggler:focus",
+        "text": "outline: 0px !important;"
+      },
+      {
+        "selector": ".navbar-toggler span:first-child, .navbar-toggler span:nth-child(3)",
+        "text": "transition: transform 0.35s ease-in-out !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:first-child",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(135deg) !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(2)",
+        "text": "background-color: initial !important; height: 12px !important; visibility: hidden !important;"
+      },
+      {
+        "selector": ".navbar-toggler:not(.collapsed) span:nth-child(3)",
+        "text": "left: 12px !important; opacity: 0.9 !important; position: absolute !important; top: 10px !important; transform: rotate(-135deg) !important;"
+      },
+      {
+        "selector": ".navbar-brand",
+        "text": "color: rgb(250, 250, 250) !important;"
+      },
+      {
+        "selector": ".logo",
+        "text": "height: 1.4em !important; width: 2.5em !important;"
+      },
+      {
+        "selector": ".logo-brand",
+        "text": "animation: 2.5s ease-in-out 0s infinite normal none running logoPulse; border: 2px solid rgb(199, 112, 240); border-radius: 6px; color: rgb(199, 112, 240); cursor: pointer; font-size: 1rem; font-weight: 800; letter-spacing: 3px; overflow: hidden; padding: 2px 10px; position: relative; text-transform: uppercase; transition: 0.3s;"
+      },
+      {
+        "selector": ".logo-brand::before",
+        "text": "animation: 3s ease-in-out 0s infinite normal none running logoShimmer; background: rgba(199, 112, 240, 0.25); content: \"\"; height: 200%; left: -75%; position: absolute; top: -50%; transform: skewX(-20deg); width: 50%;"
+      },
+      {
+        "selector": ".logo-brand:hover",
+        "text": "border-color: rgb(255, 255, 255); box-shadow: rgb(199, 112, 240) 0px 0px 18px, rgb(190, 80, 244) 0px 0px 35px; color: rgb(255, 255, 255); letter-spacing: 7px; transition: 0.3s;"
+      },
+      {
+        "selector": ".navbar-nav .nav-link",
+        "text": "color: rgb(255, 255, 255) !important; padding-left: 1rem !important; padding-right: 1rem !important;"
+      },
+      {
+        "selector": ".nav-link",
+        "text": "padding: 0.8rem 1rem !important;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item",
+        "text": "margin-left: 20px; position: relative;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a",
+        "text": "font-weight: 400; position: relative; transition: 0.3s ease-out; z-index: 1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a::after",
+        "text": "background: rgb(201, 91, 245); border-radius: 16px; bottom: 1px; content: \"\"; display: block; height: 5px; left: 0px; position: relative; transition: 0.3s ease-out; width: 0px; z-index: -1;"
+      },
+      {
+        "selector": ".navbar-nav .nav-item a:hover::after",
+        "text": "width: 100%;"
+      },
+      {
+        "selector": ".wave",
+        "text": "animation-duration: 2.1s; animation-iteration-count: infinite; animation-name: wave-animation; display: inline-block; transform-origin: 70% 70%;"
+      },
+      {
+        "selector": "#tsparticles",
+        "text": "height: 100%; width: 100%; background-repeat: no-repeat !important; background-size: cover !important; position: fixed !important;"
+      },
+      {
+        "selector": ".home-header",
+        "text": "padding-top: 80px !important;"
+      },
+      {
+        "selector": ".home-section",
+        "text": "background-position: center top; background-repeat: no-repeat; position: relative; z-index: -1; padding-bottom: 30px !important; padding-top: 30px !important;"
+      },
+      {
+        "selector": ".home-content",
+        "text": "color: rgb(245, 245, 245); text-align: left; padding: 9rem 0px 2rem !important;"
+      },
+      {
+        "selector": ".heading",
+        "text": "font-size: 2.4em !important; padding-left: 50px !important;"
+      },
+      {
+        "selector": ".heading-name",
+        "text": "font-size: 2.5em !important; padding-left: 45px !important;"
+      },
+      {
+        "selector": ".main-name",
+        "text": "color: rgb(205, 95, 248);"
+      },
+      {
+        "selector": ".Typewriter__wrapper",
+        "text": "color: rgb(190, 106, 223) !important; font-size: 2.2em !important; font-weight: 600 !important;"
+      },
+      {
+        "selector": ".Typewriter__cursor",
+        "text": "color: rgb(181, 98, 214) !important; font-size: 2.4em !important;"
+      },
+      {
+        "selector": ".myAvtar",
+        "text": "justify-content: center !important; padding-top: 9em !important;"
+      },
+      {
+        "selector": ".home-about-section",
+        "text": "position: relative; padding-bottom: 70px !important; padding-top: 70px !important;"
+      },
+      {
+        "selector": ".home-about-description",
+        "text": "text-align: center; color: rgb(255, 255, 255) !important; padding-bottom: 20px !important; padding-top: 100px !important;"
+      },
+      {
+        "selector": ".home-about-body",
+        "text": "padding-top: 50px; text-align: left; font-size: 1.2em !important;"
+      },
+      {
+        "selector": ".home-about-social",
+        "text": "padding-top: 25px; color: rgb(255, 255, 255) !important; text-align: center !important;"
+      },
+      {
+        "selector": ".home-about-social-links",
+        "text": "justify-content: center !important; padding-top: 15px !important; padding-inline-start: 0px !important;"
+      },
+      {
+        "selector": ".home-about-social-links, .home-social-icons",
+        "text": "display: inline-block !important; position: relative !important;"
+      },
+      {
+        "selector": ".home-social-icons",
+        "text": "background: rgba(255, 255, 255, 0.973) !important; border-radius: 50% !important; font-size: 1.2em !important; height: 40px !important; line-height: 2em !important; text-align: center !important; transition: 0.5s !important; width: 40px !important;"
+      },
+      {
+        "selector": ".home-social-icons::before",
+        "text": "background: rgb(104, 24, 122); border-radius: 50%; content: \"\"; height: 100%; left: 0px; position: absolute; top: 0px; transform: scale(0.9); transition: 0.5s; width: 100%; z-index: -1;"
+      },
+      {
+        "selector": ".home-social-icons:hover::before",
+        "text": "box-shadow: rgb(128, 31, 149) 0px 0px 15px; transform: scale(1.1);"
+      },
+      {
+        "selector": ".home-social-icons:hover",
+        "text": "box-shadow: rgb(135, 32, 158) 0px 0px 5px; color: rgb(135, 32, 158); text-shadow: rgb(135, 32, 158) 0px 0px 2px;"
+      },
+      {
+        "selector": ".social-icons",
+        "text": "padding-left: 15px; padding-right: 15px; display: inline-block !important;"
+      },
+      {
+        "selector": ".icon-colour",
+        "text": "color: rgb(112, 12, 134) !important;"
+      },
+      {
+        "selector": ".footer",
+        "text": "background-color: rgb(10, 4, 22); bottom: 0px !important; padding-bottom: 8px !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".footer-body, .footer-copywright",
+        "text": "text-align: center !important;"
+      },
+      {
+        "selector": ".footer-body",
+        "text": "z-index: 1;"
+      },
+      {
+        "selector": ".footer h3",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 1em;"
+      },
+      {
+        "selector": ".footer h3, .footer-icons",
+        "text": "margin-bottom: 0.5em !important; margin-top: 0.5em !important;"
+      },
+      {
+        "selector": ".footer-icons",
+        "text": "padding: 0px !important;"
+      },
+      {
+        "selector": ".blockquote-footer",
+        "text": "color: rgb(165, 136, 192) !important;"
+      },
+      {
+        "selector": ".project-section",
+        "text": "background-image: var(--section-background-color) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".project-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".project-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(119, 53, 136, 0.46) 0px 4px 5px 3px !important; color: rgb(255, 255, 255) !important; display: flex !important; flex-direction: column !important; height: 100% !important; opacity: 0.9 !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".project-card-view .card-img-top",
+        "text": "height: 200px !important; object-fit: contain !important; object-position: center center !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body",
+        "text": "display: flex !important; flex: 1 1 0% !important; flex-direction: column !important;"
+      },
+      {
+        "selector": ".project-card-view .card-body .card-text",
+        "text": "flex: 1 1 0% !important;"
+      },
+      {
+        "selector": ".project-card-view:hover",
+        "text": "box-shadow: rgba(129, 72, 144, 0.56) 0px 4px 4px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".blog-card",
+        "text": "height: auto !important; padding: 50px 25px !important;"
+      },
+      {
+        "selector": ".blog-card-view",
+        "text": "background-color: initial !important; box-shadow: rgba(145, 77, 161, 0.46) 0px 3px 3px 2px !important; color: rgb(255, 255, 255) !important; height: 100% !important; transition: 0.5s !important;"
+      },
+      {
+        "selector": ".blog-link",
+        "text": "color: rgb(255, 255, 255) !important; text-decoration: none !important;"
+      },
+      {
+        "selector": ".blog-link:hover",
+        "text": "cursor: pointer !important;"
+      },
+      {
+        "selector": ".blog-card-view:hover",
+        "text": "box-shadow: rgba(155, 88, 173, 0.65) 0px 3px 3px 5px !important; overflow: hidden !important; transform: scale(1.02) !important;"
+      },
+      {
+        "selector": ".card-img-top",
+        "text": "border-radius: 10px !important; opacity: 0.8 !important; padding: 20px !important;"
+      },
+      {
+        "selector": ".blog-img",
+        "text": "border-radius: 0px !important; opacity: 0.8 !important; padding: 0px !important;"
+      },
+      {
+        "selector": ".btn-primary",
+        "text": "background-color: rgb(98, 54, 134) !important; border-color: rgb(98, 54, 134) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn-primary:hover",
+        "text": "background-color: rgba(109, 32, 197, 0.843) !important; border-color: rgba(109, 32, 197, 0.843) !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".btn:focus",
+        "text": "box-shadow: none !important; outline: none !important;"
+      },
+      {
+        "selector": ".project-heading",
+        "text": "color: rgb(255, 255, 255) !important; font-size: 2.3em !important; font-weight: 500 !important; padding-top: 10px !important;"
+      },
+      {
+        "selector": ".about-section",
+        "text": "color: rgb(255, 255, 255) !important; padding-bottom: 30px !important; padding-top: 150px !important; position: relative !important;"
+      },
+      {
+        "selector": ".tech-icons",
+        "text": "color: rgb(255, 255, 255); align-self: center !important; border-radius: 24px !important; box-shadow: rgba(89, 4, 168, 0.137) 4px 5px 4px 3px !important; cursor: pointer !important; display: flex !important; font-size: 1rem !important; justify-content: center !important; margin: 15px !important; opacity: 0.93 !important; outline: 1.7px solid rgba(200, 137, 230, 0.635) !important; overflow: hidden "
+      },
+      {
+        "selector": ".tech-icons-text",
+        "text": "align-items: center; color: rgb(255, 255, 255); display: flex; margin-left: 10px;"
+      },
+      {
+        "selector": ".tech-icons:hover",
+        "text": "outline: 2.2px solid rgba(197, 115, 230, 0.882) !important; overflow: hidden !important; transform: scale(1.05) !important;"
+      },
+      {
+        "selector": ".tech-icon-images",
+        "text": "height: 1.6rem; line-height: 1.6 !important;"
+      },
+      {
+        "selector": ".quote-card-view",
+        "text": "background-color: initial !important; border-width: medium !important; border-style: none !important; border-color: currentcolor !important; border-image: none !important; color: rgb(255, 255, 255) !important;"
+      },
+      {
+        "selector": ".about-activity",
+        "text": "list-style: none !important; padding-left: 1px !important; text-align: left !important;"
+      },
+      {
+        "selector": ".github-calendar-wrapper",
+        "text": "max-width: 100%; overflow: auto hidden; padding: 0.25rem 0px 0.5rem; width: 100%;"
+      },
+      {
+        "selector": ".github-calendar-wrapper > div",
+        "text": "margin: 0px auto; min-width: fit-content;"
+      },
+      {
+        "selector": ".react-activity-calendar__legend-colors",
+        "text": "align-items: center; color: rgba(255, 255, 255, 0.85); flex-wrap: wrap; font-size: 0.9rem; gap: 0.25rem; justify-content: center; margin-top: 0.75rem; max-width: 100%; display: flex !important;"
+      }
+    ]
+  }
+}

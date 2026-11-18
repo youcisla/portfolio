@@ -10,7 +10,8 @@ test('hero intro runs once on load', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'ready');
   const animation = await page
-    .locator('[data-motion="hero-intro"] > h1')
+    .locator('[data-motion="hero-intro"] > *')
+    .first()
     .evaluate(node => getComputedStyle(node).animationName);
   expect(animation).toBe('rise-only');
 });
