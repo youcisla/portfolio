@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 const stack = JSON.parse(readFileSync(new URL('../../src/data/stack.json', import.meta.url), 'utf8')) as {
@@ -11,7 +12,7 @@ test('hero intro runs once on load', async ({ page }) => {
   const animation = await page
     .locator('[data-motion="hero-intro"] > h1')
     .evaluate(node => getComputedStyle(node).animationName);
-  expect(animation).toBe('rise-in');
+  expect(animation).toBe('rise-only');
 });
 
 test('reveal shows sections once they are in view', async ({ page }) => {
@@ -50,30 +51,53 @@ test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('particle field renders behind the hero', async ({ page }) => {
+test('particle field matches the reference count, size, speed and click push', async ({ page }) => {
   await page.goto('/');
   const canvas = page.locator('[data-motion="particle-field"]');
   await expect(canvas).toHaveCount(1);
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
+  await expect(canvas).toHaveAttribute('data-count', '160');
+  await expect(canvas).toHaveAttribute('data-size', '1');
+  await expect(canvas).toHaveAttribute('data-speed', '0.05');
+  await expect(canvas).toHaveAttribute('data-click-push', '1');
 });
 
-test('typewriter cycles roles with a static accessible text', async ({ page }) => {
+test('typewriter matches the reference cadence and keeps accessible text', async ({ page }) => {
   await page.goto('/');
   const line = page.locator('[data-motion="typewriter"]');
+  await expect(line).toHaveAttribute('data-type-delay', '120-160');
+  await expect(line).toHaveAttribute('data-delete-speed', '50');
+  await expect(line).toHaveAttribute('data-hold', '1500');
   await expect(line.locator('.sr-only')).toHaveText('AI engineer, full-stack developer and automation engineer.');
-  await page.waitForTimeout(2200);
+  await page.waitForTimeout(1200);
   const visible = await line.locator('span[aria-hidden="true"]').innerText();
   expect(visible.length).toBeGreaterThan(0);
 });
 
 test('product image tilts under the pointer', async ({ page }) => {
   await page.goto('/');
+  test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'no hover pointer');
+  await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
   const image = page.locator('[data-motion="tilt"]').first();
-  await image.scrollIntoViewIfNeeded();
-  const box = await image.boundingBox();
-  if (!box) throw new Error('no image box');
-  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.3);
-  await expect.poll(() => image.evaluate(node => node.style.transform)).toContain('rotateX');
+  await image.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  await expect(image).toHaveAttribute('data-max-angle', '20');
+  await expect(image).toHaveAttribute('data-perspective', '1000');
+  const transform = await image.evaluate(node => {
+    const rect = node.getBoundingClientRect();
+    node.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse', clientX: rect.left + rect.width * 0.98, clientY: rect.top + rect.height * 0.95 }));
+    return node.style.transform;
+  });
+  expect(transform).toContain('rotateX');
+  await image.evaluate(node => {
+    node.style.transform = '';
+    const rect = node.getBoundingClientRect();
+    node.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'touch', clientX: rect.left + rect.width * 0.9, clientY: rect.top + rect.height * 0.9 }));
+  });
+  expect(await image.evaluate(node => node.style.transform)).toBe('');
+  const degrees = Math.max(...[...transform.matchAll(/(-?\d+\.\d+)deg/g)].map(match => Math.abs(Number(match[1]))));
+  expect(degrees).toBeGreaterThanOrEqual(18);
+  expect(degrees).toBeLessThanOrEqual(20);
 });
 
 test('page navigation still works without view transitions', async ({ page }) => {
@@ -95,4 +119,11 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   );
   await expect(page.locator('[data-motion="count-up"]').first()).toHaveText('85.8%');
   await expect(page.locator('h1').first()).toBeVisible();
+});
+
+test('axe passes during the hero entrance', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(120);
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
+  expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
 });

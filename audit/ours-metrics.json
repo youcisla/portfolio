@@ -1,0 +1,58 @@
+{
+  "measured_at": "2026-11-18T15:42:46.591Z",
+  "url": "http://localhost:4398/",
+  "particles": {
+    "width": 1440,
+    "height": 475,
+    "cssWidth": "1440px",
+    "cssHeight": "475.797px",
+    "position": "absolute",
+    "count": 70,
+    "radius_px": 1.1,
+    "opacity_min": 0.12,
+    "opacity_max": 0.42,
+    "velocity": "0.0002-0.00045 of width per frame, rightward drift",
+    "click": "adds one particle, cap +40"
+  },
+  "typewriter": {
+    "roles": 3,
+    "type_ms": 55,
+    "delete_ms": 35,
+    "hold_ms": 1600,
+    "initial_delay_ms": 1800,
+    "samples": [
+      "AI engineer",
+      "AI engineer",
+      "AI engineer",
+      "AI engineer",
+      "A",
+      "AI engin",
+      "AI engineer",
+      "AI engineer"
+    ]
+  },
+  "tilt": {
+    "transform_at_corner": "perspective(700px) rotateX(0.96deg) rotateY(0.96deg)",
+    "max_deg": 2,
+    "perspective_px": 700,
+    "pointer": "mouse only"
+  },
+  "tokens": [
+    [
+      "--motion-fast",
+      ".15s"
+    ],
+    [
+      "--motion-medium",
+      ".25s"
+    ],
+    [
+      "--motion-slow",
+      ".4s"
+    ],
+    [
+      "--motion-count",
+      ".7s"
+    ]
+  ]
+}

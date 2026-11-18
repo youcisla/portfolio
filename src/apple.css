@@ -569,15 +569,15 @@ dd {
 }
 
 html[data-motion="ready"] [data-reveal]:not([data-reveal="shown"]) {
-  opacity: 0;
+  transform: translateY(var(--motion-distance));
 }
 
 html[data-motion="ready"] [data-reveal="shown"] {
-  animation: rise-in var(--motion-slow) var(--ease-out) both;
+  animation: rise-only var(--motion-slow) var(--ease-out) both;
 }
 
 html[data-motion="ready"] .hero-intro > * {
-  animation: rise-in var(--motion-slow) var(--ease-out) both;
+  animation: rise-only var(--motion-slow) var(--ease-out) both;
 }
 
 html[data-motion="ready"] .hero-intro > :nth-child(2) {
@@ -621,7 +621,7 @@ html[data-motion="ready"] .hero-intro > :nth-child(3) {
 }
 
 html[data-motion="ready"] [data-reveal="shown"] .stack-tools li {
-  animation: rise-in var(--motion-slow) var(--ease-out) both;
+  animation: rise-only var(--motion-slow) var(--ease-out) both;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -645,6 +645,8 @@ html[data-motion="ready"] [data-reveal="shown"] .stack-tools li {
 
 .type-line {
   min-height: 1.4em;
+  font-size: clamp(21px, 2.4vw, 28px);
+  letter-spacing: -0.28px;
 }
 
 .type-caret {
@@ -654,18 +656,23 @@ html[data-motion="ready"] [data-reveal="shown"] .stack-tools li {
   margin-left: 4px;
   vertical-align: -0.12em;
   background: var(--primary);
-  animation: caret-blink 1s steps(1) infinite;
+  animation: caret-blink 1s ease infinite;
 }
 
 @keyframes caret-blink {
+  0% {
+    opacity: 0;
+  }
   50% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
   }
 }
 
 .tilt {
-  transition: transform var(--motion-medium) var(--ease-out);
-  will-change: transform;
+  transition: transform 400ms cubic-bezier(0.03, 0.98, 0.52, 0.99);
 }
 
 @media (max-width: 600px) {
@@ -752,20 +759,10 @@ html[data-motion="ready"] [data-reveal="shown"] .stack-tools li {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  padding: 0;
-  border: 0;
-  background: none;
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
   font-variant-numeric: tabular-nums;
-}
-
-.calendar-bar-year[aria-pressed="true"] {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .calendar-bar-track {

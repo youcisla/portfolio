@@ -9,8 +9,8 @@ export function Typewriter() {
   useEffect(() => {
     if (!motionAllowed()) return;
     let role = 0;
-    let position = 0;
-    let deleting = false;
+    let position = ROLES[0].length;
+    let deleting = true;
     let timer = 0;
 
     const tick = () => {
@@ -20,7 +20,7 @@ export function Typewriter() {
         setText(word.slice(0, position));
         if (position === word.length) {
           deleting = true;
-          timer = window.setTimeout(tick, 1600);
+          timer = window.setTimeout(tick, 1500);
           return;
         }
       } else {
@@ -31,15 +31,21 @@ export function Typewriter() {
           role = (role + 1) % ROLES.length;
         }
       }
-      timer = window.setTimeout(tick, deleting ? 35 : 55);
+      timer = window.setTimeout(tick, deleting ? 50 : 120 + Math.round(Math.random() * 40));
     };
 
-    timer = window.setTimeout(tick, 1800);
+    timer = window.setTimeout(tick, 0);
     return () => clearTimeout(timer);
   }, []);
 
   return (
-    <p className="lead type-line" data-motion="typewriter">
+    <p
+      className="lead type-line"
+      data-motion="typewriter"
+      data-type-delay="120-160"
+      data-delete-speed="50"
+      data-hold="1500"
+    >
       <span aria-hidden="true">
         {text}
         <span className="type-caret" />

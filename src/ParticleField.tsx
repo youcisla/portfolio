@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { motionAllowed } from './motion';
 
-const COUNT = 70;
+const COUNT = 160;
+const MAX = 200;
+const SIZE = 1;
+const SPEED = 0.05;
 
 export function ParticleField() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -16,9 +19,11 @@ export function ParticleField() {
     const points = Array.from({ length: COUNT }, () => ({
       x: Math.random(),
       y: Math.random(),
-      vx: 0.0002 + Math.random() * 0.00025,
-      vy: (Math.random() - 0.5) * 0.00012,
-      opacity: 0.12 + Math.random() * 0.3,
+      vx: SPEED,
+      vy: (Math.random() - 0.5) * 0.12,
+      phase: Math.random() * Math.PI * 2,
+      min: 0.05,
+      max: 0.05 + Math.random() * 0.3,
     }));
 
     const resize = () => {
@@ -34,38 +39,84 @@ export function ParticleField() {
       points.push({
         x: (event.clientX - rect.left) / rect.width,
         y: (event.clientY - rect.top) / rect.height,
-        vx: 0.0006,
-        vy: (Math.random() - 0.5) * 0.0004,
-        opacity: 0.45,
+        vx: SPEED,
+        vy: (Math.random() - 0.5) * 0.12,
+        phase: Math.random() * Math.PI * 2,
+        min: 0.05,
+        max: 0.35,
       });
-      if (points.length > COUNT + 40) points.shift();
+      if (points.length > MAX) points.shift();
     };
     host.addEventListener('pointerdown', push);
 
     let frame = 0;
-    const draw = () => {
+    let running = true;
+    let last = performance.now();
+    let elapsed = 0;
+    const step = (now: number) => {
+      if (!running) return;
+      const delta = Math.min(50, now - last) / (1000 / 60);
+      last = now;
+      elapsed += delta;
       context.clearRect(0, 0, canvas.width, canvas.height);
       for (const point of points) {
-        point.x += point.vx;
-        point.y += point.vy;
+        point.x += (point.vx / (canvas.width / devicePixelRatio)) * delta;
+        point.y += (point.vy / (canvas.height / devicePixelRatio)) * delta;
         if (point.x > 1.02) point.x = -0.02;
         if (point.y < -0.02) point.y = 1.02;
         if (point.y > 1.02) point.y = -0.02;
+        const pulse = 0.5 + 0.5 * Math.sin(elapsed / 60 + point.phase);
+        const opacity = point.min + (point.max - point.min) * pulse;
         context.beginPath();
-        context.arc(point.x * canvas.width, point.y * canvas.height, 1.1 * devicePixelRatio, 0, Math.PI * 2);
-        context.fillStyle = `rgba(29, 29, 31, ${point.opacity})`;
+        context.arc(point.x * canvas.width, point.y * canvas.height, SIZE * devicePixelRatio, 0, Math.PI * 2);
+        context.fillStyle = `rgba(29, 29, 31, ${opacity.toFixed(3)})`;
         context.fill();
       }
-      frame = requestAnimationFrame(draw);
+      frame = requestAnimationFrame(step);
     };
-    frame = requestAnimationFrame(draw);
+    frame = requestAnimationFrame(step);
+
+    let visible = true;
+    const visibility = () => {
+      running = !document.hidden && visible;
+      if (running) {
+        last = performance.now();
+        frame = requestAnimationFrame(step);
+      } else {
+        cancelAnimationFrame(frame);
+      }
+    };
+    document.addEventListener('visibilitychange', visibility);
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0]?.isIntersecting ?? true;
+      if (visible && !running && !document.hidden) visibility();
+      if (!visible) {
+        running = false;
+        cancelAnimationFrame(frame);
+      }
+    });
+    observer.observe(host);
 
     return () => {
+      running = false;
       cancelAnimationFrame(frame);
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('resize', resize);
       host.removeEventListener('pointerdown', push);
     };
   }, []);
 
-  return <canvas ref={ref} className="particles" data-motion="particle-field" aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      className="particles"
+      data-motion="particle-field"
+      data-count={COUNT}
+      data-speed={SPEED}
+      data-size={SIZE}
+      data-click-push="1"
+      aria-hidden="true"
+    />
+  );
 }

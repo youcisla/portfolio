@@ -98,14 +98,7 @@ export function ContributionCalendar() {
       <ul className="calendar-bars" aria-label="Contributions per year">
         {years.map(entry => (
           <li key={entry.year}>
-            <button
-              type="button"
-              className="calendar-bar-year"
-              aria-pressed={entry.year === selected}
-              onClick={() => setSelected(entry.year)}
-            >
-              {entry.year}
-            </button>
+            <span className="calendar-bar-year">{entry.year}</span>
             <span className="calendar-bar-track">
               <span className="calendar-bar-fill" style={{ width: `${(entry.total / maxYear) * 100}%` }} />
             </span>

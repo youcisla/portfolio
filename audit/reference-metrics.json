@@ -1,0 +1,125 @@
+{
+  "sha": "2ce1d055371cb2861e53f4b6086c955f5baa2dfb",
+  "url": "http://localhost:3000/",
+  "measured_at": "2026-11-18T16:05:15.187Z",
+  "environment": "Chromium via Playwright, 1440x900, dev server (react-app-rewired), page scrollHeight = 900",
+  "particles": {
+    "source": "src/components/Particle.js (rendered config)",
+    "canvas": {
+      "css_width": "1440px",
+      "css_height": "900px",
+      "position": "fixed",
+      "pointer_events": "none"
+    },
+    "count": 160,
+    "density": {
+      "enable": true,
+      "area": 1500
+    },
+    "move": {
+      "direction": "right",
+      "speed": 0.05,
+      "unit": "px/frame"
+    },
+    "size_px": 1,
+    "opacity": {
+      "base": 1,
+      "animated": true,
+      "speed": 1,
+      "min": 0.05
+    },
+    "lines": {
+      "enabled": false,
+      "opacity": 0.03
+    },
+    "click": {
+      "enabled": true,
+      "mode": "push",
+      "particles_per_click": 1
+    },
+    "interactivity_events": [
+      "onclick"
+    ],
+    "retina_detect": true
+  },
+  "typewriter": {
+    "source": "src/components/Home/Type.js + typewriter-effect defaults read from the installed bundle",
+    "strings": [
+      "Salesforce Tech Lead",
+      "AI & Full Stack Developer",
+      "System Analyst",
+      "Automation Engineer"
+    ],
+    "auto_start": true,
+    "loop": true,
+    "delay": {
+      "mode": "natural",
+      "range_ms": [
+        120,
+        160
+      ]
+    },
+    "delete_speed_ms": 50,
+    "pause_for_ms": 1500,
+    "cursor": {
+      "character": "|",
+      "blink_ms": 1000,
+      "keyframes": "opacity 0 -> 1 -> 0"
+    },
+    "measured_samples": {
+      "interval_ms": 100,
+      "duplicates_observed": true
+    }
+  },
+  "tilt": {
+    "source": "node_modules/react-parallax-tilt defaults",
+    "tilt_max_angle_x_deg": 20,
+    "tilt_max_angle_y_deg": 20,
+    "perspective_px": 1000,
+    "scale": 1,
+    "transition_speed_ms": 400,
+    "easing": "cubic-bezier(.03,.98,.52,.99)",
+    "reset": true,
+    "runtime_observed": "rotateX(0deg) rotateY(0deg); target avatar sits at y=920 on a 900px document and no pointer event reached the wrapper, so rotation was unreachable in this build"
+  },
+  "other_animations": [
+    {
+      "name": "logoPulse",
+      "duration": "2.5s",
+      "easing": "ease-in-out",
+      "iteration": "infinite"
+    },
+    {
+      "name": "wave-animation",
+      "duration": "2.1s",
+      "easing": "ease",
+      "iteration": "infinite"
+    },
+    {
+      "name": "Typewriter-cursor",
+      "duration": "1s",
+      "easing": "ease",
+      "iteration": "infinite"
+    },
+    {
+      "name": "logoShimmer",
+      "duration": "3s",
+      "easing": "ease-in-out",
+      "iteration": "infinite",
+      "note": "declared, not applied at probe time"
+    },
+    {
+      "name": "driveLeft/driveRight",
+      "duration": "2.1s-38s",
+      "easing": "linear",
+      "iteration": "infinite",
+      "note": "route-specific highway lanes"
+    },
+    {
+      "name": "skillFadeIn",
+      "duration": "0.55s",
+      "easing": "cubic-bezier(0.22,1,0.36,1)",
+      "iteration": "1"
+    }
+  ]
+}
