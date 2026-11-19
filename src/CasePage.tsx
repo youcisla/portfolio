@@ -1,4 +1,4 @@
-import { EMAIL, LEDGER, m, pct } from './data/site';
+import { EMAIL, m, pct } from './data/site';
 import { useReveal } from './motion';
 import { work } from './data/projects';
 
@@ -166,7 +166,6 @@ export function CasePage({ slug }: { slug: string }) {
         <div className="wrap">
           <p className="heading">Youcef Chehboub</p>
           <a href="/">Back to the portfolio</a>
-          <a href={LEDGER}>Claims ledger</a>
           <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
         </div>
       </footer>

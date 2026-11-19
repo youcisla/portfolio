@@ -7,7 +7,7 @@ import { ProjectProcess } from './ProjectProcess';
 import { ContributionCalendar } from './ContributionCalendar';
 import stack from './data/stack.json';
 import enablement from './data/enablement.json';
-import { CV, CV_FR, EMAIL, GITHUB, LEDGER, LINKEDIN, m } from './data/site';
+import { CV, CV_FR, EMAIL, GITHUB, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
 export type Tab = 'work' | 'experience' | 'stack';
@@ -343,8 +343,6 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
             <a href={CV} onClick={() => track('cv_download', { language: 'en' })}>Download CV (EN)</a>
             <br />
             <a href={CV_FR} onClick={() => track('cv_download', { language: 'fr' })}>Télécharger le CV (FR)</a>
-            <br />
-            <a href={LEDGER}>Claims ledger</a>
           </div>
           <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
         </div>

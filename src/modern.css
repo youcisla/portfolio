@@ -74,6 +74,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .page-head-inner { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 /* The rain is a layer, not a page element: it never takes the pointer. */
 .matrix--panel { opacity: .42; pointer-events: none; }
+/* Narrow screens: the tabs drop to their own row instead of disappearing. */
+@media (max-width: 900px) {
+  .global-nav { flex-wrap: wrap; min-height: 0; height: auto; padding: 10px clamp(22px,5vw,80px); row-gap: 2px; }
+  .global-nav .brand { width: 100%; }
+  .nav-links { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 0 20px; }
+  .nav-links a { padding: 7px 0; font-size: 14px; }
+  .nav-links a:not(.nav-cv)::after { inset: auto 0 5px; }
+  .nav-cv { margin-left: 0; padding: 7px 12px; }
+}
+/* Narrow viewports pack more columns behind the same words, so the rain steps back. */
+@media (max-width: 640px) {
+  .matrix { opacity: .3; }
+}
 /* Reading position. Without scroll timelines it stays at zero and is invisible. */
 .scroll-progress { position: fixed; inset: 0 0 auto; z-index: 20; height: 2px; background: #c9f36a; transform: scaleX(0); transform-origin: 0 50%; }
 @supports (animation-timeline: scroll()) {

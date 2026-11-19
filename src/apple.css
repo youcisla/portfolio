@@ -695,10 +695,6 @@ a:not(.btn):active, button:not(.btn):active {
   .nav-links {
     gap: 14px;
   }
-
-  .nav-links a:not(:last-child) {
-    display: none;
-  }
 }
 
 .calendar {
