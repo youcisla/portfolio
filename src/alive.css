@@ -1,6 +1,6 @@
 /* Stronger, visible motion; all content is present before enhancement. */
-.particles { inset: -44px; width: calc(100% + 88px); height: calc(100% + 88px); }
-.particles[data-running="true"] { contain: paint; will-change: transform; }
+/* The rain sits behind the copy, so it is dimmed at the layer, not at each glyph. */
+.matrix { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .42; }
 .project-frame-sequence { position: relative; }
 .project-card-view .project-frame .project-frame-alternate {
   position: absolute; inset: 0; width: 100%; height: 100%;
@@ -9,8 +9,6 @@
 .frame-beacon { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: #668f42; vertical-align: 0; transform-origin: center; }
 .hero-name span { display: inline-block; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-motion="ready"] .particles { animation: particle-drift calc(var(--motion-count) * 6) ease-in-out infinite alternate; animation-play-state: paused; }
-  html[data-motion="ready"] .particles[data-running="true"] { animation-play-state: running; }
   html[data-motion="ready"] [data-ambient] .frame-beacon { animation: beacon-breathe calc(var(--motion-count) * 2) ease-in-out infinite; animation-play-state: paused; }
   html[data-motion="ready"] [data-ambient="active"] .frame-beacon { animation-play-state: running; }
   html[data-motion="ready"] .hero[data-ambient] .hero-name span { animation: hero-beacon calc(var(--motion-count) * 3) ease-in-out infinite; animation-play-state: paused; }
@@ -33,7 +31,6 @@
 @keyframes content-scroll { from { transform: translateY(24px); } to { transform: translateY(-16px); } }
 @keyframes beacon-breathe { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.45); opacity: 1; } }
 @keyframes hero-beacon { 0%, 100% { transform: scale(.8); } 50% { transform: scale(1.25); } }
-@keyframes particle-drift { from { transform: translate3d(-28px,-14px,0); } to { transform: translate3d(28px,14px,0); } }
 @media (prefers-reduced-motion: reduce) {
   .project-frame-alternate { animation: none !important; opacity: 0 !important; }
   .frame-beacon, .hero-name span { animation: none !important; transform: none !important; }

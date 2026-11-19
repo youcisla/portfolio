@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import { track } from '@vercel/analytics';
 import { CountUp, useAmbientMotion, useReveal } from './motion';
-import { ParticleField } from './ParticleField';
+import { MatrixRain } from './MatrixRain';
 import { TiltImage } from './TiltImage';
 import { ProjectProcess } from './ProjectProcess';
 import { ContributionCalendar } from './ContributionCalendar';
@@ -130,7 +130,7 @@ export function App() {
 
       <main id="main">
         <section className="hero" data-ambient="paused">
-          <ParticleField />
+          <MatrixRain />
           <div className="hero-inner hero-intro" data-motion="hero-intro">
             <div className="hero-copy">
               <p className="hero-greeting">Independent engineer <span aria-hidden="true">/</span> Fontainebleau, France</p>

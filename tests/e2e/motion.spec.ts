@@ -184,38 +184,26 @@ test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('particle field moves without growing and pauses when hidden', async ({ page }) => {
-  await page.addInitScript(() => {
-    const original = CanvasRenderingContext2D.prototype.arc;
-    const counts = { arcs: 0 };
-    (window as typeof window & { canvasCounts: typeof counts }).canvasCounts = counts;
-    CanvasRenderingContext2D.prototype.arc = function (...args) { counts.arcs++; return original.apply(this, args); };
-  });
+test('matrix rain paints while visible and stops when hidden or off-screen', async ({ page }) => {
   await page.goto('/');
-  const canvas = page.locator('[data-motion="particle-field"]');
+  const canvas = page.locator('[data-motion="matrix-rain"]');
   await expect(canvas).toHaveCount(1);
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
   await expect(canvas).toHaveAttribute('data-running', 'true');
-  expect(await canvas.evaluate(node => getComputedStyle(node).animationName)).toBe('particle-drift');
-  const initialArcs = await page.evaluate(() => (window as any).canvasCounts.arcs);
-  expect(initialArcs).toBeGreaterThan(0);
-  expect(initialArcs).toBeLessThanOrEqual(240);
-  const before = await canvas.evaluate(node => getComputedStyle(node).transform);
-  await page.locator('.hero').evaluate(node => {
-    for (let index = 0; index < 200; index++) node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }));
-  });
-  await page.waitForTimeout(300);
-  expect(await canvas.evaluate(node => getComputedStyle(node).transform)).not.toBe(before);
-  expect(await page.evaluate(() => (window as any).canvasCounts.arcs)).toBe(initialArcs);
+  expect(Number(await canvas.getAttribute('data-columns'))).toBeGreaterThan(10);
+  const frames = () => canvas.evaluate(node => Number(node.dataset.frames ?? '0'));
+  const first = await frames();
+  expect(first).toBeGreaterThan(0);
+  await page.waitForTimeout(400);
+  expect(await frames()).toBeGreaterThan(first);
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(canvas).toHaveAttribute('data-running', 'false');
-  await expect.poll(() => canvas.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('paused');
-  const hidden = await canvas.evaluate(node => getComputedStyle(node).transform);
-  await page.waitForTimeout(150);
-  expect(await canvas.evaluate(node => getComputedStyle(node).transform)).toBe(hidden);
+  const frozen = await frames();
+  await page.waitForTimeout(300);
+  expect(await frames()).toBe(frozen);
   await page.evaluate(() => {
     Reflect.deleteProperty(document, 'hidden');
     document.dispatchEvent(new Event('visibilitychange'));
@@ -223,7 +211,6 @@ test('particle field moves without growing and pauses when hidden', async ({ pag
   await expect(canvas).toHaveAttribute('data-running', 'true');
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await expect(canvas).toHaveAttribute('data-running', 'false');
-  await expect.poll(() => canvas.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('paused');
 });
 
 test('all three roles are immediately visible', async ({ page }) => {
@@ -316,8 +303,9 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'ready');
-  await expect(page.locator('[data-motion="particle-field"]')).toHaveCount(1);
-  await expect(page.locator('[data-motion="particle-field"]')).toHaveAttribute('data-running', 'false');
+  await expect(page.locator('[data-motion="matrix-rain"]')).toHaveCount(1);
+  await expect(page.locator('[data-motion="matrix-rain"]')).toHaveAttribute('data-running', 'false');
+  expect(Number(await page.locator('[data-motion="matrix-rain"]').getAttribute('data-frames'))).toBe(0);
   await expect(page.locator('.hero .type-line')).toHaveText(
     'AI engineer, full-stack developer and automation engineer.',
   );
