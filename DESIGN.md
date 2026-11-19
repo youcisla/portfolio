@@ -69,7 +69,7 @@ Rules:
 - **Components:** every interactive element has default, hover, focus-visible and pressed behaviour. Focus is a 2px `#a7d74b` outline at 4px offset, never removed.
 - **Motion:** tokens only; transform and opacity only; every loop has a reduced-motion path. Scroll-driven animation is progressive enhancement, never required for content.
 - **Imagery:** real product screenshots. Placeholder frames carry the project name rather than a stock image.
-- **Hero ground:** a waterfall of glyphs on the hero only, drawn in PT Mono at 20 fps on a 22 px grid, each column falling at its own speed, dimmed to 0.42 at the layer so the copy stays legible. Clicking a column sends it back to the top. It stops off-screen and on a hidden tab. Under `prefers-reduced-motion` it paints one still frame and offers a toggle, so the motion stays reachable without overriding the system setting behind the visitor's back.
+- **Background rain:** a waterfall of glyphs in PT Mono, 16 px grid at 24 fps on the hero, 18 px at 16 fps on page heads and the footer, each column falling at its own speed with a long trail. Clicking a column on the hero sends it back to the top. It starts on by default and carries its own on/off control; it stops off-screen and on a hidden tab. Panels never take the pointer.
 - **Dark mode:** the site alternates surfaces by section by design; there is no inverted light mode.
 - **Accessibility:** WCAG 2.2 AA, zero axe violations, including mid-animation.
 

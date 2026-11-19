@@ -70,8 +70,23 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .nav-links a[aria-current="page"] { color: #ffffff; }
 .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 /* Section pages: the tab you are on gets the same dark stage as the hero. */
-.page-head { background: #121713; color: var(--on-dark); padding: clamp(64px,7vw,104px) clamp(22px,5vw,80px) clamp(40px,5vw,64px); }
-.page-head-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.page-head { position: relative; overflow: hidden; background: #121713; color: var(--on-dark); padding: clamp(64px,7vw,104px) clamp(22px,5vw,80px) clamp(40px,5vw,64px); }
+.page-head-inner { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+/* The rain is a layer, not a page element: it never takes the pointer. */
+.matrix--panel { opacity: .42; pointer-events: none; }
+/* Reading position. Without scroll timelines it stays at zero and is invisible. */
+.scroll-progress { position: fixed; inset: 0 0 auto; z-index: 20; height: 2px; background: #c9f36a; transform: scaleX(0); transform-origin: 0 50%; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-progress { animation: scroll-progress linear both; animation-timeline: scroll(root block); }
+  }
+}
+@keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Hovering a project alternates its screenshot with the scrolled view. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card:hover .project-frame-alternate { animation: frame-swap 3.2s steps(1, end) infinite; }
+}
+@keyframes frame-swap { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
 .page-title { color: var(--on-dark); font-size: clamp(48px,7vw,104px); line-height: .95; letter-spacing: -.055em; font-weight: 650; }
 .page-title span { color: var(--primary-dark); }
 .page-sub { max-width: 34ch; color: var(--on-dark-2); font-size: 14px; line-height: 1.5; }
@@ -180,7 +195,8 @@ section[aria-label="Key numbers"] { padding: 34px clamp(22px,5vw,80px) 38px; bac
 .tile--dark .calendar-cell--3 { fill: #9dc65a; }
 .tile--dark .calendar-cell--4 { fill: #c9f36a; }
 .calendar-year-button[aria-pressed="true"] { background: #c9f36a; border-color: #c9f36a; color: #172014; }
-.footer { background: #101612; color: #f7f7f0; padding: clamp(70px,8vw,120px) clamp(22px,5vw,80px) 35px; }
+.footer { position: relative; overflow: hidden; background: #101612; color: #f7f7f0; padding: clamp(70px,8vw,120px) clamp(22px,5vw,80px) 35px; }
+.footer .wrap { position: relative; z-index: 1; }
 .footer .heading { font-size: clamp(38px,5vw,68px); line-height: 1; letter-spacing: -.055em; font-weight: 650; margin-bottom: 20px; }
 .footer .caption, .footer .muted, .footer .fine { color: var(--on-dark-2); }
 .footer a { display: inline-block; color: #d5f5a9; margin-top: 8px; }

@@ -136,6 +136,7 @@ function Nav({ tab }: { tab: Tab }) {
 function PageHead({ title, sub }: { title: string; sub: string }) {
   return (
     <header className="page-head">
+      <MatrixRain variant="panel" />
       <div className="page-head-inner">
         <h1 className="page-title">{title}<span aria-hidden="true">.</span></h1>
         <p className="page-sub">{sub}</p>
@@ -152,6 +153,7 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <div className="scroll-progress" aria-hidden="true" />
       <Nav tab={tab} />
 
       <main id="main">
@@ -323,6 +325,7 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
       </main>
 
       <footer className="footer">
+        <MatrixRain variant="panel" />
         <div className="wrap">
           <p className="heading">Youcef Chehboub</p>
           <p className="caption">AI engineer, full-stack developer and automation engineer. Fontainebleau, France.</p>

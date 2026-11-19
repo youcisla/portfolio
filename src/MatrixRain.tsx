@@ -1,19 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
 
 const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789ABCDEF<>/{}[]';
-const CELL = 22;
-const FPS = 20;
-const TRAIL = 'rgba(18, 23, 19, 0.3)';
 const STORE_KEY = 'matrix-motion';
 
-export function MatrixRain() {
+type Variant = 'hero' | 'panel';
+
+// The trail is what makes it read as falling water: a low fade keeps long tails.
+const SETTINGS: Record<Variant, { cell: number; fps: number; trail: string }> = {
+  hero: { cell: 16, fps: 24, trail: 'rgba(18, 23, 19, 0.08)' },
+  panel: { cell: 18, fps: 16, trail: 'rgba(18, 23, 19, 0.14)' },
+};
+
+export function MatrixRain({ variant = 'hero' }: { variant?: Variant }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [forced, setForced] = useState(false);
-  const [systemReduced, setSystemReduced] = useState(false);
+  const [on, setOn] = useState(true);
 
   useEffect(() => {
-    setForced(window.localStorage.getItem(STORE_KEY) === 'on');
-    setSystemReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    setOn(window.localStorage.getItem(STORE_KEY) !== 'off');
   }, []);
 
   useEffect(() => {
@@ -21,7 +24,7 @@ export function MatrixRain() {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const { cell: CELL, fps: FPS, trail: TRAIL } = SETTINGS[variant];
     let width = 0;
     let height = 0;
     let columns = 0;
@@ -30,13 +33,12 @@ export function MatrixRain() {
     let timer: number | undefined;
 
     const glyph = () => GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
-    const pause = () => reduced.matches && !forced;
 
     const step = () => {
       ctx.fillStyle = TRAIL;
       ctx.fillRect(0, 0, width, height);
       ctx.font = `${CELL}px "PT Mono", ui-monospace, monospace`;
-      ctx.fillStyle = 'rgba(201, 243, 106, 0.85)';
+      ctx.fillStyle = 'rgba(201, 243, 106, 0.95)';
       for (let column = 0; column < columns; column += 1) {
         const drop = drops[column] ?? 0;
         const speed = speeds[column] ?? 1;
@@ -45,21 +47,6 @@ export function MatrixRain() {
         drops[column] = y > height && Math.random() > 0.976 ? -(Math.random() * 40) : drop + speed;
       }
       canvas.dataset.frames = String((Number(canvas.dataset.frames) || 0) + 1);
-    };
-
-    const settle = () => {
-      ctx.fillStyle = '#121713';
-      ctx.fillRect(0, 0, width, height);
-      ctx.font = `${CELL}px "PT Mono", ui-monospace, monospace`;
-      for (let column = 0; column < columns; column += 1) {
-        const start = Math.floor(Math.random() * height);
-        for (let line = 0; line < 6; line += 1) {
-          ctx.globalAlpha = 0.5 - line * 0.075;
-          ctx.fillStyle = '#c9f36a';
-          ctx.fillText(glyph(), column * CELL, start + line * CELL);
-        }
-      }
-      ctx.globalAlpha = 1;
     };
 
     const layout = () => {
@@ -71,35 +58,41 @@ export function MatrixRain() {
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       columns = Math.max(1, Math.floor(width / CELL));
-      drops = Array.from({ length: columns }, () => -Math.random() * 80);
+      // Seed the columns across the whole height so the first frame already reads as rain.
+      const rows = Math.ceil(height / CELL) + 20;
+      drops = Array.from({ length: columns }, () => Math.random() * rows - 20);
       speeds = Array.from({ length: columns }, () => 0.6 + Math.random() * 1.6);
       canvas.dataset.columns = String(columns);
       canvas.dataset.frames = '0';
-      if (pause()) settle();
+      if (!on) {
+        ctx.fillStyle = '#121713';
+        ctx.fillRect(0, 0, width, height);
+      }
     };
 
     let visible = false;
 
     const sync = () => {
-      const running = visible && !document.hidden && !pause();
+      const running = visible && !document.hidden && on;
       canvas.dataset.running = String(running);
       if (timer !== undefined) {
         window.clearInterval(timer);
         timer = undefined;
       }
       if (running) timer = window.setInterval(step, 1000 / FPS);
-      else if (visible && pause()) settle();
+      else if (visible) {
+        ctx.fillStyle = '#121713';
+        ctx.fillRect(0, 0, width, height);
+      }
     };
 
-    // Click a column and it falls from the top again.
     const onPointer = (event: PointerEvent) => {
-      if (!running()) return;
+      if (canvas.dataset.running !== 'true') return;
       const rect = canvas.getBoundingClientRect();
       const column = Math.floor((event.clientX - rect.left) / CELL);
       if (column < 0 || column >= columns) return;
       drops[column] = -6;
     };
-    const running = () => canvas.dataset.running === 'true';
 
     layout();
     sync();
@@ -111,38 +104,37 @@ export function MatrixRain() {
     observer.observe(canvas);
 
     const onVisibility = () => sync();
-    const onMotion = () => {
-      setSystemReduced(reduced.matches);
-      sync();
-    };
-
     window.addEventListener('resize', layout);
     document.addEventListener('visibilitychange', onVisibility);
-    reduced.addEventListener('change', onMotion);
     canvas.addEventListener('pointerdown', onPointer);
 
     return () => {
       observer.disconnect();
       window.removeEventListener('resize', layout);
       document.removeEventListener('visibilitychange', onVisibility);
-      reduced.removeEventListener('change', onMotion);
       canvas.removeEventListener('pointerdown', onPointer);
       if (timer !== undefined) window.clearInterval(timer);
     };
-  }, [forced]);
+  }, [on, variant]);
 
   const toggle = () => {
-    const next = !forced;
-    setForced(next);
+    const next = !on;
+    setOn(next);
     window.localStorage.setItem(STORE_KEY, next ? 'on' : 'off');
   };
 
   return (
     <>
-      <canvas ref={ref} className="matrix" data-motion="matrix-rain" aria-hidden="true" data-running="false" />
-      {systemReduced ? (
-        <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={forced}>
-          {forced ? 'Background motion: on' : 'Background motion: off'}
+      <canvas
+        ref={ref}
+        className={variant === 'hero' ? 'matrix' : 'matrix matrix--panel'}
+        data-motion={variant === 'hero' ? 'matrix-rain' : 'matrix-rain-panel'}
+        aria-hidden="true"
+        data-running="false"
+      />
+      {variant === 'hero' ? (
+        <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={on}>
+          {on ? 'Background motion: on' : 'Background motion: off'}
         </button>
       ) : null}
     </>
