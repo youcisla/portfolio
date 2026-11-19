@@ -13,4 +13,10 @@ Browsers without CSS scroll timelines, visitors using reduced motion and visitor
 - The final scroll-frame and section-heading assertion was rerun on desktop and mobile: 2 passed, exit 0.
 - `scroll-cards-desktop.png` and `scroll-cards-mobile.png` show the framed cards at their respective widths.
 
-The prior deployed trace in `artifacts/deployed-redesign/` describes the preceding design and does not certify this change.
+## Deployed verification
+
+CI passed for commit `f38c3d7`: https://github.com/youcisla/portfolio/actions/runs/44491103480. The public site served the matching asset hashes.
+
+`node audit/trace-scroll-cards-deployed.mjs` exited 0 against the live build at 4× CPU throttle. The 60-second hero window recorded 16.8 ms rAF p95, 33.4 ms maximum and 14 of 3,587 intervals above 25 ms; no renderer task above 50 ms was recorded inside the trace window. The buffered observer recorded startup tasks of 176 ms and 75 ms outside that window, without attribution. One scripted work-link interaction measured 72 ms Event Timing INP and CLS was 0. The separate post-GC renderer JS heap stayed around 3.33 MB over 60 seconds. These are single synthetic measurements: they do not establish uninterrupted 60 fps, production field INP, attribution of startup tasks or canvas/GPU-specific heap stability. The compressed trace and raw data are in `artifacts/deployed-scroll-cards/`.
+
+The earlier trace in `artifacts/deployed-redesign/` describes the preceding design.
