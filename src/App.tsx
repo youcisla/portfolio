@@ -42,11 +42,21 @@ const period = (start: string, end?: string) => {
 const topLanguages = stack.languages.slice(0, 8);
 const topTools = stack.tools.slice(0, 24);
 
-function ProjectTile({ project }: { project: Project; index: number }) {
+function ProjectTile({ project, index }: { project: Project; index: number }) {
   return (
     <article className="project-card" data-reveal="pending" data-lift>
       <div className="project-card-view">
-        {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : null}
+        <div className="project-frame" data-project-frame>
+          <div className="project-frame-top" aria-hidden="true"><span>SELECTED WORK</span><span>{String(index + 1).padStart(2, '0')} / {String(work.length).padStart(2, '0')}</span></div>
+          <div className="project-frame-window">
+            <div className="project-frame-sequence" data-frame-sequence>
+              {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : (
+                <div className="project-frame-cover" aria-hidden="true"><span>{project.kicker}</span><strong>{project.name}</strong><i>↗</i></div>
+              )}
+            </div>
+          </div>
+          <div className="project-frame-footer" aria-hidden="true"><span>{project.kicker}</span><span className="project-frame-indicator"><i /><i /><i /><i /><i /><i /></span></div>
+        </div>
         <p className="project-kicker">{project.kicker}</p>
         <h3 className="project-name">{project.name}</h3>
         <p className="project-body">{project.body}</p>

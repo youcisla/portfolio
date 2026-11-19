@@ -1,0 +1,13 @@
+{
+  "scope": "local preview, page-wide 6-second scripted scroll through project section, Chromium 4x CPU throttle, 1440x900 DPR 1",
+  "frame_count": 356,
+  "p95_ms": 16.799999999999272,
+  "max_ms": 50,
+  "over25": 4,
+  "long_tasks": [
+    {
+      "start": 7661.399999976158,
+      "duration": 51
+    }
+  ]
+}

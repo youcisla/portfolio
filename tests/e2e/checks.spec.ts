@@ -33,6 +33,8 @@ test('prerendered text survives with JavaScript off', async ({ browser }) => {
   const noJsPage = await noJsContext.newPage();
   await noJsPage.goto('/');
   await expect(noJsPage.locator('.hero .type-line')).toHaveText('AI engineer, full-stack developer and automation engineer.');
+  await expect(noJsPage.locator('[data-project-frame]')).toHaveCount(5);
+  expect(await noJsPage.locator('[data-frame-sequence]').first().evaluate(node => getComputedStyle(node).animationName)).toBe('none');
   for (const process of ['agent', 'automation', 'pipeline']) {
     const steps = noJsPage.locator(`[data-process="${process}"] .process-step`);
     await expect(steps).toHaveCount(3);

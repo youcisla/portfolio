@@ -93,6 +93,31 @@ test('project card hover remains active after its reveal finishes', async ({ pag
   await expect.poll(() => card.evaluate(node => new DOMMatrixReadOnly(getComputedStyle(node).transform).m42)).toBeLessThan(-1.5);
 });
 
+test('project frames advance in discrete steps with scrolling', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!(await page.evaluate(() => CSS.supports('animation-timeline: view()'))), 'scroll timelines are not supported');
+  const cards = page.locator('[data-project-frame]');
+  await expect(cards).toHaveCount(5);
+  expect(await page.locator('#work .section-title').evaluate(node => getComputedStyle(node).animationName)).toBe('section-arrive');
+  const sequence = cards.first().locator('[data-frame-sequence]');
+  const sample = async (offset: number) => {
+    await sequence.evaluate((node, fraction) => {
+      const card = node.closest('.project-card')!;
+      const top = card.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + window.innerHeight * fraction);
+    }, offset);
+    await page.waitForTimeout(100);
+    return sequence.evaluate(node => ({ transform: getComputedStyle(node).transform, easing: getComputedStyle(node).animationTimingFunction, timeline: node.getAnimations()[0]?.timeline?.constructor.name }));
+  };
+  const start = await sample(-0.9);
+  const end = await sample(0.1);
+  expect(start.timeline).toBe('ViewTimeline');
+  expect(start.easing).toBe('steps(6)');
+  expect(start.transform).not.toBe(end.transform);
+  await expect(cards.first().locator('img')).toBeVisible();
+  await expect(page.locator('.project-card').first().getByRole('heading', { name: 'Sentio' })).toBeVisible();
+});
+
 test('button press gives immediate 150ms feedback', async ({ page }) => {
   await page.goto('/');
   test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'no hover pointer');
@@ -258,6 +283,7 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   await expect(page.locator('[data-motion="count-up"]').first()).toHaveText('85.8%');
   await expect(page.locator('h1').first()).toBeVisible();
   expect(await page.locator('.hero-name').evaluate(node => getComputedStyle(node).animationName)).toBe('none');
+  expect(await page.locator('[data-frame-sequence]').first().evaluate(node => ({ animation: getComputedStyle(node).animationName, transform: getComputedStyle(node).transform }))).toEqual({ animation: 'none', transform: 'none' });
   for (const process of ['agent', 'automation', 'pipeline']) {
     const stages = page.locator(`[data-process="${process}"] .process-step`);
     await expect(stages).toHaveCount(3);
