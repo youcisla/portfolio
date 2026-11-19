@@ -19,4 +19,10 @@ Playwright captured `visible-motion-early.png` and `visible-motion-late.png` at 
 - Local 4× CPU-throttled hero sampling (1440×900, compositor particle change) is **mixed and not conclusive**: sequential runs recorded both 16.8 ms p95 (60 fps, 0–1 frames over 25 ms) and 33.3 ms p95 (30 fps) for the same local build; the deployed pre-change build measured 16.8 ms in the same harness. One isolation pass attributed the 30 fps result to the composited particle layer (`animation: none` on `.particles` restored 60 fps); a later pass showed 30 fps even with every animation disabled, so machine load contaminates the comparison. Treat the compositor change as performance-neutral-to-unproven locally until the deployed trace below and field data say otherwise.
 - Mobile emulation could not observe the cross-document View Transition itself; support is asserted only through navigation outcomes, not through a recorded animation.
 
+## Deployed trace (audit/artifacts/deployed-scroll-cards/)
+
+Captured on https://youcef-chehboub.vercel.app/ after deploying `b994225`, one synthetic 4× CPU-throttled session: canvas reports the restrained variant with 70 particles running; CLS 0 with no layout shifts; post-GC JS heap flat at 3.33 MB across 60 s; frame p95 49.9 ms, max 116.7 ms over the 60-second hero window; 21 renderer tasks over 50 ms; the single scripted `View selected work` activation measured 280 ms.
+
+INP gate status: **not proven.** A five-repetition local probe of the same activation under the same throttle recorded 64, 240, 104, 72 and 64 ms (median 72 ms), and removing the content scroll animations did not improve the median (144 ms). The 280 ms deployed sample sits inside that observed spread, so it is not attributable to a specific animation from this evidence. The honest position: CLS and heap gates pass; the INP and no-task-over-50 ms gates cannot be established by one throttled synthetic sample on this machine.
+
 These tests demonstrate observable behavior; they do not substitute for real-device or independent human perception testing.
