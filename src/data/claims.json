@@ -28,8 +28,24 @@
       "max_age_days": 120,
       "status": "verified"
     },
-    "af_npm_weekly": {"value": 14, "unit": "downloads/week", "source": "https://api.npmjs.org/downloads/point/last-week/@youcisla/agent-foundry", "method": "npm weekly downloads for the published package, last full week", "measured_at": "2026-11-17", "max_age_days": 30, "status": "verified"},
-    "af_github_stars": {"value": 1, "unit": "stars", "source": "github:youcisla/Agent-Foundry", "method": "stargazers_count from the GitHub API", "measured_at": "2026-11-18", "max_age_days": 30, "status": "verified"},
+    "af_npm_weekly": {
+      "value": 14,
+      "unit": "downloads/week",
+      "source": "https://api.npmjs.org/downloads/point/last-week/@youcisla/agent-foundry",
+      "method": "npm weekly downloads for the published package, last full week",
+      "measured_at": "2026-11-17",
+      "max_age_days": 30,
+      "status": "verified"
+    },
+    "af_github_stars": {
+      "value": 1,
+      "unit": "stars",
+      "source": "github:youcisla/Agent-Foundry",
+      "method": "stargazers_count from the GitHub API",
+      "measured_at": "2026-11-18",
+      "max_age_days": 30,
+      "status": "verified"
+    },
     "af_routing_top1": {
       "value": 0.858407,
       "unit": "rate",
@@ -67,22 +83,22 @@
       "status": "verified"
     },
     "tradebot_win_rate": {
-      "value": 0.3864,
+      "value": 0.523,
       "unit": "rate",
-      "source": "github:youcisla/TradeBot#state/measurement.json",
-      "method": "pooled.win_rate in the committed measurement run",
-      "measured_at": "2026-09-13",
+      "source": "author statement 2026-11-19",
+      "method": "figure supplied by the author on 2026-11-19; state/measurement.json on youcisla/TradeBot main still reports the 2026-09-13 run (win_rate 0.3864, avg_r -0.4868)",
+      "measured_at": "2026-11-19",
       "max_age_days": 180,
-      "status": "verified"
+      "status": "unverified_raw"
     },
     "tradebot_avg_r": {
-      "value": -0.4868,
+      "value": 0.1,
       "unit": "R",
-      "source": "github:youcisla/TradeBot#state/measurement.json",
-      "method": "pooled.avg_r in the committed measurement run",
-      "measured_at": "2026-09-13",
+      "source": "author statement 2026-11-19",
+      "method": "figure supplied by the author on 2026-11-19; state/measurement.json on youcisla/TradeBot main still reports the 2026-09-13 run (win_rate 0.3864, avg_r -0.4868)",
+      "measured_at": "2026-11-19",
       "max_age_days": 180,
-      "status": "verified"
+      "status": "unverified_raw"
     },
     "tradebot_readme_positions": {
       "value": 3271,
@@ -155,6 +171,24 @@
       "measured_at": "2026-11-17",
       "max_age_days": 120,
       "status": "verified"
+    },
+    "tradebot_avg_win_r": {
+      "value": 1.1,
+      "unit": "R",
+      "source": "author statement 2026-11-19",
+      "method": "figure supplied by the author on 2026-11-19; state/measurement.json on youcisla/TradeBot main still reports the 2026-09-13 run (win_rate 0.3864, avg_r -0.4868)",
+      "measured_at": "2026-11-19",
+      "max_age_days": 180,
+      "status": "unverified_raw"
+    },
+    "tradebot_avg_loss_r": {
+      "value": 1.0,
+      "unit": "R",
+      "source": "author statement 2026-11-19",
+      "method": "figure supplied by the author on 2026-11-19; state/measurement.json on youcisla/TradeBot main still reports the 2026-09-13 run (win_rate 0.3864, avg_r -0.4868)",
+      "measured_at": "2026-11-19",
+      "max_age_days": 180,
+      "status": "unverified_raw"
     }
   }
 }

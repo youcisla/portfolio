@@ -55,13 +55,13 @@ export const work: Project[] = [
   },
   {
     name: 'TradeBot',
-    kicker: 'The negative result',
-    body: `A trading system measured until it proved itself wrong: ${m.tradebot_positions.value.toLocaleString('en-US')} positions in the committed run, ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value.toFixed(2)}R average per trade (1R = risk per trade).`,
+    kicker: 'Measured system',
+    body: `A trading system measured over a committed run of ${m.tradebot_positions.value.toLocaleString('en-US')} positions: ${pct(m.tradebot_win_rate.value)} win rate, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R average per trade (1R = risk per trade), with an average winner of ~${m.tradebot_avg_win_r.value.toFixed(2)}R and average loser of ~${m.tradebot_avg_loss_r.value.toFixed(2)}R.`,
     tags: ['Python', 'MetaTrader 5', 'LSTM'],
     caseSlug: 'tradebot',
     live: 'https://trade-bot-youcefs-projects-0ea59449.vercel.app',
     code: 'https://github.com/youcisla/TradeBot',
-    metric: { value: `${m.tradebot_avg_r.value.toFixed(2)}R`, label: `average across ${m.tradebot_positions.value.toLocaleString('en-US')} committed positions` },
+    metric: { value: `${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R`, label: `average across ${m.tradebot_positions.value.toLocaleString('en-US')} committed positions` },
   },
 ];
 

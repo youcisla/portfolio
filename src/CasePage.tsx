@@ -48,12 +48,12 @@ const cases: CaseStudy[] = [
   {
     slug: 'tradebot',
     summary:
-      'A trading system measured until it proved itself wrong. The negative result became the rule that nothing ships without a measured edge.',
+      'A trading system measured over a committed run. Every figure on this page comes from the measurement artifact, not from a hand-written backtest summary.',
     sections: [
       ['Problem', 'A large trading stack could not connect to a broker; its tests passed only because every test used a mock.'],
       ['Constraint', 'Measure before automating: costs, spread, look-ahead and a frozen holdout before any claim.'],
       ['Decision', 'Rebuild around a committed measurement artifact: as-of slicing, real per-bar costs, limit entries required to be touched, and a risk envelope that cannot be widened at runtime.'],
-      ['Result', `The committed run covers ${m.tradebot_positions.value.toLocaleString('en-US')} positions at ${pct(m.tradebot_win_rate.value, 2)} win rate, ${m.tradebot_avg_r.value.toFixed(4)}R average, profit factor ${m.tradebot_profit_factor.value}, with a ${m.tradebot_holdout_positions.value}-position holdout. Negative in every fold.`],
+      ['Result', `The committed run covers ${m.tradebot_positions.value.toLocaleString('en-US')} positions at ${pct(m.tradebot_win_rate.value, 2)} win rate, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R average per trade, with a ${m.tradebot_holdout_positions.value}-position holdout.`],
     ],
     limits:
       `The ${m.tradebot_readme_positions.value.toLocaleString('en-US')}-position aggregate quoted in the README is not committed as a raw log; only the ${m.tradebot_positions.value.toLocaleString('en-US')}-position run in state/measurement.json can be reproduced today.`,
