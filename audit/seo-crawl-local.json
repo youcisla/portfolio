@@ -1,0 +1,85 @@
+{
+  "target": "dist",
+  "captured_at": "2026-11-19T20:06:37.533Z",
+  "results": [
+    {
+      "route": "/",
+      "status": "ok",
+      "title": "Youcef Chehboub — AI Engineer and Full-Stack Developer",
+      "descriptionLength": 181,
+      "canonical": "https://youcef-chehboub.vercel.app/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 641,
+      "expectedTitle": "Youcef Chehboub — AI Engineer and Full-Stack Developer"
+    },
+    {
+      "route": "/experience/",
+      "status": "ok",
+      "title": "Experience — Youcef Chehboub, AI and Platform Engineer",
+      "descriptionLength": 164,
+      "canonical": "https://youcef-chehboub.vercel.app/experience/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/experience/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 326,
+      "expectedTitle": "Experience — Youcef Chehboub, AI and Platform Engineer"
+    },
+    {
+      "route": "/stack/",
+      "status": "ok",
+      "title": "Stack — languages, tools and contribution history",
+      "descriptionLength": 139,
+      "canonical": "https://youcef-chehboub.vercel.app/stack/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/stack/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 1147,
+      "expectedTitle": "Stack — languages, tools and contribution history"
+    },
+    {
+      "route": "/work/sentio/",
+      "status": "ok",
+      "title": "Sentio — multi-agent mediation, case study",
+      "descriptionLength": 172,
+      "canonical": "https://youcef-chehboub.vercel.app/work/sentio/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/work/sentio/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 178,
+      "expectedTitle": "Sentio — multi-agent mediation, case study"
+    },
+    {
+      "route": "/work/agent-foundry/",
+      "status": "ok",
+      "title": "Agent Foundry — skills, roles and quality gates",
+      "descriptionLength": 155,
+      "canonical": "https://youcef-chehboub.vercel.app/work/agent-foundry/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/work/agent-foundry/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 193,
+      "expectedTitle": "Agent Foundry — skills, roles and quality gates"
+    },
+    {
+      "route": "/work/tradebot/",
+      "status": "ok",
+      "title": "TradeBot — a trading system measured over 1,074 positions",
+      "descriptionLength": 162,
+      "canonical": "https://youcef-chehboub.vercel.app/work/tradebot/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/work/tradebot/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 185,
+      "expectedTitle": "TradeBot — a trading system measured over 1,074 positions"
+    }
+  ],
+  "failures": []
+}
