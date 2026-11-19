@@ -1,0 +1,53 @@
+{
+  "scope": "three counterbalanced local 4-second hero samples, 4x CPU throttle; injected canvas compositing hint",
+  "results": [
+    {
+      "run": 0,
+      "mode": "default",
+      "frames": 143,
+      "p95_ms": 50,
+      "max_ms": 83.39999999999964,
+      "over25": 73
+    },
+    {
+      "run": 0,
+      "mode": "promoted",
+      "frames": 228,
+      "p95_ms": 33.29999999999927,
+      "max_ms": 33.400000000000546,
+      "over25": 13
+    },
+    {
+      "run": 1,
+      "mode": "promoted",
+      "frames": 188,
+      "p95_ms": 33.399999999999636,
+      "max_ms": 66.80000000000109,
+      "over25": 49
+    },
+    {
+      "run": 1,
+      "mode": "default",
+      "frames": 180,
+      "p95_ms": 33.400000000000546,
+      "max_ms": 66.59999999999854,
+      "over25": 57
+    },
+    {
+      "run": 2,
+      "mode": "default",
+      "frames": 220,
+      "p95_ms": 33.399999999999636,
+      "max_ms": 33.400000000000546,
+      "over25": 22
+    },
+    {
+      "run": 2,
+      "mode": "promoted",
+      "frames": 236,
+      "p95_ms": 16.799999999999272,
+      "max_ms": 33.400000000000546,
+      "over25": 5
+    }
+  ]
+}

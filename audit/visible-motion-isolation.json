@@ -1,0 +1,37 @@
+{
+  "scope": "single sequential 6-second local hero samples, 4x CPU throttle; no-canvas suppresses getContext only for the hero field",
+  "results": [
+    {
+      "mode": "default",
+      "frames": 260,
+      "p95_ms": 33.400000000001455,
+      "max_ms": 100,
+      "long_tasks": [
+        89,
+        62,
+        91,
+        88
+      ]
+    },
+    {
+      "mode": "no-content-motion",
+      "frames": 340,
+      "p95_ms": 33.29999999999927,
+      "max_ms": 83.29999999999927,
+      "long_tasks": [
+        86
+      ]
+    },
+    {
+      "mode": "no-canvas",
+      "frames": 340,
+      "p95_ms": 16.800000000000182,
+      "max_ms": 83.40000000000055,
+      "long_tasks": [
+        91,
+        51,
+        90
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "scope": "single sequential 6-second samples on the same machine, 4x CPU throttle, 1440x900; page-wide intervals and unattributed long tasks",
+  "results": [
+    {
+      "name": "old-live",
+      "url": "https://youcef-chehboub.vercel.app/",
+      "hero": {
+        "frames": 282,
+        "p95": 50,
+        "max": 116.70000000000073,
+        "longTasks": [
+          67,
+          66,
+          78,
+          95,
+          75,
+          50,
+          136,
+          77,
+          73,
+          97
+        ]
+      }
+    },
+    {
+      "name": "new-local",
+      "url": "http://127.0.0.1:4173/",
+      "hero": {
+        "frames": 211,
+        "p95": 66.60000000000036,
+        "max": 116.70000000000073,
+        "longTasks": [
+          61,
+          51,
+          50,
+          88,
+          115,
+          54,
+          101,
+          72,
+          56,
+          54,
+          54,
+          50,
+          75,
+          52,
+          51,
+          57,
+          56
+        ]
+      }
+    }
+  ]
+}

@@ -24,6 +24,41 @@ export function useReveal() {
   }, []);
 }
 
+// Ambient accents run only while their own section is onscreen and the tab is visible.
+export function useAmbientMotion() {
+  useEffect(() => {
+    const ambientNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-ambient]'));
+    const scrollNodes = Array.from(document.querySelectorAll<HTMLElement>(
+      '.grid--stats, .project-card, .card, #experience article, .timeline-item, #skills, .footer',
+    ));
+    const scrollSet = new Set(scrollNodes);
+    const nodes = Array.from(new Set([...ambientNodes, ...scrollNodes]));
+    const preference = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    const visible = new WeakMap<Element, boolean>();
+    const update = (node: HTMLElement) => {
+      const active = Boolean(visible.get(node)) && !document.hidden && preference.matches;
+      if (node.hasAttribute('data-ambient')) node.dataset.ambient = active ? 'active' : 'paused';
+      if (scrollSet.has(node)) node.dataset.motionGroup = active ? 'active' : 'paused';
+    };
+    const sync = () => nodes.forEach(update);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        visible.set(entry.target, entry.isIntersecting);
+        update(entry.target as HTMLElement);
+      });
+    }, { rootMargin: '80px 0px' });
+    nodes.forEach(node => observer.observe(node));
+    document.addEventListener('visibilitychange', sync);
+    preference.addEventListener('change', sync);
+    sync();
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      preference.removeEventListener('change', sync);
+    };
+  }, []);
+}
+
 // Keep the labels visible at all times; only their decorative emphasis is animated.
 export function useProcessReveal() {
   const ref = useRef<HTMLDivElement>(null);

@@ -10,3 +10,5 @@ _work/
 test-results/
 playwright-report/
 enablement-source.md
+.lighthouseci/
+dist-ssr/

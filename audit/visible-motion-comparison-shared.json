@@ -1,0 +1,23 @@
+{
+  "scope": "same machine, sequential 6-second hero samples, 4x CPU throttle, page-wide",
+  "results": [
+    {
+      "name": "old-live",
+      "frames": 351,
+      "p95_ms": 16.799999999999272,
+      "max_ms": 33.400000000001455,
+      "long_tasks": []
+    },
+    {
+      "name": "new-local",
+      "frames": 248,
+      "p95_ms": 50,
+      "max_ms": 116.60000000000036,
+      "long_tasks": [
+        57,
+        67,
+        108
+      ]
+    }
+  ]
+}

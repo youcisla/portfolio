@@ -1,0 +1,53 @@
+{
+  "scope": "three counterbalanced local 4-second hero runs, 4x CPU throttle; lowres uses 65% backing-store dimensions",
+  "results": [
+    {
+      "run": 0,
+      "mode": "default",
+      "frames": 146,
+      "p95_ms": 50.100000000000364,
+      "max_ms": 133.39999999999964,
+      "over25": 66
+    },
+    {
+      "run": 0,
+      "mode": "lowres",
+      "frames": 186,
+      "p95_ms": 49.899999999999636,
+      "max_ms": 99.89999999999964,
+      "over25": 40
+    },
+    {
+      "run": 1,
+      "mode": "lowres",
+      "frames": 155,
+      "p95_ms": 50,
+      "max_ms": 150,
+      "over25": 54
+    },
+    {
+      "run": 1,
+      "mode": "default",
+      "frames": 156,
+      "p95_ms": 50.100000000000364,
+      "max_ms": 116.69999999999982,
+      "over25": 53
+    },
+    {
+      "run": 2,
+      "mode": "default",
+      "frames": 233,
+      "p95_ms": 16.800000000000182,
+      "max_ms": 33.400000000000546,
+      "over25": 7
+    },
+    {
+      "run": 2,
+      "mode": "lowres",
+      "frames": 185,
+      "p95_ms": 33.400000000000546,
+      "max_ms": 100,
+      "over25": 46
+    }
+  ]
+}

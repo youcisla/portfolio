@@ -1,0 +1,214 @@
+[
+  {
+    "ms": 57.635,
+    "nested": [
+      {
+        "name": "FireAnimationFrame",
+        "ms": 15.564
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 15.139,
+        "url": ""
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 14.6
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 13.317
+      },
+      {
+        "name": "IntersectionObserverController::computeIntersections",
+        "ms": 6.037
+      },
+      {
+        "name": "IntersectionObserverController::computeIntersections",
+        "ms": 0.03
+      }
+    ]
+  },
+  {
+    "ms": 51.804,
+    "nested": [
+      {
+        "name": "FireAnimationFrame",
+        "ms": 13.665
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 13.443,
+        "url": ""
+      },
+      {
+        "name": "Paint",
+        "ms": 6.084
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 5.191
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 4.969
+      },
+      {
+        "name": "Layout",
+        "ms": 4.668
+      }
+    ]
+  },
+  {
+    "ms": 57.259,
+    "nested": [
+      {
+        "name": "Paint",
+        "ms": 8.861
+      },
+      {
+        "name": "FireAnimationFrame",
+        "ms": 7.688
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 7.567,
+        "url": ""
+      },
+      {
+        "name": "Layout",
+        "ms": 4.7
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 2.723
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 1.787
+      }
+    ]
+  },
+  {
+    "ms": 59.255,
+    "nested": [
+      {
+        "name": "IntersectionObserverController::computeIntersections",
+        "ms": 14.459
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 0.711
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 0.619,
+        "url": "http://127.0.0.1:4173/assets/index-Cqg2YD5C.js"
+      },
+      {
+        "name": "FireAnimationFrame",
+        "ms": 0.558
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 0.529,
+        "url": ""
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 0.42,
+        "url": "http://127.0.0.1:4173/assets/index-Cqg2YD5C.js"
+      }
+    ]
+  },
+  {
+    "ms": 53.3,
+    "nested": [
+      {
+        "name": "FireAnimationFrame",
+        "ms": 28.628
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 28.575,
+        "url": ""
+      },
+      {
+        "name": "Paint",
+        "ms": 19.373
+      },
+      {
+        "name": "Layout",
+        "ms": 2.806
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 1.874
+      },
+      {
+        "name": "Paint",
+        "ms": 0.828
+      }
+    ]
+  },
+  {
+    "ms": 60.217,
+    "nested": [
+      {
+        "name": "FireAnimationFrame",
+        "ms": 12.436
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 10.82,
+        "url": ""
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 9.761
+      },
+      {
+        "name": "IntersectionObserverController::computeIntersections",
+        "ms": 5.998
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 1.975
+      },
+      {
+        "name": "Paint",
+        "ms": 1.108
+      }
+    ]
+  },
+  {
+    "ms": 61.761,
+    "nested": [
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 9.311
+      },
+      {
+        "name": "FireAnimationFrame",
+        "ms": 8.652
+      },
+      {
+        "name": "FunctionCall",
+        "ms": 8.444,
+        "url": ""
+      },
+      {
+        "name": "Paint",
+        "ms": 4.739
+      },
+      {
+        "name": "Layout",
+        "ms": 2.963
+      },
+      {
+        "name": "UpdateLayoutTree",
+        "ms": 1.422
+      }
+    ]
+  }
+]

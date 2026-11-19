@@ -9,6 +9,7 @@ export type Project = {
   live?: string;
   code?: string;
   image?: string;
+  scrollImage?: string;
   metric?: { value: string; label: string };
   workflows?: string[];
 };
@@ -22,6 +23,7 @@ export const work: Project[] = [
     caseSlug: 'sentio',
     live: 'https://sentiio.vercel.app',
     image: '/shots/sentio.webp',
+    scrollImage: '/shots/sentio-scroll.jpg',
   },
   {
     name: 'Agent Foundry',
@@ -32,6 +34,7 @@ export const work: Project[] = [
     live: 'https://youcisla-agents.vercel.app',
     code: 'https://github.com/youcisla/Agent-Foundry',
     image: '/shots/agents.webp',
+    scrollImage: '/shots/agent-foundry-scroll.jpg',
   },
   {
     name: 'Content automation',
@@ -48,6 +51,7 @@ export const work: Project[] = [
     live: 'https://meteo-fr-dt.vercel.app',
     code: 'https://github.com/youcisla/DataLakeHouse',
     image: '/shots/meteo.webp',
+    scrollImage: '/shots/meteo-scroll.jpg',
   },
   {
     name: 'TradeBot',

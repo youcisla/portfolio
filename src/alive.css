@@ -1,0 +1,40 @@
+/* Stronger, visible motion; all content is present before enhancement. */
+.particles { inset: -44px; width: calc(100% + 88px); height: calc(100% + 88px); }
+.particles[data-running="true"] { contain: paint; will-change: transform; }
+.project-frame-sequence { position: relative; }
+.project-card-view .project-frame .project-frame-alternate {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top; opacity: 0; pointer-events: none;
+}
+.frame-beacon { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: #668f42; vertical-align: 0; transform-origin: center; }
+.hero-name span { display: inline-block; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-motion="ready"] .particles { animation: particle-drift calc(var(--motion-count) * 6) ease-in-out infinite alternate; animation-play-state: paused; }
+  html[data-motion="ready"] .particles[data-running="true"] { animation-play-state: running; }
+  html[data-motion="ready"] [data-ambient] .frame-beacon { animation: beacon-breathe calc(var(--motion-count) * 2) ease-in-out infinite; animation-play-state: paused; }
+  html[data-motion="ready"] [data-ambient="active"] .frame-beacon { animation-play-state: running; }
+  html[data-motion="ready"] .hero[data-ambient] .hero-name span { animation: hero-beacon calc(var(--motion-count) * 3) ease-in-out infinite; animation-play-state: paused; }
+  html[data-motion="ready"] .hero[data-ambient="active"] .hero-name span { animation-play-state: running; }
+  @supports (animation-timeline: view()) {
+    html[data-motion="ready"] .project-frame-sequence,
+    html[data-motion="ready"] .project-frame-indicator::after { animation-range: entry 0% exit 100%; }
+    html[data-motion="ready"] .project-frame-alternate { animation: project-view-swap var(--motion-count) steps(1,end) both; animation-timeline: --project-scroll; animation-range: entry 0% exit 100%; }
+    html[data-motion="ready"] [data-motion-group="active"] { view-timeline-name: --content-scroll; view-timeline-axis: block; }
+    html[data-motion="ready"] .project-card[data-motion-group="active"] { view-timeline-name: --project-scroll, --content-scroll; view-timeline-axis: block, block; }
+    html[data-motion="ready"] [data-motion-group="active"] :is(.grid--stats > div, .project-kicker, .project-name, .project-body, .project-process, .project-card .chips, .project-card .actions, .card h3, .card p, .card div, #experience article h3, #experience article p, .timeline-item p, #skills .chips, #skills .stack-tools, .calendar, .footer .heading, .footer .caption, .footer a) {
+      animation: content-scroll var(--motion-slow) linear both;
+      animation-timeline: --content-scroll; animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes project-frames { from { transform: translateY(38px) scale(1.16); } to { transform: translateY(-22px) scale(1.04); } }
+@keyframes project-view-swap { 0%, 43% { opacity: 0; } 44%, 100% { opacity: 1; } }
+@keyframes section-arrive { from { transform: translateY(38px); } to { transform: none; } }
+@keyframes content-scroll { from { transform: translateY(24px); } to { transform: translateY(-16px); } }
+@keyframes beacon-breathe { 0%, 100% { transform: scale(.7); opacity: .55; } 50% { transform: scale(1.45); opacity: 1; } }
+@keyframes hero-beacon { 0%, 100% { transform: scale(.8); } 50% { transform: scale(1.25); } }
+@keyframes particle-drift { from { transform: translate3d(-28px,-14px,0); } to { transform: translate3d(28px,14px,0); } }
+@media (prefers-reduced-motion: reduce) {
+  .project-frame-alternate { animation: none !important; opacity: 0 !important; }
+  .frame-beacon, .hero-name span { animation: none !important; transform: none !important; }
+}

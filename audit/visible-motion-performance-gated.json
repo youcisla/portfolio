@@ -1,0 +1,75 @@
+{
+  "scope": "local 1440x900 Chromium 4x CPU throttle, separate 10-second page-wide rAF hero and scripted work-scroll windows",
+  "hero": {
+    "frames": 532,
+    "p95_ms": 33.30000000000018,
+    "max_ms": 99.90000000000055,
+    "over25": 41,
+    "long_tasks": [
+      {
+        "start": 3129.7999999821186,
+        "duration": 70
+      },
+      {
+        "start": 3381.399999976158,
+        "duration": 53
+      },
+      {
+        "start": 4346.399999976158,
+        "duration": 86
+      },
+      {
+        "start": 4729.399999976158,
+        "duration": 92
+      },
+      {
+        "start": 5029.5999999940395,
+        "duration": 74
+      },
+      {
+        "start": 5299.5,
+        "duration": 51
+      },
+      {
+        "start": 5524.0999999940395,
+        "duration": 88
+      },
+      {
+        "start": 5612.5999999940395,
+        "duration": 71
+      },
+      {
+        "start": 5721.699999988079,
+        "duration": 91
+      },
+      {
+        "start": 6012.5999999940395,
+        "duration": 72
+      },
+      {
+        "start": 6095.799999982119,
+        "duration": 59
+      },
+      {
+        "start": 6330.899999976158,
+        "duration": 110
+      }
+    ]
+  },
+  "scroll": {
+    "frames": 354,
+    "p95_ms": 83.29999999999927,
+    "max_ms": 350,
+    "over25": 103,
+    "long_tasks": [
+      {
+        "start": 21054.399999976158,
+        "duration": 57
+      },
+      {
+        "start": 23395.79999998212,
+        "duration": 65
+      }
+    ]
+  }
+}

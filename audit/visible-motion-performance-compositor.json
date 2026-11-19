@@ -1,0 +1,39 @@
+{
+  "scope": "fresh browser per target, sequential 6-second page-wide hero samples, 4x CPU throttle, compositor-only particle change",
+  "order": [
+    "old-live",
+    "new-local"
+  ],
+  "results": [
+    {
+      "name": "old-live",
+      "url": "https://youcef-chehboub.vercel.app/",
+      "frames": 359,
+      "p95_ms": 16.8,
+      "max_ms": 16.8,
+      "over25": 0,
+      "long_tasks": [
+        446,
+        209,
+        56,
+        50
+      ]
+    },
+    {
+      "name": "new-local",
+      "url": "http://127.0.0.1:4173/",
+      "frames": 359,
+      "p95_ms": 33.3,
+      "max_ms": 50,
+      "over25": 41,
+      "long_tasks": [
+        435,
+        93,
+        223,
+        85,
+        52,
+        67
+      ]
+    }
+  ]
+}

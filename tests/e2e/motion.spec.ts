@@ -107,15 +107,57 @@ test('project frames advance in discrete steps with scrolling', async ({ page })
       window.scrollTo(0, top + window.innerHeight * fraction);
     }, offset);
     await page.waitForTimeout(100);
-    return sequence.evaluate(node => ({ transform: getComputedStyle(node).transform, easing: getComputedStyle(node).animationTimingFunction, timeline: node.getAnimations()[0]?.timeline?.constructor.name }));
+    return sequence.evaluate(node => ({ transform: getComputedStyle(node).transform, easing: getComputedStyle(node).animationTimingFunction, timeline: node.getAnimations()[0]?.timeline?.constructor.name, alternateOpacity: getComputedStyle(node.querySelector('[data-frame-alternate]')!).opacity }));
   };
   const start = await sample(-0.9);
   const end = await sample(0.1);
   expect(start.timeline).toBe('ViewTimeline');
   expect(start.easing).toBe('steps(6)');
   expect(start.transform).not.toBe(end.transform);
-  await expect(cards.first().locator('img')).toBeVisible();
+  expect(start.alternateOpacity).toBe('0');
+  expect(end.alternateOpacity).toBe('1');
+  await expect(cards.first().locator('img.tilt-child')).toBeVisible();
   await expect(page.locator('.project-card').first().getByRole('heading', { name: 'Sentio' })).toBeVisible();
+});
+
+test('ambient accents pause when a card or the tab is hidden', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.project-card').first();
+  const beacon = card.locator('.frame-beacon');
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toHaveAttribute('data-ambient', 'active');
+  await expect(card).toHaveAttribute('data-motion-group', 'active');
+  if (await page.evaluate(() => CSS.supports('animation-timeline: view()'))) {
+    const heading = card.locator('.project-name');
+    await expect.poll(() => heading.evaluate(node => node.getAnimations()[0]?.timeline?.constructor.name)).toBe('ViewTimeline');
+  }
+  await expect.poll(() => beacon.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('running');
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(card).toHaveAttribute('data-ambient', 'paused');
+  await expect(card).toHaveAttribute('data-motion-group', 'paused');
+  expect(await beacon.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('paused');
+  await page.evaluate(() => {
+    Reflect.deleteProperty(document, 'hidden');
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(card).toHaveAttribute('data-ambient', 'active');
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await expect(card).toHaveAttribute('data-ambient', 'paused');
+});
+
+test('hero accent moves while visible', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('.hero');
+  const accent = hero.locator('.hero-name span');
+  await expect(hero).toHaveAttribute('data-ambient', 'active');
+  await expect.poll(() => accent.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('running');
+  const before = await accent.evaluate(node => getComputedStyle(node).transform);
+  await page.waitForTimeout(400);
+  const after = await accent.evaluate(node => getComputedStyle(node).transform);
+  expect(after).not.toBe(before);
 });
 
 test('button press gives immediate 150ms feedback', async ({ page }) => {
@@ -142,37 +184,38 @@ test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test('particle field stops drawing offscreen and does not grow on pointer presses', async ({ page }) => {
+test('particle field moves without growing and pauses when hidden', async ({ page }) => {
   await page.addInitScript(() => {
     const original = CanvasRenderingContext2D.prototype.arc;
-    const clear = CanvasRenderingContext2D.prototype.clearRect;
-    const counts = { arcs: 0, frames: 0 };
+    const counts = { arcs: 0 };
     (window as typeof window & { canvasCounts: typeof counts }).canvasCounts = counts;
     CanvasRenderingContext2D.prototype.arc = function (...args) { counts.arcs++; return original.apply(this, args); };
-    CanvasRenderingContext2D.prototype.clearRect = function (...args) { counts.frames++; return clear.apply(this, args); };
   });
   await page.goto('/');
   const canvas = page.locator('[data-motion="particle-field"]');
   await expect(canvas).toHaveCount(1);
   await expect(canvas).toHaveAttribute('aria-hidden', 'true');
   await expect(canvas).toHaveAttribute('data-running', 'true');
-  await page.waitForTimeout(100);
-  const before = await page.evaluate(() => ({ ...(window as any).canvasCounts }));
+  expect(await canvas.evaluate(node => getComputedStyle(node).animationName)).toBe('particle-drift');
+  const initialArcs = await page.evaluate(() => (window as any).canvasCounts.arcs);
+  expect(initialArcs).toBeGreaterThan(0);
+  expect(initialArcs).toBeLessThanOrEqual(240);
+  const before = await canvas.evaluate(node => getComputedStyle(node).transform);
   await page.locator('.hero').evaluate(node => {
     for (let index = 0; index < 200; index++) node.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse' }));
   });
-  await page.waitForTimeout(100);
-  const after = await page.evaluate(() => ({ ...(window as any).canvasCounts }));
-  expect(after.frames - before.frames).toBeGreaterThan(0);
-  expect((after.arcs - before.arcs) / (after.frames - before.frames)).toBeLessThanOrEqual(120);
+  await page.waitForTimeout(300);
+  expect(await canvas.evaluate(node => getComputedStyle(node).transform)).not.toBe(before);
+  expect(await page.evaluate(() => (window as any).canvasCounts.arcs)).toBe(initialArcs);
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, value: true });
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(canvas).toHaveAttribute('data-running', 'false');
-  const hidden = await page.evaluate(() => (window as any).canvasCounts.frames);
+  await expect.poll(() => canvas.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('paused');
+  const hidden = await canvas.evaluate(node => getComputedStyle(node).transform);
   await page.waitForTimeout(150);
-  expect(await page.evaluate(() => (window as any).canvasCounts.frames)).toBe(hidden);
+  expect(await canvas.evaluate(node => getComputedStyle(node).transform)).toBe(hidden);
   await page.evaluate(() => {
     Reflect.deleteProperty(document, 'hidden');
     document.dispatchEvent(new Event('visibilitychange'));
@@ -180,9 +223,7 @@ test('particle field stops drawing offscreen and does not grow on pointer presse
   await expect(canvas).toHaveAttribute('data-running', 'true');
   await page.locator('#skills').scrollIntoViewIfNeeded();
   await expect(canvas).toHaveAttribute('data-running', 'false');
-  const stopped = await page.evaluate(() => (window as any).canvasCounts.frames);
-  await page.waitForTimeout(150);
-  expect(await page.evaluate(() => (window as any).canvasCounts.frames)).toBe(stopped);
+  await expect.poll(() => canvas.evaluate(node => getComputedStyle(node).animationPlayState)).toBe('paused');
 });
 
 test('all three roles are immediately visible', async ({ page }) => {
@@ -284,6 +325,8 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   await expect(page.locator('h1').first()).toBeVisible();
   expect(await page.locator('.hero-name').evaluate(node => getComputedStyle(node).animationName)).toBe('none');
   expect(await page.locator('[data-frame-sequence]').first().evaluate(node => ({ animation: getComputedStyle(node).animationName, transform: getComputedStyle(node).transform }))).toEqual({ animation: 'none', transform: 'none' });
+  expect(await page.locator('[data-frame-alternate]').first().evaluate(node => getComputedStyle(node).opacity)).toBe('0');
+  expect(await page.locator('.frame-beacon').first().evaluate(node => getComputedStyle(node).animationName)).toBe('none');
   for (const process of ['agent', 'automation', 'pipeline']) {
     const stages = page.locator(`[data-process="${process}"] .process-step`);
     await expect(stages).toHaveCount(3);

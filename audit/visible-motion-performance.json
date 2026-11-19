@@ -1,0 +1,191 @@
+{
+  "scope": "local 1440x900 Chromium 4x CPU throttle, two separate 10-second page-wide rAF windows; scroll window uses scripted work-section scroll",
+  "hero": {
+    "frames": 406,
+    "p95_ms": 50,
+    "max_ms": 116.59999999999945,
+    "over25": 134,
+    "long_tasks": [
+      {
+        "start": 3230.2999999821186,
+        "duration": 82
+      },
+      {
+        "start": 3314.0999999940395,
+        "duration": 52
+      },
+      {
+        "start": 3457.699999988079,
+        "duration": 70
+      },
+      {
+        "start": 3566,
+        "duration": 58
+      },
+      {
+        "start": 3988.2999999821186,
+        "duration": 63
+      },
+      {
+        "start": 4087,
+        "duration": 59
+      },
+      {
+        "start": 4154.299999982119,
+        "duration": 64
+      },
+      {
+        "start": 4405.299999982119,
+        "duration": 90
+      },
+      {
+        "start": 4610.5,
+        "duration": 67
+      },
+      {
+        "start": 6419.0999999940395,
+        "duration": 58
+      },
+      {
+        "start": 6525.0999999940395,
+        "duration": 57
+      },
+      {
+        "start": 6689.9000000059605,
+        "duration": 52
+      },
+      {
+        "start": 7218.4000000059605,
+        "duration": 66
+      },
+      {
+        "start": 7954.5,
+        "duration": 118
+      },
+      {
+        "start": 8090.5999999940395,
+        "duration": 54
+      },
+      {
+        "start": 8145.199999988079,
+        "duration": 58
+      },
+      {
+        "start": 8294.699999988079,
+        "duration": 94
+      },
+      {
+        "start": 8440.09999999404,
+        "duration": 67
+      },
+      {
+        "start": 8507.40000000596,
+        "duration": 101
+      },
+      {
+        "start": 8902.90000000596,
+        "duration": 52
+      },
+      {
+        "start": 9389.90000000596,
+        "duration": 110
+      },
+      {
+        "start": 10355.59999999404,
+        "duration": 55
+      },
+      {
+        "start": 11003.5,
+        "duration": 66
+      },
+      {
+        "start": 12019.799999982119,
+        "duration": 94
+      }
+    ]
+  },
+  "scroll": {
+    "frames": 436,
+    "p95_ms": 50,
+    "max_ms": 99.89999999999782,
+    "over25": 113,
+    "long_tasks": [
+      {
+        "start": 15652.09999999404,
+        "duration": 50
+      },
+      {
+        "start": 17787.40000000596,
+        "duration": 54
+      },
+      {
+        "start": 18237.69999998808,
+        "duration": 55
+      },
+      {
+        "start": 18441.29999998212,
+        "duration": 61
+      },
+      {
+        "start": 19270.09999999404,
+        "duration": 75
+      },
+      {
+        "start": 19436.5,
+        "duration": 101
+      },
+      {
+        "start": 19668.59999999404,
+        "duration": 63
+      },
+      {
+        "start": 19818.59999999404,
+        "duration": 53
+      },
+      {
+        "start": 19967.19999998808,
+        "duration": 74
+      },
+      {
+        "start": 20434,
+        "duration": 78
+      },
+      {
+        "start": 20886.69999998808,
+        "duration": 71
+      },
+      {
+        "start": 21069.29999998212,
+        "duration": 69
+      },
+      {
+        "start": 21286.29999998212,
+        "duration": 83
+      },
+      {
+        "start": 21622.69999998808,
+        "duration": 55
+      },
+      {
+        "start": 21746.59999999404,
+        "duration": 77
+      },
+      {
+        "start": 22045.90000000596,
+        "duration": 67
+      },
+      {
+        "start": 22747.5,
+        "duration": 72
+      },
+      {
+        "start": 23018.79999998212,
+        "duration": 61
+      },
+      {
+        "start": 23137.79999998212,
+        "duration": 50
+      }
+    ]
+  }
+}

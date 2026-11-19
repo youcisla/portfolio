@@ -1,0 +1,24 @@
+{
+  "scope": "local 1440x900 Chromium 4x CPU throttle, separate 10-second page-wide rAF hero and scripted work-scroll windows",
+  "hero": {
+    "frames": 560,
+    "p95_ms": 33.30000000000018,
+    "max_ms": 83.29999999999927,
+    "over25": 38,
+    "long_tasks": [
+      77
+    ]
+  },
+  "scroll": {
+    "frames": 473,
+    "p95_ms": 33.400000000001455,
+    "max_ms": 83.29999999999927,
+    "over25": 113,
+    "long_tasks": [
+      60,
+      69,
+      50,
+      80
+    ]
+  }
+}

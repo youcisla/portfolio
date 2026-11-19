@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { track } from '@vercel/analytics';
-import { CountUp, useReveal } from './motion';
+import { CountUp, useAmbientMotion, useReveal } from './motion';
 import { ParticleField } from './ParticleField';
 import { TiltImage } from './TiltImage';
 import { ProjectProcess } from './ProjectProcess';
@@ -44,15 +44,16 @@ const topTools = stack.tools.slice(0, 24);
 
 function ProjectTile({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="project-card" data-reveal="pending" data-lift>
+    <article className="project-card" data-reveal="pending" data-lift data-ambient="paused">
       <div className="project-card-view">
         <div className="project-frame" data-project-frame>
-          <div className="project-frame-top" aria-hidden="true"><span>SELECTED WORK</span><span>{String(index + 1).padStart(2, '0')} / {String(work.length).padStart(2, '0')}</span></div>
+          <div className="project-frame-top" aria-hidden="true"><span><i className="frame-beacon" /> SELECTED WORK</span><span>{String(index + 1).padStart(2, '0')} / {String(work.length).padStart(2, '0')}</span></div>
           <div className="project-frame-window">
             <div className="project-frame-sequence" data-frame-sequence>
               {project.image ? <TiltImage src={project.image} alt={`${project.name} screenshot`} /> : (
                 <div className="project-frame-cover" aria-hidden="true"><span>{project.kicker}</span><strong>{project.name}</strong><i>↗</i></div>
               )}
+              {project.scrollImage ? <img className="project-frame-alternate" data-frame-alternate src={project.scrollImage} alt="" aria-hidden="true" loading="lazy" decoding="async" /> : null}
             </div>
           </div>
           <div className="project-frame-footer" aria-hidden="true"><span>{project.kicker}</span><span className="project-frame-indicator"><i /><i /><i /><i /><i /><i /></span></div>
@@ -107,6 +108,7 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
 
 export function App() {
   useReveal();
+  useAmbientMotion();
   return (
     <>
       <a className="skip-link" href="#main">
@@ -127,7 +129,7 @@ export function App() {
       </nav>
 
       <main id="main">
-        <section className="hero">
+        <section className="hero" data-ambient="paused">
           <ParticleField />
           <div className="hero-inner hero-intro" data-motion="hero-intro">
             <div className="hero-copy">
