@@ -1,0 +1,91 @@
+{
+  "collectExit": 0,
+  "assertExit": 0,
+  "aggregation": "LHCI default optimistic",
+  "runs": [
+    {
+      "route": "/",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/sentio/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/sentio/",
+      "performance": 0.99,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/sentio/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/agent-foundry/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/agent-foundry/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/agent-foundry/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/tradebot/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/tradebot/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    },
+    {
+      "route": "/work/tradebot/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 0.96,
+      "seo": 1
+    }
+  ]
+}

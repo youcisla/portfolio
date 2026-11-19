@@ -167,6 +167,23 @@ test('all three roles are immediately visible', async ({ page }) => {
   await expect(page.locator('.type-caret')).toHaveCount(0);
 });
 
+test('editorial motion keeps the hero, timeline and contribution data readable', async ({ page }) => {
+  await page.goto('/');
+  const title = page.locator('.hero-name');
+  await expect(title).toBeVisible();
+  expect(await title.evaluate(node => getComputedStyle(node).animationName)).toBe('editorial-arrive');
+  const enablement = page.locator('#enablement');
+  await enablement.scrollIntoViewIfNeeded();
+  await expect(enablement).toHaveAttribute('data-reveal', 'shown');
+  const timeline = enablement.locator('.timeline-item').first();
+  await expect(timeline).toBeVisible();
+  expect(await timeline.evaluate(node => getComputedStyle(node).animationName)).toBe('timeline-arrive');
+  const skills = page.locator('#skills');
+  await skills.scrollIntoViewIfNeeded();
+  await expect(skills).toHaveAttribute('data-reveal', 'shown');
+  expect(await skills.locator('.calendar-bar-fill').first().evaluate(node => getComputedStyle(node).animationName)).toBe('data-arrive');
+});
+
 test('product image tilts under the pointer', async ({ page }) => {
   await page.goto('/');
   test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'no hover pointer');
@@ -240,6 +257,7 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   );
   await expect(page.locator('[data-motion="count-up"]').first()).toHaveText('85.8%');
   await expect(page.locator('h1').first()).toBeVisible();
+  expect(await page.locator('.hero-name').evaluate(node => getComputedStyle(node).animationName)).toBe('none');
   for (const process of ['agent', 'automation', 'pipeline']) {
     const stages = page.locator(`[data-process="${process}"] .process-step`);
     await expect(stages).toHaveCount(3);

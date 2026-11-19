@@ -61,7 +61,7 @@ export function ParticleField() {
           context.moveTo(x + dpr, y);
           context.arc(x, y, dpr, 0, Math.PI * 2);
         }
-        context.fillStyle = 'rgba(180, 215, 255, ' + settings.opacity + ')';
+        context.fillStyle = 'rgba(201, 243, 106, ' + settings.opacity + ')';
         context.fill();
         frame = requestAnimationFrame(step);
       };

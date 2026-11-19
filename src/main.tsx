@@ -1,4 +1,5 @@
 import './apple.css';
+import './modern.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { Root } from './Root';

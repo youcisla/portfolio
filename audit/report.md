@@ -1,6 +1,6 @@
 # Portfolio motion verification
 
-Status: local implementation and verification. The deployed-build trace and CI run remain outstanding; local results are not a production certification. No animation dependency was added.
+Status: historical verification for commit `af8b1db`, before the subsequent visual redesign. These measurements do not certify the redesigned build. No animation dependency was added in that pass.
 
 ## Reference and current work
 
@@ -40,6 +40,6 @@ These are single local synthetic runs, not field INP or proof of 60 fps. The lat
 
 ## Delivery status
 
-- CI run URL: not available; no remote run was dispatched.
-- Deployed-build trace: not available; the measurements above use the local production preview.
+- CI passed for `af8b1db`: https://github.com/youcisla/portfolio/actions/runs/44401923490.
+- A later 4× trace of the deployed `af8b1db` build is in `artifacts/deployed-trace/`: 16.8 ms rAF p95, 100 ms maximum, 61 of 3,531 intervals over 25 ms, 48 ms scripted Event Timing INP and 0.00747 CLS. Seven renderer tasks exceeded 50 ms with mixed or unknown attribution. Renderer JS heap stayed approximately 3.26 MB across the separate 60-second window; canvas/GPU memory was not isolated. This single synthetic sample does not prove uninterrupted 60 fps or production field INP.
 - Final staged `git diff --stat`: 44 files changed, 17127 insertions(+), 299 deletions(-); includes compressed traces and screenshots. The complete per-file stat is recorded in the commit body.

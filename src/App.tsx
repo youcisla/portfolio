@@ -121,12 +121,11 @@ export function App() {
           <ParticleField />
           <div className="hero-inner hero-intro" data-motion="hero-intro">
             <div className="hero-copy">
-              <p className="hero-greeting">Hi there, I am</p>
-              <h1 className="hero-name">Youcef Chehboub</h1>
+              <p className="hero-greeting">Independent engineer <span aria-hidden="true">/</span> Fontainebleau, France</p>
+              <h1 className="hero-name">Youcef<br />Chehboub<span aria-hidden="true">.</span></h1>
               <p className="lead type-line">AI engineer, full-stack developer and automation engineer.</p>
               <p className="hero-lead">
-                I build agent products, web platforms and the data pipelines behind them. Measurement
-                first: a number earns trust, or it does not ship.
+                I build agent products, web platforms and the data pipelines behind them. From the first idea to the systems that make it work.
               </p>
               <div className="hero-actions">
                 <a className="btn btn--primary" href="#work">
@@ -142,6 +141,13 @@ export function App() {
                 <a className="social-dot" href={`mailto:${EMAIL}`} aria-label="Email" onClick={() => track('email_click')}>@</a>
               </div>
             </div>
+            <aside className="hero-index" aria-label="Areas of work">
+              <p className="hero-index-label">A practice in building</p>
+              <a href="#work"><span>AI products</span><span aria-hidden="true">↗</span></a>
+              <a href="#work"><span>Full-stack systems</span><span aria-hidden="true">↗</span></a>
+              <a href="#work"><span>Automation &amp; data</span><span aria-hidden="true">↗</span></a>
+              <p className="hero-index-note">Selected work below</p>
+            </aside>
           </div>
         </section>
 
@@ -162,8 +168,7 @@ export function App() {
 
         <section className="project-section" id="work" data-reveal="pending">
           <div className="section-inner">
-            <h2 className="section-title">My recent work</h2>
-            <p className="section-sub">Selected systems, each with its evidence.</p>
+            <div className="section-heading"><h2 className="section-title">Selected work<span aria-hidden="true">.</span></h2><p className="section-sub">Projects spanning agents, data pipelines and automation.</p></div>
             <div className="project-grid">
               {work.map((project, index) => (
                 <ProjectTile key={project.name} project={project} index={index} />
