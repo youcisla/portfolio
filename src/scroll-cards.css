@@ -2,29 +2,28 @@
 .project-card-view {
   height: 100%;
   padding: clamp(18px,2vw,28px);
-  border: 1px solid #d3ddcf;
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-frame);
   background: #fdfdf8;
-  box-shadow: 0 12px 32px rgba(22,35,21,.045);
   transition: border-color var(--motion-medium) var(--ease-out), background-color var(--motion-medium) var(--ease-out);
 }
 .project-card:first-child .project-card-view { grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); }
 .project-card:first-child .project-frame { grid-column: 1; grid-row: 1 / 9; margin: 0; }
 .project-card:first-child .project-kicker { padding-top: 10px; }
-.project-frame { min-width: 0; overflow: hidden; margin-bottom: 25px; border: 1px solid #cdd9c7; border-radius: 8px; background: #e5ebdd; }
-.project-frame-top, .project-frame-footer { display: flex; align-items: center; justify-content: space-between; min-height: 39px; gap: 12px; padding: 9px 13px; color: #536453; font-size: 10px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.project-frame-top { border-bottom: 1px solid #cdd9c7; }
-.project-frame-footer { min-height: 36px; border-top: 1px solid #cdd9c7; font-size: 10px; }
+.project-frame { min-width: 0; overflow: hidden; margin-bottom: 25px; border: 1px solid var(--line); border-radius: var(--r-frame); background: #e5ebdd; }
+.project-frame-top, .project-frame-footer { display: flex; align-items: center; justify-content: space-between; min-height: 39px; gap: 12px; padding: 9px 13px; color: var(--ink-3); font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; }
+.project-frame-top { border-bottom: 1px solid var(--line); }
+.project-frame-footer { min-height: 36px; border-top: 1px solid var(--line); font-size: 11px; }
 .project-frame-window { overflow: hidden; background: #18221a; aspect-ratio: 1.72; }
 .project-frame-sequence { width: 100%; height: 100%; transform-origin: center; }
 .project-card-view .project-frame .tilt, .project-card:first-child .project-frame .tilt { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; }
 .project-card-view .project-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .project-frame-cover { position: relative; display: flex; height: 100%; flex-direction: column; justify-content: flex-end; padding: clamp(24px,4vw,54px); color: #f5f9ee; }
-.project-frame-cover span { color: #bdd4b2; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.project-frame-cover span { color: var(--on-dark-3); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
 .project-frame-cover strong { margin-top: 14px; max-width: 12ch; font-size: clamp(29px,4vw,56px); line-height: .98; letter-spacing: -.055em; }
 .project-frame-cover i { position: absolute; top: 26px; right: 30px; color: #c9f36a; font-size: 26px; font-style: normal; }
 .project-frame-indicator { position: relative; display: grid; width: 63px; grid-template-columns: repeat(6,1fr); gap: 3px; }
-.project-frame-indicator i { display: block; height: 3px; border-radius: 2px; background: #a6bb97; }
+.project-frame-indicator i { display: block; height: 3px; border-radius: var(--r-control); background: #a6bb97; }
 .project-frame-indicator::after { position: absolute; inset: 0; content: ''; background: repeating-linear-gradient(to right,#507534 0 8px,transparent 8px 11px); transform-origin: left; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -34,11 +33,10 @@
     html[data-motion="ready"] :is(.section-title, #experience .display-lg, #enablement .display-lg, #skills .display-lg) { animation: section-arrive var(--motion-slow) linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
   }
 }
-@keyframes project-frames { from { transform: translateY(12px) scale(1.06); } to { transform: translateY(0) scale(1); } }
+/* project-frames and section-arrive are declared once, in alive.css, which loads last. */
 @keyframes project-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes section-arrive { from { transform: translateY(16px); } to { transform: none; } }
 @media (hover:hover) and (pointer:fine) {
-  .project-card:hover .project-card-view, .project-card:focus-within .project-card-view { border-color: #92af7b; background: #fff; }
+  .project-card:hover .project-card-view, .project-card:focus-within .project-card-view { border-color: #92af7b; }
   .project-card:hover .project-frame-cover i { transform: translate(4px,-4px); }
   .project-frame-cover i { transition: transform var(--motion-medium) var(--ease-out); }
   #experience article, .timeline-item { transition: border-color var(--motion-medium) var(--ease-out); }

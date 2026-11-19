@@ -156,8 +156,8 @@ export function App() {
             <aside className="hero-index" aria-label="Areas of work">
               <p className="hero-index-label">A practice in building</p>
               <a href="#work"><span>AI products</span><span aria-hidden="true">↗</span></a>
-              <a href="#work"><span>Full-stack systems</span><span aria-hidden="true">↗</span></a>
-              <a href="#work"><span>Automation &amp; data</span><span aria-hidden="true">↗</span></a>
+              <a href="#experience"><span>Full-stack systems</span><span aria-hidden="true">↗</span></a>
+              <a href="#skills"><span>Automation &amp; data</span><span aria-hidden="true">↗</span></a>
               <p className="hero-index-note">Selected work below</p>
             </aside>
           </div>
