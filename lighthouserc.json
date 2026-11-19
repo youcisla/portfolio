@@ -4,6 +4,8 @@
       "staticDistDir": "./dist",
       "url": [
         "http://localhost/",
+        "http://localhost/experience/",
+        "http://localhost/stack/",
         "http://localhost/work/sentio/",
         "http://localhost/work/agent-foundry/",
         "http://localhost/work/tradebot/"

@@ -1,10 +1,17 @@
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { App } from './App';
+import { App, type Tab } from './App';
 import { CasePage } from './CasePage';
 
+const TAB_ROUTES: Record<string, Tab> = {
+  '/': 'work',
+  '/experience/': 'experience',
+  '/stack/': 'stack',
+};
+
 export function Root({ path }: { path: string }) {
-  const match = path.match(/^\/work\/([^/]+)\/?$/);
+  const normal = path.endsWith('/') ? path : `${path}/`;
+  const match = normal.match(/^\/work\/([^/]+)\/$/);
   const content =
     match && match[1] ? (
       <>
@@ -16,7 +23,7 @@ export function Root({ path }: { path: string }) {
         </main>
       </>
     ) : (
-      <App />
+      <App tab={TAB_ROUTES[normal] ?? 'work'} />
     );
 
   return (

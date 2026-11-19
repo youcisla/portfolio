@@ -12,7 +12,7 @@ const contributions = read('contributions.json') as {
 };
 
 test('calendar renders every synced day for the selected year', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   const latest = contributions.years.filter(year => year.total > 0).at(-1)!;
   const expected = contributions.days.filter(day => Number(day.date.slice(0, 4)) === latest.year).length;
   await expect(page.locator('.calendar-grid rect')).toHaveCount(expected);
@@ -22,7 +22,7 @@ test('calendar renders every synced day for the selected year', async ({ page })
 });
 
 test('year selector switches the rendered year without scrolling', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   await page.getByRole('button', { name: '2020', exact: true }).first().click();
   await expect(page.locator('.calendar-total')).toContainText('2020');
   const cells = await page.locator('.calendar-grid rect').count();
@@ -30,7 +30,7 @@ test('year selector switches the rendered year without scrolling', async ({ page
 });
 
 test('yearly totals equal the stored total', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   const bars = page.locator('.calendar-bar-count');
   await expect(bars).toHaveCount(contributions.years.length);
   const rendered = await bars.allTextContents();
@@ -44,7 +44,7 @@ test('yearly totals equal the stored total', async ({ page }) => {
 });
 
 test('sync line links the latest sync run', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   const caption = page.locator('.calendar figcaption');
   await expect(caption).toContainText('Synced');
   const link = caption.locator('a');
@@ -57,7 +57,7 @@ const enablement = read('enablement.json') as {
 };
 
 test('enablement timeline renders only consented entries', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/experience/');
   const items = page.locator('.timeline-item');
   await expect(items).toHaveCount(enablement.entries.length);
   for (const entry of enablement.entries) {

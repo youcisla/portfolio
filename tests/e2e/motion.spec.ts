@@ -17,7 +17,7 @@ test('hero intro uses the measured 400ms entrance without hiding content', async
 });
 
 test('reveal shows sections once they are in view', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   const target = page.locator('#skills[data-reveal]');
   await target.scrollIntoViewIfNeeded();
   await expect(target).toHaveAttribute('data-reveal', 'shown');
@@ -144,7 +144,7 @@ test('ambient accents pause when a card or the tab is hidden', async ({ page }) 
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(card).toHaveAttribute('data-ambient', 'active');
-  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await page.locator('.footer').scrollIntoViewIfNeeded();
   await expect(card).toHaveAttribute('data-ambient', 'paused');
 });
 
@@ -176,7 +176,7 @@ test('button press gives immediate 150ms feedback', async ({ page }) => {
 });
 
 test('stack tools wrap in place without sideways scroll', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/stack/');
   const tools = page.locator('[data-motion="stack-wrap"]');
   await tools.scrollIntoViewIfNeeded();
   await expect(tools.locator('li')).toHaveCount(Math.min(24, stack.tools.length));
@@ -209,7 +209,7 @@ test('matrix rain paints while visible and stops when hidden or off-screen', asy
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await expect(canvas).toHaveAttribute('data-running', 'true');
-  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await page.locator('.footer').scrollIntoViewIfNeeded();
   await expect(canvas).toHaveAttribute('data-running', 'false');
 });
 
@@ -225,12 +225,14 @@ test('editorial motion keeps the hero, timeline and contribution data readable',
   const title = page.locator('.hero-name');
   await expect(title).toBeVisible();
   expect(await title.evaluate(node => getComputedStyle(node).animationName)).toBe('editorial-arrive');
+  await page.goto('/experience/');
   const enablement = page.locator('#enablement');
   await enablement.scrollIntoViewIfNeeded();
   await expect(enablement).toHaveAttribute('data-reveal', 'shown');
   const timeline = enablement.locator('.timeline-item').first();
   await expect(timeline).toBeVisible();
   expect(await timeline.evaluate(node => getComputedStyle(node).animationName)).toBe('timeline-arrive');
+  await page.goto('/stack/');
   const skills = page.locator('#skills');
   await skills.scrollIntoViewIfNeeded();
   await expect(skills).toHaveAttribute('data-reveal', 'shown');

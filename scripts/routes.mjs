@@ -1,1 +1,1 @@
-export const ROUTES = ['/', '/work/sentio/', '/work/agent-foundry/', '/work/tradebot/'];
+export const ROUTES = ['/', '/experience/', '/stack/', '/work/sentio/', '/work/agent-foundry/', '/work/tradebot/'];

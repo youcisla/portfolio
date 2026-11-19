@@ -67,6 +67,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .nav-links a:hover::after, .nav-links a:focus-visible::after { transform: scaleX(1); }
 .nav-cv { min-height: 38px; padding: 8px 15px; margin-left: 0; border: 1px solid #6f7d6d; border-radius: var(--r-control); }
 .nav-cv:hover { background: #c9f36a; color: #121713 !important; border-color: #c9f36a; }
+.nav-links a[aria-current="page"] { color: #ffffff; }
+.nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+/* Section pages: the tab you are on gets the same dark stage as the hero. */
+.page-head { background: #121713; color: var(--on-dark); padding: clamp(64px,7vw,104px) clamp(22px,5vw,80px) clamp(40px,5vw,64px); }
+.page-head-inner { max-width: 1440px; margin: 0 auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.page-title { color: var(--on-dark); font-size: clamp(48px,7vw,104px); line-height: .95; letter-spacing: -.055em; font-weight: 650; }
+.page-title span { color: var(--primary-dark); }
+.page-sub { max-width: 34ch; color: var(--on-dark-2); font-size: 14px; line-height: 1.5; }
+/* Only rendered when the system asks for reduced motion, so the rain is still reachable. */
+.motion-toggle { position: absolute; right: clamp(22px,5vw,80px); bottom: 24px; z-index: 2; padding: 7px 11px; border: 1px solid rgba(255,255,255,.28); border-radius: var(--r-control); background: rgba(18,23,19,.72); color: var(--on-dark-2); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+.motion-toggle:hover { border-color: #c9f36a; color: #c9f36a; }
 .hero { background: #121713; color: #f7f7f0; padding: clamp(65px, 8vw, 120px) clamp(22px, 5vw, 80px) clamp(72px, 8vw, 120px); }
 .hero-inner { max-width: 1440px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 320px); align-items: end; gap: 6vw; }
 .hero-copy { max-width: 940px; }

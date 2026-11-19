@@ -89,9 +89,9 @@ export function CasePage({ slug }: { slug: string }) {
           Youcef Chehboub
         </a>
         <div className="nav-links">
-          <a href="/#work">All work</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#skills">Skills</a>
+          <a href="/">All work</a>
+          <a href="/experience/">Experience</a>
+          <a href="/stack/">Stack</a>
           <a href={`mailto:${EMAIL}`}>Contact</a>
         </div>
       </nav>
@@ -100,7 +100,7 @@ export function CasePage({ slug }: { slug: string }) {
         <div className="wrap">
           <div className="case-header">
             <a href="/">← Back to the portfolio</a>
-            <a href="/#work">All work</a>
+            <a href="/">All work</a>
           </div>
           <div className="stack" style={{ alignItems: 'flex-start', textAlign: 'left' }}>
             <p className="caption muted">{kicker}</p>
