@@ -306,9 +306,8 @@ test('reduced motion disables animation and keeps content', async ({ page }) => 
   await page.goto('/');
   await expect(page.locator('html')).not.toHaveAttribute('data-motion', 'ready');
   await expect(page.locator('[data-motion="matrix-rain"]')).toHaveCount(1);
-  // The rain is the one moving layer that stays on: it carries its own pause control.
+  // The rain is the one moving layer that stays on regardless of the OS setting.
   await expect(page.locator('[data-motion="matrix-rain"]')).toHaveAttribute('data-running', 'true');
-  await expect(page.locator('.motion-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.hero .type-line')).toHaveText(
     'AI engineer, full-stack developer and automation engineer.',
   );

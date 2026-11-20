@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 const GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ0123456789ABCDEF<>/{}[]';
-const STORE_KEY = 'matrix-motion';
 
 type Variant = 'hero' | 'panel';
 
@@ -13,11 +12,6 @@ const SETTINGS: Record<Variant, { cell: number; fps: number; trail: string }> = 
 
 export function MatrixRain({ variant = 'hero' }: { variant?: Variant }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const [on, setOn] = useState(true);
-
-  useEffect(() => {
-    setOn(window.localStorage.getItem(STORE_KEY) !== 'off');
-  }, []);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -64,16 +58,12 @@ export function MatrixRain({ variant = 'hero' }: { variant?: Variant }) {
       speeds = Array.from({ length: columns }, () => 0.6 + Math.random() * 1.6);
       canvas.dataset.columns = String(columns);
       canvas.dataset.frames = '0';
-      if (!on) {
-        ctx.fillStyle = '#121713';
-        ctx.fillRect(0, 0, width, height);
-      }
     };
 
     let visible = false;
 
     const sync = () => {
-      const running = visible && !document.hidden && on;
+      const running = visible && !document.hidden;
       canvas.dataset.running = String(running);
       if (timer !== undefined) {
         window.clearInterval(timer);
@@ -115,28 +105,15 @@ export function MatrixRain({ variant = 'hero' }: { variant?: Variant }) {
       canvas.removeEventListener('pointerdown', onPointer);
       if (timer !== undefined) window.clearInterval(timer);
     };
-  }, [on, variant]);
-
-  const toggle = () => {
-    const next = !on;
-    setOn(next);
-    window.localStorage.setItem(STORE_KEY, next ? 'on' : 'off');
-  };
+  }, [variant]);
 
   return (
-    <>
-      <canvas
-        ref={ref}
-        className={variant === 'hero' ? 'matrix' : 'matrix matrix--panel'}
-        data-motion={variant === 'hero' ? 'matrix-rain' : 'matrix-rain-panel'}
-        aria-hidden="true"
-        data-running="false"
-      />
-      {variant === 'hero' ? (
-        <button type="button" className="motion-toggle" onClick={toggle} aria-pressed={on}>
-          {on ? 'Background motion: on' : 'Background motion: off'}
-        </button>
-      ) : null}
-    </>
+    <canvas
+      ref={ref}
+      className={variant === 'hero' ? 'matrix' : 'matrix matrix--panel'}
+      data-motion={variant === 'hero' ? 'matrix-rain' : 'matrix-rain-panel'}
+      aria-hidden="true"
+      data-running="false"
+    />
   );
 }
