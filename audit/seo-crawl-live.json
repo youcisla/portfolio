@@ -1,6 +1,6 @@
 {
   "target": "https://youcef-chehboub.vercel.app",
-  "captured_at": "2026-11-19T23:33:18.409Z",
+  "captured_at": "2026-11-20T00:25:46.705Z",
   "results": [
     {
       "route": "/",
@@ -12,7 +12,7 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 641,
+      "words": 642,
       "expectedTitle": "Youcef Chehboub — AI Engineer and Full-Stack Developer"
     },
     {
@@ -25,7 +25,7 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 326,
+      "words": 327,
       "expectedTitle": "Experience — Youcef Chehboub, AI and Platform Engineer"
     },
     {
@@ -38,8 +38,21 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 1147,
+      "words": 1148,
       "expectedTitle": "Stack — languages, tools and contribution history"
+    },
+    {
+      "route": "/notes/agent-evaluation/",
+      "status": "ok",
+      "title": "How to evaluate an AI agent before you let it act",
+      "descriptionLength": 163,
+      "canonical": "https://youcef-chehboub.vercel.app/notes/agent-evaluation/",
+      "ogUrl": "https://youcef-chehboub.vercel.app/notes/agent-evaluation/",
+      "jsonLd": true,
+      "h1Count": 1,
+      "robotsNoindex": false,
+      "words": 548,
+      "expectedTitle": "How to evaluate an AI agent before you let it act"
     },
     {
       "route": "/work/sentio/",
