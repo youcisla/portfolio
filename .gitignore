@@ -14,3 +14,10 @@ enablement-source.md
 dist-ssr/
 audit/lh-redesign/
 audit/lh-scroll-cards/
+_archive/
+_recon/
+profile/
+.claude-flow/
+.playwright-mcp/
+README.original.backup.md
+README_preview.html
