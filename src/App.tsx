@@ -270,6 +270,16 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
             <section className="tile tile--parchment" id="enablement" data-reveal="pending">
               <div className="wrap stack" style={{ gap: 24 }}>
                 <h2 className="display-lg">AI enablement</h2>
+                <p className="note-body">
+                  The interns and apprentices below are the formal part. The rest is day to day: answering
+                  AI questions from colleagues and team members across the teams I work with, usually the
+                  same ones until they stick. Which model to use for what, where an AI step saves an hour,
+                  and where it looks faster and costs more later.
+                </p>
+                <p className="note-body">
+                  I share what I know without holding it back, and without judgement about who is asking or
+                  what they build with it. Knowledge that stays with one person is a single point of failure.
+                </p>
                 <p className="caption muted">
                   First-hand mentoring record. Builds stayed private at the interns&rsquo; request; apprentice
                   evidence is a private commit log, so nothing here is externally verifiable.

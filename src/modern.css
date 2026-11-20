@@ -97,6 +97,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .note-list { margin: 0 0 20px; padding-left: 20px; color: var(--ink-2); }
 .note-list li { margin-bottom: 8px; line-height: 1.55; }
 .note-cta { margin-top: 36px; }
+/* Prose that sits in a normal section rather than the article column. */
+.note-body { max-width: 70ch; margin-bottom: 14px; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
 /* Links inside prose need a second cue besides colour (WCAG 1.4.1). */
 .note p a, .note-list a { text-decoration: underline; text-underline-offset: .18em; }
 /* Reading position. Without scroll timelines it stays at zero and is invisible. */
