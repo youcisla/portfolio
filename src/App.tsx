@@ -51,6 +51,17 @@ const period = (start: string, end?: string) => {
 const topLanguages = stack.languages.slice(0, 8);
 const topTools = stack.tools.slice(0, 24);
 
+const HARNESSES = [
+  'Claude Code',
+  'Codex',
+  'OpenCode',
+  'Z Code',
+  'MiniMax Code',
+  'DeepSeek harness',
+  'Hermes Agent',
+  'Unsloth',
+];
+
 function ProjectTile({ project, index }: { project: Project; index: number }) {
   return (
     <article className="project-card" data-reveal="pending" data-lift data-ambient="paused">
@@ -311,10 +322,20 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
                   Measured {stack.measured_at} from {stack.repositories} public repositories: language bytes
                   from the GitHub API, tools from repository manifests; the snapshot is src/data/stack.json.
                 </p>
-                <div className="chips">
-                  {topLanguages.map(language => (
-                    <span key={language.name} className="chip">
-                      {language.name} {(language.share * 100).toFixed(1)}%
+                <div className="chips chips--lang">
+                  {topLanguages.map((language, index) => (
+                    <span
+                      key={language.name}
+                      className="chip chip--lang"
+                      style={{ '--delay': `${index * 45}ms` } as CSSProperties}
+                    >
+                      <span className="chip-name">{language.name}</span>
+                      <span className="chip-pct">{(language.share * 100).toFixed(1)}%</span>
+                      <i
+                        className="chip-bar"
+                        style={{ '--share': `${(language.share * 100).toFixed(1)}%` } as CSSProperties}
+                        aria-hidden="true"
+                      />
                     </span>
                   ))}
                 </div>
@@ -325,8 +346,21 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
                     </li>
                   ))}
                 </ul>
+                <h3 className="stack-sub">Harnesses I have run</h3>
+                <div className="chips chips--harness">
+                  {HARNESSES.map((name, index) => (
+                    <span
+                      key={name}
+                      className="chip chip--harness"
+                      style={{ '--delay': `${index * 60}ms` } as CSSProperties}
+                    >
+                      {name}
+                    </span>
+                  ))}
+                </div>
                 <p className="caption">
-                  Also {stack.n8n.workflows} private n8n workflows (self-reported, not publicly reproducible).
+                  I try new models the week they land, and check Hugging Face most days for what the community
+                  ships next. Also {stack.n8n.workflows} private n8n workflows (self-reported, not publicly reproducible).
                 </p>
                 <ContributionCalendar />
               </div>
