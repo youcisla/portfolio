@@ -67,6 +67,20 @@ export const ROUTE_META = {
       'Languages and tools measured from public GitHub repositories, plus a contribution calendar that changes daily. No stack list typed by hand.',
     jsonLd: page('Stack', 'Technology measured from public repositories.', [['Home', '/'], ['Stack', '/stack/']]),
   },
+  '/notes/agent-evaluation/': {
+    title: 'How to evaluate an AI agent before you let it act',
+    description:
+      'Measure routing before answer quality, freeze a holdout before tuning, write the rubric before the judge reads anything, and make every quality gate run on commit.',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: 'How to evaluate an AI agent before you let it act',
+      description:
+        'An evaluation method for AI agents: routing accuracy on a frozen case set, a written rubric, and quality gates that execute.',
+      author: PERSON,
+      url: `${BASE}/notes/agent-evaluation/`,
+    },
+  },
   '/work/sentio/': {
     title: 'Sentio — multi-agent mediation, case study',
     description:

@@ -1,6 +1,14 @@
 import { test, expect } from '@playwright/test';
 
-const ROUTES = ['/', '/experience/', '/stack/', '/work/sentio/', '/work/agent-foundry/', '/work/tradebot/'];
+const ROUTES = [
+  '/',
+  '/experience/',
+  '/stack/',
+  '/notes/agent-evaluation/',
+  '/work/sentio/',
+  '/work/agent-foundry/',
+  '/work/tradebot/',
+];
 
 test('every route publishes its own title, description, canonical and og:url', async ({ page }) => {
   const titles = new Set<string>();

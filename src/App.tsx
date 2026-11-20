@@ -10,12 +10,13 @@ import enablement from './data/enablement.json';
 import { CV, CV_FR, EMAIL, GITHUB, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
 
-export type Tab = 'work' | 'experience' | 'stack';
+export type Tab = 'work' | 'experience' | 'stack' | 'notes';
 
 const TABS: Array<{ id: Tab; href: string; label: string }> = [
   { id: 'work', href: '/', label: 'Work' },
   { id: 'experience', href: '/experience/', label: 'Experience' },
   { id: 'stack', href: '/stack/', label: 'Stack' },
+  { id: 'notes', href: '/notes/agent-evaluation/', label: 'Notes' },
 ];
 
 const stats: Array<{ value: number; format: 'percent' | 'integer' | 'decimal'; suffix?: string; label: string }> = [
@@ -114,7 +115,7 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function Nav({ tab }: { tab: Tab }) {
+export function Nav({ tab }: { tab: Tab }) {
   return (
     <nav className="global-nav" aria-label="Primary">
       <a className="brand" href="/">
@@ -324,29 +325,35 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
         ) : null}
       </main>
 
-      <footer className="footer">
-        <MatrixRain variant="panel" />
-        <div className="wrap">
-          <p className="heading">Youcef Chehboub</p>
-          <p className="caption">AI engineer, full-stack developer and automation engineer. Fontainebleau, France.</p>
-          <div>
-            <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>{EMAIL}</a>
-            <br />
-            <a href={GITHUB} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'github' })}>
-              github.com/youcisla
-            </a>
-            <br />
-            <a href={LINKEDIN} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'linkedin' })}>
-              linkedin.com/in/youcisla
-            </a>
-            <br />
-            <a href={CV} onClick={() => track('cv_download', { language: 'en' })}>Download CV (EN)</a>
-            <br />
-            <a href={CV_FR} onClick={() => track('cv_download', { language: 'fr' })}>Télécharger le CV (FR)</a>
-          </div>
-          <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
-        </div>
-      </footer>
+      <Footer />
     </>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <MatrixRain variant="panel" />
+      <div className="wrap">
+        <p className="heading">Youcef Chehboub</p>
+        <p className="caption">AI engineer, full-stack developer and automation engineer. Fontainebleau, France.</p>
+        <div>
+          <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>{EMAIL}</a>
+          <br />
+          <a href={GITHUB} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'github' })}>
+            github.com/youcisla
+          </a>
+          <br />
+          <a href={LINKEDIN} target="_blank" rel="noreferrer" onClick={() => track('social_click', { network: 'linkedin' })}>
+            linkedin.com/in/youcisla
+          </a>
+          <br />
+          <a href={CV} onClick={() => track('cv_download', { language: 'en' })}>Download CV (EN)</a>
+          <br />
+          <a href={CV_FR} onClick={() => track('cv_download', { language: 'fr' })}>Télécharger le CV (FR)</a>
+        </div>
+        <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
+      </div>
+    </footer>
   );
 }
