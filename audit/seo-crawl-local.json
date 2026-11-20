@@ -1,6 +1,6 @@
 {
   "target": "dist",
-  "captured_at": "2026-11-19T23:58:05.140Z",
+  "captured_at": "2026-11-20T16:34:02.851Z",
   "results": [
     {
       "route": "/",
@@ -12,7 +12,7 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 642,
+      "words": 639,
       "expectedTitle": "Youcef Chehboub — AI Engineer and Full-Stack Developer"
     },
     {
@@ -25,7 +25,7 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 327,
+      "words": 419,
       "expectedTitle": "Experience — Youcef Chehboub, AI and Platform Engineer"
     },
     {
@@ -38,7 +38,7 @@
       "jsonLd": true,
       "h1Count": 1,
       "robotsNoindex": false,
-      "words": 1148,
+      "words": 1185,
       "expectedTitle": "Stack — languages, tools and contribution history"
     },
     {
