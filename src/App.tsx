@@ -5,6 +5,7 @@ import { MatrixRain } from './MatrixRain';
 import { TiltImage } from './TiltImage';
 import { ProjectProcess } from './ProjectProcess';
 import { ContributionCalendar } from './ContributionCalendar';
+import { Moment } from './Moment';
 import stack from './data/stack.json';
 import enablement from './data/enablement.json';
 import { CV, CV_FR, EMAIL, GITHUB, LINKEDIN, m } from './data/site';
@@ -219,6 +220,8 @@ export function App({ tab = 'work' }: { tab?: Tab }) {
                 ))}
               </div>
             </section>
+
+            <Moment />
 
             <section className="project-section" id="work" data-reveal="pending">
               <div className="section-inner">

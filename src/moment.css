@@ -1,0 +1,210 @@
+/* One cinematic scroll moment.
+   Base styles are the RESOLVED state: with no animation and no scroll timeline the
+   section renders exactly what a visitor at 100% sees. Every animated keyframe runs
+   backwards from here, so an unsupported engine degrades to a finished composition
+   rather than a broken intermediate. */
+
+[data-moment] {
+  position: relative;
+  /* clip, not hidden: `overflow: hidden` on an ancestor makes it a scroll container and
+     silently breaks the sticky pin inside it. clip has no such effect. */
+  overflow: clip;
+  background: var(--tile-1);
+  color: var(--canvas);
+  --moment-range-end: 70%;
+}
+
+.moment-layer {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(72px, 14vh, 150px);
+  padding: 8vh 24px;
+  overflow: clip;
+}
+
+.moment-line {
+  max-width: 22ch;
+  margin: 0;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: clamp(24px, 4vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--canvas);
+}
+
+/* The fragments live in the middle band so they never sit on the sentence. */
+.moment-columns {
+  position: absolute;
+  inset: 30% 0 30% 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 32px;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.moment-foot {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  width: min(680px, 100%);
+}
+
+.moment-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.moment-frag {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "PT Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--body-muted);
+  opacity: 0;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+}
+
+.moment-rule {
+  width: min(680px, 100%);
+  height: 1px;
+  background: var(--hairline);
+  transform-origin: center;
+}
+
+.moment-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  width: min(680px, 100%);
+  margin: 0;
+  font-family: "PT Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--body-muted);
+}
+
+.moment-labels span {
+  text-align: center;
+}
+
+/* The pin and the timeline are one feature: gating only the animation would leave
+   3.6 screens of sticky section with nothing moving in it. */
+@supports (animation-timeline: view()) {
+  [data-moment] {
+    height: 360vh;
+    view-timeline-name: --moment;
+  }
+
+  [data-moment] .moment-layer {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  /* Timing is linear on purpose. Under a scroll timeline the keyframe percentages are
+     already the beat structure; an ease curve across the whole 70% range would stretch
+     Gather and compress Resolve, which is the opposite of the beat weighting. */
+  .moment-frag,
+  .moment-line,
+  .moment-rule,
+  .moment-labels span {
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: --moment;
+    animation-range: contain 0% contain var(--moment-range-end);
+  }
+
+  .moment-frag {
+    animation-name: moment-gather;
+  }
+
+  .moment-line {
+    animation-name: moment-line-in;
+  }
+
+  .moment-rule {
+    animation-name: moment-rule-in;
+  }
+
+  .moment-labels span {
+    animation-name: moment-label-in;
+  }
+}
+
+@keyframes moment-gather {
+  0% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+  30% { opacity: 1; transform: none; }
+  65% { opacity: 1; transform: none; }
+  85%, 100% { opacity: 0; transform: translateY(-8px); }
+}
+
+/* Opacity floors are set by contrast, not taste. The sentence is large text (≥24px), so
+   3:1 is the floor; below ~0.45 it fails. The labels are small text at 4.5:1, which puts
+   their floor at ~0.7. Dimming further would be a WCAG violation in a keyframe state. */
+@keyframes moment-line-in {
+  0% { opacity: 0.45; transform: scale(0.94); }
+  65% { opacity: 0.62; transform: scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes moment-rule-in {
+  0%, 65% { opacity: 0; transform: scaleX(0); }
+  85%, 100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes moment-label-in {
+  0%, 60% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* Coarse pointer and reduced motion get the finished composition at natural height.
+   `animation: none` is required: the timeline still exists inside this query, and left
+   running it would hold the layer at whatever progress a collapsed range produces. */
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  [data-moment] { height: auto; }
+  [data-moment] .moment-layer {
+    position: static;
+    height: auto;
+  }
+  .moment-frag,
+  .moment-line,
+  .moment-rule,
+  .moment-labels span {
+    animation: none;
+  }
+  /* Fragments are the "before" state and have no meaning in the resolved frame. */
+  .moment-frag {
+    display: none;
+  }
+}
+
+/* Narrow viewports keep three columns: stacking 24 fragments into one would overflow a
+   pinned layer. Smaller type and a taller band instead. */
+@media (max-width: 640px) {
+  .moment-columns {
+    inset: 24% 0 24% 0;
+    gap: 12px;
+    padding: 0 12px;
+  }
+  .moment-frag {
+    font-size: 10px;
+  }
+  .moment-labels {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    gap: 12px;
+  }
+}

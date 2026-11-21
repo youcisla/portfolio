@@ -1,6 +1,6 @@
 # One cinematic scroll moment — four artifacts
 
-Status: proposal, nothing implemented. Specification only — no source file has changed.
+Status: **implemented** 2026-11-21. The typographic moment ships in `src/Moment.tsx` + `src/moment.css`; no film, no new dependency. Results in §5.4; deviations from this spec in §5.3.
 Scope: homepage (`/`) only. Route `/` currently: hero, key numbers, selected work, more work, roles, AI enablement, stack, footer.
 
 ---
@@ -346,19 +346,53 @@ I am not recommending Lenis even under option C: on a site with no horizontal sc
 
 ### 5.2 Files that change (option A)
 
-| File | Change |
-|---|---|
-| `src/Moment.tsx` (new) | The composition. Fragments rendered as real `<span>` text, three columns, `data-moment` root. No media. |
-| `src/moment.css` (new) | Layout, the scroll timeline, the three keyframe beats, the `pointer: coarse` and `reduce` blocks. Uses only existing tokens. |
-| `src/motion.tsx` | **Unchanged.** Both downgrades — unsupported timeline and reduced motion — are pure CSS (`@supports` and the media query in §4). No JS hook, no `data-moment-mode` attribute, nothing to wire. `motionAllowed()` stays untouched. |
-| `src/App.tsx` | Insert `<Moment />` between the hero and key numbers. **Only if you accept that the hero and the moment now compete for the same first screen** — the alternative is to mount it after the key-numbers tile, which I prefer. |
-| `tests/e2e/motion.spec.ts` | Extend the reduced-motion test with the three assertions in §3.2. |
-| `tests/e2e/moment.spec.ts` (new) | §6.4. |
-| `lighthouserc.json` | §6.1. |
+| File | Change | Status |
+|---|---|---|
+| `src/Moment.tsx` (new) | The composition: 24 fragments across three columns, sourced from `claims.json` and `stack.json`. No media. | **built** |
+| `src/moment.css` (new) | Layout, the gated scroll timeline, four keyframe tracks, the `pointer: coarse` / `reduce` downgrade. | **built** |
+| `src/motion.tsx` | **Unchanged.** Both downgrades are pure CSS. | untouched |
+| `src/App.tsx` | `<Moment />` mounted **after the key-numbers tile**, not between hero and numbers. | **built** |
+| `tests/e2e/moment.spec.ts` (new) | §6.4, adapted to run inside the repo's existing `desktop` / `mobile` Playwright projects. | **built** |
+| `tests/e2e/motion.spec.ts` | **Unchanged.** The reduce assertions live in `moment.spec.ts` instead — the existing file's reduce test is about the hero, and splitting them keeps each test's failure message honest. | not needed |
+| `lighthouserc.json` | §6.1, plus `aggregationMethod: "median"`. | **built** |
 
 No new dependency. No change to `package.json`.
 
-### 5.3 If you do ship the film instead
+### 5.3 What the implementation changed about this spec
+
+Recorded because the spec said otherwise:
+
+- **24 fragments, not 36.** Eight per column — 12 made each column too dense to read at 1440 px and pushed the mobile layout into overflow.
+- **The 100 % sentence is not the hero sentence.** "The same move every time: raw input, a system, something you can operate." Repeating the hero verbatim was the Content-score problem §7 flagged.
+- **`overflow: clip`, not `overflow: hidden`, on the section.** Hidden makes the section a scroll container and silently kills the sticky pin — the first build rendered an empty screen at 50 % scroll. This is the single non-obvious constraint in the whole component.
+- **Opacity floors are contrast floors.** The first keyframes dimmed the sentence to 0.12 and the labels to 0.3; axe failed both. Large text needs 3:1 (≈0.45 opacity here) and small text 4.5:1 (≈0.7). The dimmest keyframe state is now the dimmest legal state, and the comment in `moment.css` says so.
+- **Timing is `linear`.** Under a scroll timeline the keyframe percentages already encode the beat structure; an ease curve across the whole range would stretch Gather and compress Resolve.
+
+### 5.4 Verification results, 2026-11-21
+
+| Gate | Command | Result |
+|---|---|---|
+| Types | `npm run typecheck` | exit 0 |
+| Build + prerender | `npm run build` | exit 0, `/` prerendered at 20 623 chars |
+| Moment e2e | `npx playwright test tests/e2e/moment.spec.ts` | 4 passed (desktop + mobile × pinned/reduced) |
+| Full suite | `npx playwright test` | 85 passed; one **pre-existing flake** (`route transition uses the measured duration and easing`) that passes in isolation and on re-run |
+| Accessibility | axe inside the smoke suite | 0 violations on all 7 routes × 2 projects |
+| Lighthouse | `npx lhci autorun` | exit 0, median aggregation, 5 runs |
+
+Lighthouse medians after the change:
+
+| Route | Perf | LCP | CLS | TBT | Bytes |
+|---|---|---|---|---|---|
+| `/` | **100** | 0.92 s | 0.015 | 50 ms | **496 KiB** |
+| `/experience/` | 100 | 0.83 s | 0.002 | 65 ms | 170 KiB |
+| `/stack/` | 98 | 0.79 s | 0.058 | 161 ms | 174 KiB |
+| `/work/*` | 100 | 0.76–0.86 s | ≤ 0.016 | 23–49 ms | 170 KiB |
+
+Against the pre-change baseline (`/`: perf 100, LCP 0.8 s, CLS 0.015, TBT 80 ms, 494 KiB): **+2 KiB and no measurable regression.** TBT moved within noise in both directions.
+
+**One gate change was forced by measurement, not preference.** With the default `aggregationMethod: "optimistic"`, a 3-run set of 38 / 311 / 550 ms passed as if it were 38. Switching to `median` then failed on a loaded machine at 311 ms. A 7-run probe on the same build gave 14 / 69 / 83 / 88 / 125 / 151 / 237 — median 88, in line with the 80 ms baseline. So the number was contention, and the fix is 5 runs with median aggregation: enough samples that the gate tracks the page rather than the machine's other processes.
+
+### 5.5 If you do ship the film instead
 
 Keep it behind the same DOM floor from §3.3: real text composition, frames overlaid. Encode with §6.2, load via a `IntersectionObserver`-gated progressive preloader in `src/motion.tsx`, cap concurrency at 6, abort the load entirely if `navigator.connection.saveData` or `effectiveType` is `2g`/`slow-2g`.
 
