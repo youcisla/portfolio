@@ -2,58 +2,58 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 42772339,
-      "share": 0.3735
+      "bytes": 42821547,
+      "share": 0.3716
     },
     {
       "name": "HTML",
-      "bytes": 19284853,
-      "share": 0.1684
+      "bytes": 19781124,
+      "share": 0.1717
     },
     {
       "name": "Python",
-      "bytes": 19089017,
-      "share": 0.1667
+      "bytes": 19117342,
+      "share": 0.1659
     },
     {
       "name": "Jupyter Notebook",
       "bytes": 9367574,
-      "share": 0.0818
+      "share": 0.0813
     },
     {
       "name": "JavaScript",
-      "bytes": 7662160,
-      "share": 0.0669
+      "bytes": 7747480,
+      "share": 0.0672
     },
     {
       "name": "PHP",
       "bytes": 5771648,
-      "share": 0.0504
+      "share": 0.0501
     },
     {
       "name": "Twig",
       "bytes": 3570870,
-      "share": 0.0312
+      "share": 0.031
     },
     {
       "name": "CSS",
-      "bytes": 3086963,
-      "share": 0.027
+      "bytes": 3133675,
+      "share": 0.0272
     },
     {
       "name": "Rust",
       "bytes": 1371724,
-      "share": 0.012
+      "share": 0.0119
     },
     {
       "name": "Shell",
       "bytes": 1122428,
-      "share": 0.0098
+      "share": 0.0097
     },
     {
       "name": "PLpgSQL",
       "bytes": 603896,
-      "share": 0.0053
+      "share": 0.0052
     },
     {
       "name": "SCSS",
@@ -377,52 +377,52 @@
     },
     {
       "year": 2026,
-      "bytes": 106715471,
+      "bytes": 107421307,
       "languages": [
         {
           "name": "TypeScript",
-          "bytes": 41509529,
-          "share": 0.389
+          "bytes": 41558737,
+          "share": 0.3869
         },
         {
           "name": "HTML",
-          "bytes": 18222592,
-          "share": 0.1708
+          "bytes": 18718863,
+          "share": 0.1743
         },
         {
           "name": "Python",
-          "bytes": 17754310,
-          "share": 0.1664
+          "bytes": 17782635,
+          "share": 0.1655
         },
         {
           "name": "Jupyter Notebook",
           "bytes": 8424462,
-          "share": 0.0789
+          "share": 0.0784
         },
         {
           "name": "JavaScript",
-          "bytes": 5948863,
-          "share": 0.0557
+          "bytes": 6034183,
+          "share": 0.0562
         },
         {
           "name": "PHP",
           "bytes": 5047141,
-          "share": 0.0473
+          "share": 0.047
         },
         {
           "name": "Twig",
           "bytes": 3523072,
-          "share": 0.033
+          "share": 0.0328
         },
         {
           "name": "CSS",
-          "bytes": 2686859,
-          "share": 0.0252
+          "bytes": 2733571,
+          "share": 0.0254
         },
         {
           "name": "Rust",
           "bytes": 1371724,
-          "share": 0.0129
+          "share": 0.0128
         },
         {
           "name": "Shell",
@@ -457,7 +457,7 @@
         {
           "name": "Java",
           "bytes": 37424,
-          "share": 0.0004
+          "share": 0.0003
         },
         {
           "name": "Go",
@@ -508,7 +508,7 @@
       "method": "repository language bytes at snapshot, attributed to repository creation year (approximation)"
     }
   ],
-  "languageTotal": 114518491,
+  "languageTotal": 115224327,
   "tools": [
     {
       "name": "GitHub Actions",
@@ -1048,7 +1048,7 @@
     },
     {
       "name": "portfolio",
-      "language": "TypeScript",
+      "language": "HTML",
       "created_at": "2026-11-17"
     },
     {
@@ -1317,8 +1317,8 @@
     "https://api.github.com/repos/{repo}/languages",
     "repository manifests"
   ],
-  "measured_at": "2026-11-18",
-  "synced_at": "2026-11-18T13:25:05.087Z",
+  "measured_at": "2026-11-21",
+  "synced_at": "2026-11-21T22:56:34.811Z",
   "sync_run_url": null,
   "status": "verified"
 }
