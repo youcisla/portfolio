@@ -99,6 +99,14 @@ export function CasePage({ slug, locale = 'en' }: { slug: string; locale?: Local
           <a href={ln(locale, '/experience/')}>{copy[locale].nav.experience}</a>
           <a href={ln(locale, '/stack/')}>{copy[locale].nav.stack}</a>
           <a href={`mailto:${EMAIL}`}>{copy[locale].nav.contact}</a>
+          <a
+            className="nav-lang"
+            href={ln(locale === 'fr' ? 'en' : 'fr', `/work/${slug}/`)}
+            hrefLang={locale === 'fr' ? 'en' : 'fr'}
+            aria-label={copy[locale].nav.languageLabel}
+          >
+            {copy[locale].nav.language}
+          </a>
         </div>
       </nav>
 
