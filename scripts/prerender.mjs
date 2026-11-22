@@ -23,6 +23,8 @@ function applyHead(page, route, meta) {
     .replace(/<meta\s+property="og:url"[\s\S]*?\/>/, metaTag('property', 'og:url', url))
     .replace(/<meta\s+name="twitter:title"[\s\S]*?\/>/, metaTag('name', 'twitter:title', meta.title))
     .replace(/<meta\s+name="twitter:description"[\s\S]*?\/>/, metaTag('name', 'twitter:description', meta.description))
+    .replace(/<meta\s+property="og:image"[\s\S]*?\/>/, metaTag('property', 'og:image', `${BASE}/og.png`))
+    .replace(/<meta\s+name="twitter:image"[\s\S]*?\/>/, metaTag('name', 'twitter:image', `${BASE}/og.png`))
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`)
     .replace(
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
@@ -46,7 +48,10 @@ for (const route of routes) {
 }
 
 const urls = routes
-  .map(route => `  <url><loc>${BASE}${route}</loc></url>`)
+  .map(route => {
+    const { updated } = ROUTE_META[route];
+    return `  <url><loc>${BASE}${route}</loc>${updated ? `<lastmod>${updated}</lastmod>` : ''}</url>`;
+  })
   .join('\n');
 writeFileSync(
   'dist/sitemap.xml',

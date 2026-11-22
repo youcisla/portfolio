@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { ROUTES } from './routes.mjs';
 
-const HOST = 'youcef-chehboub.vercel.app';
-const BASE = `https://${HOST}`;
+const BASE = (process.env.SITE_URL ?? 'https://youcef-chehboub.vercel.app').replace(/\/+$/, '');
+const HOST = new URL(BASE).host;
 const key = readFileSync('scripts/indexnow.key', 'utf8').trim();
 
 const response = await fetch('https://api.indexnow.org/indexnow', {
