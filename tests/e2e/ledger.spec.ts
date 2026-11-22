@@ -56,9 +56,9 @@ test('every rendered number comes from the claims ledger', async ({ page }) => {
     const text = await page.locator('main').evaluate(element => {
       const clone = element.cloneNode(true) as HTMLElement;
       clone.querySelectorAll('.chips, svg, .calendar').forEach(node => node.remove());
-      clone.querySelectorAll('[data-motion="count-up"]').forEach(node => {
-        if (node.previousElementSibling?.classList.contains('sr-only')) node.previousElementSibling.remove();
-      });
+      // The animated span holds a value mid-flight; the sr-only sibling always holds the
+      // final one, so keep that and drop the animation.
+      clone.querySelectorAll('[data-motion="count-up"]').forEach(node => node.remove());
       return clone.innerText;
     });
     // Licence names such as "Apache-2.0" are identifiers, not measurements.
@@ -69,9 +69,14 @@ test('every rendered number comes from the claims ledger', async ({ page }) => {
         // "1" and "074". Rejoin so the whole figure is still checked against the ledger.
         .replace(/(\d)[\s  ](?=\d{3}(?!\d))/g, '$1')
         .match(/\d[\d,.]*/g) ?? [];
-    const strays = tokens.filter(
-      token => !isYearOrSmallCount(token) && !ledger.has(token.replace(/[.,]+$/, '')),
-    );
+    // French writes decimals with a comma, so 85,8 means 85.8. A single comma with a
+    // one- or two-digit tail is a decimal; three digits after a comma is a thousands
+    // group ("1,074") and keeps its separator.
+    const normalise = (token: string) => {
+      const trimmed = token.replace(/[.,]+$/, '');
+      return /^\d+,\d{1,2}$/.test(trimmed) ? trimmed.replace(',', '.') : trimmed;
+    };
+    const strays = tokens.filter(token => !isYearOrSmallCount(token) && !ledger.has(normalise(token)));
     expect(strays, `${route} numbers missing from claims.json: ${strays.join(', ')}`).toEqual([]);
   }
 });

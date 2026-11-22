@@ -89,13 +89,18 @@ export function useProcessReveal() {
 
 type Format = 'percent' | 'integer' | 'decimal';
 
-const render = (value: number, format: Format) => {
-  if (format === 'percent') return `${(value * 100).toFixed(1)}%`;
-  if (format === 'decimal') return value.toFixed(1);
-  return Math.round(value).toLocaleString('en-US');
+const render = (value: number, format: Format, locale: 'en' | 'fr' = 'en') => {
+  const tag = locale === 'fr' ? 'fr-FR' : 'en-US';
+  if (format === 'percent') {
+    return `${(value * 100).toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${locale === 'fr' ? ' %' : '%'}`;
+  }
+  if (format === 'decimal') {
+    return value.toLocaleString(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  }
+  return Math.round(value).toLocaleString(tag);
 };
 
-export function CountUp({ value, format }: { value: number; format: Format }) {
+export function CountUp({ value, format, locale = 'en' }: { value: number; format: Format; locale?: 'en' | 'fr' }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -110,7 +115,7 @@ export function CountUp({ value, format }: { value: number; format: Format }) {
         const step = (now: number) => {
           const progress = Math.min(1, (now - start) / 700);
           const eased = 1 - (1 - progress) ** 3;
-          node.textContent = progress === 1 ? render(value, format) : render(value * eased, format);
+          node.textContent = progress === 1 ? render(value, format, locale) : render(value * eased, format, locale);
           if (progress < 1) frame = requestAnimationFrame(step);
         };
         frame = requestAnimationFrame(step);
@@ -126,8 +131,8 @@ export function CountUp({ value, format }: { value: number; format: Format }) {
 
   return (
     <span>
-      <span className="sr-only">{render(value, format)}</span>
-      <span ref={ref} data-motion="count-up" aria-hidden="true">{render(value, format)}</span>
+      <span className="sr-only">{render(value, format, locale)}</span>
+      <span ref={ref} data-motion="count-up" aria-hidden="true">{render(value, format, locale)}</span>
     </span>
   );
 }

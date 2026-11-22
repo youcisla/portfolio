@@ -7,6 +7,17 @@ export const isLocale = (value: string): value is Locale => value === 'en' || va
 /** Prefix an app path with the locale segment. English is the default, unprefixed tree. */
 export const ln = (locale: Locale, path: string) => (locale === 'fr' ? `/fr${path}` : path);
 
+/** Numbers follow the locale: French uses comma decimals, narrow spaces for groups
+ *  and a space before the percent sign. */
+export const num = (locale: Locale, value: number, digits = 0) =>
+  value.toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-US', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+
+export const pctL = (locale: Locale, value: number, digits = 1) =>
+  `${num(locale, value * 100, digits)}${locale === 'fr' ? ' %' : '%'}`;
+
 const month = (locale: Locale, iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleString(locale === 'fr' ? 'fr-FR' : 'en-GB', {
     month: 'short',
@@ -58,6 +69,7 @@ const en = {
     readCode: 'Read the code',
     selectedWorkTag: 'SELECTED WORK',
     screenshot: 'screenshot',
+    gbSuffix: ' GB',
   },
   experience: {
     title: 'Experience',
@@ -149,11 +161,12 @@ const fr: typeof en = {
     indexNote: 'Projets ci-dessous',
     numbersLabel: 'Chiffres clés',
     stats: [
-      `Routage des compétences d'Agent Foundry : la bonne compétence classée première sur ${m.af_routing_cases.value} cas`,
-      `compétences Agent Foundry, adossées à ${m.af_gates.value} garde-fous de vérification`,
+      `Routage des compétences d'Agent Foundry : la bonne compétence classée première sur ${num('fr', m.af_routing_cases.value)} cas`,
+      `compétences Agent Foundry, adossées à ${num('fr', m.af_gates.value)} garde-fous de vérification`,
       'fichiers de trajets NYC TLC, schémas 2009 et 2016 fusionnés par DataLakeNYCtaxi',
       'relevés météo agrégés dans la couche Gold de DataLake Météo',
     ],
+    gbSuffix: ' Go',
     selectedWork: 'Projets sélectionnés',
     selectedWorkSub: 'Des projets entre agents, pipelines de données et automatisation.',
     moreWork: 'Autres projets',
@@ -231,7 +244,7 @@ export const copy = { en, fr } as const;
 // French copy for the project records and the mentoring timeline, keyed by their English
 // name. Overlaying keeps the source data files single-language and lets a missing entry
 // fall back to English instead of rendering a blank card.
-export const frProjects: Record<string, { kicker: string; body: string; metricLabel?: string }> = {
+export const frProjects: Record<string, { kicker: string; body: string; metricValue?: string; metricLabel?: string }> = {
   Sentio: {
     kicker: 'Produit multi-agents',
     body: "Deux personnes écrivent chacune leur version en privé. Des agents spécialisés en font une synthèse commune. Les notes brutes restent illisibles pour l'autre participant, au niveau de la base de données.",
@@ -250,8 +263,9 @@ export const frProjects: Record<string, { kicker: string; body: string; metricLa
   },
   TradeBot: {
     kicker: 'Système mesuré',
-    body: `Un système de trading mesuré sur une exécution versionnée de ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions : ${pct(m.tradebot_win_rate.value)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R en moyenne par trade (1R = risque par trade), avec un gagnant moyen de ~${m.tradebot_avg_win_r.value.toFixed(2)}R et un perdant moyen de ~${m.tradebot_avg_loss_r.value.toFixed(2)}R.`,
-    metricLabel: `moyenne sur ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions versionnées`,
+    body: `Un système de trading mesuré sur une exécution versionnée de ${num('fr', m.tradebot_positions.value)} positions : ${pctL('fr', m.tradebot_win_rate.value)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${num('fr', m.tradebot_avg_r.value, 2)}R en moyenne par trade (1R = risque par trade), avec un gagnant moyen de ~${num('fr', m.tradebot_avg_win_r.value, 2)}R et un perdant moyen de ~${num('fr', m.tradebot_avg_loss_r.value, 2)}R.`,
+    metricValue: `${m.tradebot_avg_r.value >= 0 ? '+' : ''}${num('fr', m.tradebot_avg_r.value, 2)}R`,
+    metricLabel: `moyenne sur ${num('fr', m.tradebot_positions.value)} positions versionnées`,
   },
 };
 
@@ -283,7 +297,7 @@ export const casesFr: Record<string, CaseCopy> = {
       ['Problème', 'Les agents de code dérivent : ils sur-commentent, sur-installent et sautent la vérification.'],
       ['Contrainte', 'Local d’abord, sans compte cloud, sans télémétrie, un seul paquet Python.'],
       ['Décision', `Encoder le workflow en compétences, ${m.af_agents.value} rôles d’agents et ${m.af_gates.value} garde-fous exécutés depuis un seul script.`],
-      ['Résultat', `${m.af_skills.value} compétences originales et ${m.af_agents.value} rôles d’agents, avec une évaluation de routage à ${pct(m.af_routing_top1.value)} top-1 et ${pct(m.af_routing_top3.value)} top-3 sur ${m.af_routing_cases.value} cas (${m.af_routing_dev.value} développement, ${m.af_routing_holdout.value} réserve). Publié sur npm et PyPI avec ${m.af_github_stars.value} étoile GitHub et ${m.af_npm_weekly.value} téléchargements npm la dernière semaine à l’instantané.`],
+      ['Résultat', `${num('fr', m.af_skills.value)} compétences originales et ${num('fr', m.af_agents.value)} rôles d’agents, avec une évaluation de routage à ${pctL('fr', m.af_routing_top1.value)} top-1 et ${pctL('fr', m.af_routing_top3.value)} top-3 sur ${num('fr', m.af_routing_cases.value)} cas (${num('fr', m.af_routing_dev.value)} développement, ${num('fr', m.af_routing_holdout.value)} réserve). Publié sur npm et PyPI avec ${num('fr', m.af_github_stars.value)} étoile GitHub et ${num('fr', m.af_npm_weekly.value)} téléchargements npm la dernière semaine à l’instantané.`],
     ],
     limits:
       'Aucun service hébergé, et aucune garantie qu’une compétence aide sur toutes les tâches. Deux compétences optionnelles portent leur propre licence Apache-2.0. Le corpus de routage est petit et uniquement en anglais.',
@@ -296,7 +310,7 @@ export const casesFr: Record<string, CaseCopy> = {
       ['Problème', 'Une stack de trading volumineuse ne pouvait pas se connecter à un courtier ; ses tests ne passaient que parce qu’ils utilisaient tous un mock.'],
       ['Contrainte', 'Mesurer avant d’automatiser : coûts, spread, anticipation et réserve figée avant toute affirmation.'],
       ['Décision', 'Reconstruire autour d’un artefact de mesure versionné : découpage au fil de l’eau, coûts réels par barre, entrées à cours limite devant être touchées, et une enveloppe de risque impossible à élargir à l’exécution.'],
-      ['Résultat', `L’exécution versionnée couvre ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions avec ${pct(m.tradebot_win_rate.value, 2)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R en moyenne par trade, et une réserve de ${m.tradebot_holdout_positions.value} positions.`],
+      ['Résultat', `L’exécution versionnée couvre ${num('fr', m.tradebot_positions.value)} positions avec ${pctL('fr', m.tradebot_win_rate.value, 2)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${num('fr', m.tradebot_avg_r.value, 2)}R en moyenne par trade, et une réserve de ${num('fr', m.tradebot_holdout_positions.value)} positions.`],
     ],
     limits:
       `L’agrégat de ${m.tradebot_readme_positions.value.toLocaleString('fr-FR')} positions cité dans le README n’est pas versionné comme journal brut ; seule l’exécution de ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions dans state/measurement.json est reproductible aujourd’hui.`,
@@ -304,8 +318,17 @@ export const casesFr: Record<string, CaseCopy> = {
   },
 };
 
+// Display names only; the English name stays the key so overlays and component
+// lookups keep working. Brand-like names (TradeBot, Sentio, UMMG) are not listed.
+export const frProjectNames: Record<string, string> = {
+  'Content automation': 'Automatisation de contenu',
+  'Kafka Weather Streaming': 'Streaming météo Kafka',
+  'Big Data platform': 'Plateforme Big Data',
+  'Data Validator': 'Validateur de données',
+};
+
 export const frMoreWork: Record<string, string> = {
-  'NYC Taxi × Météo': `${m.nyc_parquet_gb.value} Go de parquet TLC réconciliés entre schémas anciens et récents.`,
+  'NYC Taxi × Météo': `${num('fr', m.nyc_parquet_gb.value, 1)} Go de parquet TLC réconciliés entre schémas anciens et récents.`,
   'DataLake · Green Taxi': 'Des millions de trajets à travers Spark sur un vrai cluster.',
   'Kafka Weather Streaming': 'Open-Meteo vers Kafka, puis Spark Structured Streaming.',
   'Big Data platform': 'Lac de données en médaillon sur plusieurs gigaoctets de données de marché et d’actualité.',
@@ -354,6 +377,39 @@ export const frEnablement: Record<string, { kind: string; level: string; outcome
 };
 
 export type Copy = typeof en;
+
+export const momentCopy: Record<Locale, { line: string; labels: string[]; fragments: string[]; ariaLabel: string }> = {
+  en: {
+    line: 'The same move every time: raw input, a system, something you can operate.',
+    ariaLabel: 'How the work fits together',
+    labels: ['agents', 'automation', 'data'],
+    fragments: [
+      `${m.af_skills.value} skills`,
+      `${m.af_agents.value} agents`,
+      `${m.af_gates.value} gates`,
+      `${m.af_routing_cases.value} routed`,
+      pct(m.af_routing_top1.value),
+      pct(m.af_routing_top3.value),
+      `${m.af_npm_weekly.value}/week`,
+      `${m.af_github_stars.value} stars`,
+    ],
+  },
+  fr: {
+    line: 'Le même geste à chaque fois : une entrée brute, un système, quelque chose que vous pouvez piloter.',
+    ariaLabel: 'Comment le travail s’articule',
+    labels: ['agents', 'automatisation', 'données'],
+    fragments: [
+      `${num('fr', m.af_skills.value)} compétences`,
+      `${num('fr', m.af_agents.value)} agents`,
+      `${num('fr', m.af_gates.value)} garde-fous`,
+      `${num('fr', m.af_routing_cases.value)} routés`,
+      pctL('fr', m.af_routing_top1.value),
+      pctL('fr', m.af_routing_top3.value),
+      `${num('fr', m.af_npm_weekly.value)}/semaine`,
+      `${num('fr', m.af_github_stars.value)} étoile`,
+    ],
+  },
+};
 
 type NoteSection = { h2: string; p: string[] };
 type NoteCopy = {
@@ -440,14 +496,14 @@ export const note: Record<Locale, NoteCopy> = {
         h2: 'Commencer par la question la moins chère, pas la plus difficile',
         p: [
           'La plupart des équipes commencent par noter la qualité des réponses : c’est lent et subjectif. La première chose à mesurer est plus étroite : face à une tâche, le système choisit-il seulement la bonne capacité ? S’il route vers la mauvaise compétence, la qualité de cette compétence n’entre jamais en jeu.',
-          `Agent Foundry embarque ${cases} cas de routage. Sur l’ensemble figé, la bonne compétence arrive en tête ${top1} du temps et figure dans les trois premières ${top3} du temps. Ce chiffre est le socle sur lequel repose le reste de l’évaluation, et il coûte une fraction de ce que coûte la notation des réponses.`,
+          `Agent Foundry embarque ${num('fr', cases)} cas de routage. Sur l’ensemble figé, la bonne compétence arrive en tête ${pctL('fr', m.af_routing_top1.value)} du temps et figure dans les trois premières ${pctL('fr', m.af_routing_top3.value)} du temps. Ce chiffre est le socle sur lequel repose le reste de l’évaluation, et il coûte une fraction de ce que coûte la notation des réponses.`,
         ],
       },
       {
         h2: 'Séparer les cas avant d’avoir des résultats qui plaisent',
         p: [
-          `Les ${cases} cas se répartissent en ${dev} cas de développement et ${holdout} cas de réserve. La séparation est figée avant le réglage. Un chiffre obtenu sur des cas déjà ajustés est le souvenir de vos modifications, pas une mesure.`,
-          `C’est la même règle qu’un système de trading : mesurer d’abord la réserve, puis décider si le système a mérité le droit de tourner. L’exécution versionnée de TradeBot couvre ${positions} positions, avec une réserve de ${holdoutPositions} positions tenue hors de la boucle de réglage.`,
+          `Les ${num('fr', cases)} cas se répartissent en ${num('fr', dev)} cas de développement et ${num('fr', holdout)} cas de réserve. La séparation est figée avant le réglage. Un chiffre obtenu sur des cas déjà ajustés est le souvenir de vos modifications, pas une mesure.`,
+          `C’est la même règle qu’un système de trading : mesurer d’abord la réserve, puis décider si le système a mérité le droit de tourner. L’exécution versionnée de TradeBot couvre ${num('fr', m.tradebot_positions.value)} positions, avec une réserve de ${num('fr', holdoutPositions)} positions tenue hors de la boucle de réglage.`,
         ],
       },
       {

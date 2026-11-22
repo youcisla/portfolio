@@ -10,7 +10,7 @@ import stack from './data/stack.json';
 import enablement from './data/enablement.json';
 import { CV, CV_FR, EMAIL, GITHUB, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
-import { copy, frEnablement, frMoreWork, frProjects, ln, type Locale } from './i18n';
+import { copy, frEnablement, frMoreWork, frProjectNames, frProjects, ln, type Locale } from './i18n';
 
 export type Tab = 'work' | 'experience' | 'stack' | 'notes';
 
@@ -29,7 +29,7 @@ const statsFor = (locale: Locale) => {
   return [
     { value: m.af_routing_top1.value, format: 'percent' as const, label: labels[0] },
     { value: m.af_skills.value, format: 'integer' as const, label: labels[1] },
-    { value: m.nyc_parquet_gb.value, format: 'decimal' as const, suffix: ' GB', label: labels[2] },
+    { value: m.nyc_parquet_gb.value, format: 'decimal' as const, suffix: copy[locale].home.gbSuffix, label: labels[2] },
     { value: m.datalake_gold_rows.value, format: 'integer' as const, label: labels[3] },
   ];
 };
@@ -69,9 +69,9 @@ function ProjectTile({ project, index, locale }: { project: Project; index: numb
           <div className="project-frame-footer" aria-hidden="true"><span>{kicker}</span><span className="project-frame-indicator"><i /><i /><i /><i /><i /><i /></span></div>
         </div>
         <p className="project-kicker">{kicker}</p>
-        <h3 className="project-name">{project.name}</h3>
+        <h3 className="project-name">{locale === 'fr' ? frProjectNames[project.name] ?? project.name : project.name}</h3>
         <p className="project-body">{body}</p>
-        <ProjectProcess project={project.name} />
+        <ProjectProcess project={project.name} locale={locale} />
         <div className="chips">
           {project.tags.map(tag => (
             <span key={tag} className="chip">
@@ -98,7 +98,7 @@ function ProjectTile({ project, index, locale }: { project: Project; index: numb
         </div>
         {project.metric ? (
           <div>
-            <p className="stat-value">{project.metric.value}</p>
+            <p className="stat-value">{local?.metricValue ?? project.metric.value}</p>
             <p className="caption muted">{local?.metricLabel ?? project.metric.label}</p>
           </div>
         ) : null}
@@ -207,7 +207,7 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
                 {stats.map(item => (
                   <div key={item.label}>
                     <p className="stat-value">
-                      <CountUp value={item.value} format={item.format} />
+                      <CountUp value={item.value} format={item.format} locale={locale} />
                       {item.suffix ?? ''}
                     </p>
                     <p className="caption muted">{item.label}</p>
@@ -216,7 +216,7 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
               </div>
             </section>
 
-            <Moment />
+            <Moment locale={locale} />
 
             <section className="project-section" id="work" data-reveal="pending">
               <div className="section-inner">
@@ -235,7 +235,7 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
                 <div className="grid grid--cards">
                   {moreWork.map(item => (
                     <article key={item.name} className="card" data-reveal="pending">
-                      <h3>{item.name}</h3>
+                      <h3>{locale === 'fr' ? frProjectNames[item.name] ?? item.name : item.name}</h3>
                       <p>{locale === 'fr' ? frMoreWork[item.name] ?? item.line : item.line}</p>
                       <div>
                         {item.live ? (
@@ -363,7 +363,7 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
         ) : null}
       </main>
 
-      <Footer />
+      <Footer locale={locale} />
     </>
   );
 }
