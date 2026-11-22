@@ -69,7 +69,7 @@ const page = (name, description, trail) => ({
 
 // Case studies and notes are articles: they need an author, a publication date and a
 // modification date, and they should not claim WebPage.
-const article = (headline, description, path, published, updated, trail) => ({
+const article = (headline, description, path, published, updated, trail, extra = {}) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -83,10 +83,23 @@ const article = (headline, description, path, published, updated, trail) => ({
       datePublished: published,
       dateModified: updated,
       isPartOf: SITE,
+      ...extra,
     },
     breadcrumb(trail),
   ],
 });
+
+const AGENT_FOUNDRY = {
+  '@type': 'Organization',
+  name: 'Agent Foundry',
+  url: 'https://github.com/youcisla/Agent-Foundry',
+  sameAs: [
+    'https://github.com/youcisla/Agent-Foundry',
+    'https://www.npmjs.com/package/@youcisla/agent-foundry',
+    'https://pypi.org/project/agent-foundry-runtime/',
+  ],
+  founder: PERSON,
+};
 
 export const ROUTE_META = {
   '/': {
@@ -136,6 +149,12 @@ export const ROUTE_META = {
       datePublished: '2026-11-20',
       dateModified: '2026-11-20',
       isPartOf: SITE,
+      about: [
+        { '@type': 'Thing', name: 'agent evaluation' },
+        { '@type': 'Thing', name: 'capability routing' },
+        { '@type': 'Thing', name: 'quality gates' },
+      ],
+      mentions: AGENT_FOUNDRY,
     },
   },
   '/work/sentio/': {
@@ -154,7 +173,7 @@ export const ROUTE_META = {
     description:
       'An MIT-licensed agent toolkit: a skill library, three agent roles, a Python orchestrator, a judge on a written rubric and quality gates that run as checks.',
     updated: '2026-11-19',
-    jsonLd: article('Agent Foundry — skills, roles and quality gates', 'Case study of an agent skill library and orchestrator.', '/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Home', '/'], ['Work', '/'], ['Agent Foundry', '/work/agent-foundry/']]),
+    jsonLd: article('Agent Foundry — skills, roles and quality gates', 'Case study of an agent skill library and orchestrator.', '/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Home', '/'], ['Work', '/'], ['Agent Foundry', '/work/agent-foundry/']], { about: [AGENT_FOUNDRY], mentions: AGENT_FOUNDRY }),
   },
   '/work/tradebot/': {
     lang: 'en',
@@ -214,6 +233,12 @@ export const ROUTE_META = {
       dateModified: '2026-11-20',
       isPartOf: SITE,
       inLanguage: 'fr-FR',
+      about: [
+        { '@type': 'Thing', name: 'évaluation d’agents' },
+        { '@type': 'Thing', name: 'routage de compétences' },
+        { '@type': 'Thing', name: 'garde-fous de qualité' },
+      ],
+      mentions: AGENT_FOUNDRY,
     },
   },
   '/fr/work/sentio/': {
@@ -232,7 +257,7 @@ export const ROUTE_META = {
     description:
       'Une boîte à outils d’agents sous licence MIT : bibliothèque de compétences, trois rôles d’agents, orchestrateur Python, juge sur grille écrite et garde-fous exécutés comme des vérifications.',
     updated: '2026-11-19',
-    jsonLd: article('Agent Foundry — compétences, rôles et garde-fous', 'Étude de cas d’une bibliothèque de compétences et de son orchestrateur.', '/fr/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Accueil', '/fr/'], ['Projets', '/fr/'], ['Agent Foundry', '/fr/work/agent-foundry/']]),
+    jsonLd: article('Agent Foundry — compétences, rôles et garde-fous', 'Étude de cas d’une bibliothèque de compétences et de son orchestrateur.', '/fr/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Accueil', '/fr/'], ['Projets', '/fr/'], ['Agent Foundry', '/fr/work/agent-foundry/']], { about: [AGENT_FOUNDRY], mentions: AGENT_FOUNDRY }),
   },
   '/fr/work/tradebot/': {
     lang: 'fr',

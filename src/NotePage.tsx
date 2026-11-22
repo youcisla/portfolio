@@ -35,6 +35,30 @@ export function NotePage({ locale = 'en' }: { locale?: Locale }) {
               </Fragment>
             ))}
 
+            <div className="note-table-wrap">
+              <p className="note-table-caption">{n.table.caption}</p>
+              <table className="note-table">
+                <caption className="sr-only">{n.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {n.table.head.map(cell => (
+                      <th key={cell} scope="col">{cell}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {n.table.rows.map(row => (
+                    <tr key={row[0]}>
+                      <th scope="row">{row[0]}</th>
+                      {row.slice(1).map((cell, index) => (
+                        <td key={index} data-label={n.table.head[index + 1]}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
             <p className="note-cta">
               {n.ctaLead}{' '}
               <a href="https://github.com/youcisla/Agent-Foundry">{n.ctaLink}</a>. {n.ctaTail}{' '}

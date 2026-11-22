@@ -1,7 +1,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { render } from '../dist-ssr/entry-server.js';
-import { ROUTES } from './routes.mjs';
+import { ROUTES, ROUTES_EN } from './routes.mjs';
 import { ABSOLUTE as BASE, ROUTE_META } from './seo.mjs';
+import claims from '../src/data/claims.json' with { type: 'json' };
 
 const routes = ROUTES;
 const template = readFileSync('dist/index.html', 'utf8');
@@ -89,8 +90,17 @@ const llms = [
   '',
   '> AI engineer, full-stack developer and automation engineer. Fontainebleau, France.',
   '',
-  '## Pages',
-  ...routes.map(route => `- [${ROUTE_META[route].title}](${BASE}${route}): ${ROUTE_META[route].description}`),
+  '## Key facts',
+  `- Agent Foundry ships ${claims.metrics.af_skills.value} skills, ${claims.metrics.af_agents.value} agent roles and ${claims.metrics.af_gates.value} verification gates.`,
+  `- Skill routing ranks the correct skill first in ${(claims.metrics.af_routing_top1.value * 100).toFixed(1)}% of cases and in the top three in ${(claims.metrics.af_routing_top3.value * 100).toFixed(1)}%, across ${claims.metrics.af_routing_cases.value} cases.`,
+  `- TradeBot is measured over ${claims.metrics.tradebot_positions.value.toLocaleString('en-US')} committed positions with a ${claims.metrics.tradebot_holdout_positions.value}-position holdout.`,
+  '- Every figure on the site carries its source and measurement method in src/data/claims.json.',
+  '',
+  '## Pages (English)',
+  ...ROUTES_EN.map(route => `- [${ROUTE_META[route].title}](${BASE}${route}): ${ROUTE_META[route].description}`),
+  '',
+  '## Pages (Français)',
+  ...routes.filter(route => route.startsWith('/fr/')).map(route => `- [${ROUTE_META[route].title}](${BASE}${route}): ${ROUTE_META[route].description}`),
   '',
   '## Contact',
   '- Email: chehbouby@gmail.com',

@@ -97,6 +97,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .note-list { margin: 0 0 20px; padding-left: 20px; color: var(--ink-2); }
 .note-list li { margin-bottom: 8px; line-height: 1.55; }
 .note-cta { margin-top: 36px; }
+/* Comparison table: the one structure an AI answer can lift whole. Wraps rather than
+   scrolling sideways at 320px. */
+.note-table-wrap { margin: 0 0 28px; }
+.note-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.note-table-caption { margin: 0 0 10px; font-size: 13px; color: var(--ink-48, #6e6e73); }
+.note-table th, .note-table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
+.note-table thead th { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-48, #6e6e73); font-weight: 500; }
+.note-table tbody th { font-weight: 600; color: var(--ink); }
+
+/* Narrow screens stack the table instead of scrolling it sideways: the repo forbids a
+   sideways track, so each row becomes a labelled block. */
+@media (max-width: 640px) {
+  .note-table thead { display: none; }
+  .note-table, .note-table tbody, .note-table tr, .note-table th, .note-table td { display: block; width: 100%; }
+  .note-table tr { padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+  .note-table th, .note-table td { border: 0; padding: 3px 0; }
+  .note-table td::before { content: attr(data-label) ' : '; color: var(--ink-48, #6e6e73); }
+}
 /* Stack: language chips carry their share as a bar that fills on reveal. */
 .stack-sub { margin: 8px 0 0; font-size: 13px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-3); font-family: var(--font-mono); }
 .chip--lang { position: relative; display: inline-flex; align-items: baseline; gap: 8px; overflow: hidden; padding: 7px 11px 9px; }

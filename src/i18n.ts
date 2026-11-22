@@ -417,6 +417,7 @@ type NoteCopy = {
   h1: string;
   lead: string;
   sections: NoteSection[];
+  table: { caption: string; head: string[]; rows: string[][] };
   list: string[];
   ctaLead: string;
   ctaLink: string;
@@ -435,45 +436,54 @@ export const note: Record<Locale, NoteCopy> = {
   en: {
     kicker: 'Note · agent evaluation',
     h1: 'How to evaluate an AI agent before you let it act',
-    lead: `An agent that is wrong looks exactly like an agent that is right until you measure it. Everything below comes from Agent Foundry, a skill library of ${m.af_skills.value} skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} quality gates, with a published routing baseline behind it.`,
+    lead: `Agent evaluation is the practice of measuring whether an agent selects the right capability, on a frozen case set, before it is allowed to act. An agent that is wrong looks exactly like an agent that is right until you measure it. Everything below comes from Agent Foundry — ${m.af_skills.value} skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} quality gates — with a published routing baseline behind it.`,
     sections: [
       {
-        h2: 'Start with the cheapest question, not the hardest one',
+        h2: 'What should you measure first in an AI agent?',
         p: [
-          'Most teams begin by grading answer quality, which is slow and subjective. The first thing worth measuring is narrower: given a task, does the system pick the right capability at all? If it routes to the wrong skill, the quality of that skill never matters.',
-          `Agent Foundry ships ${cases} routing cases. On the frozen set, the correct skill ranks first ${top1} of the time and appears in the top three ${top3} of the time. That number is the foundation the rest of the evaluation stands on, and it costs a fraction of what answer grading costs.`,
+          'Measure routing before answer quality. Routing is cheaper, objective and decidable in milliseconds: given a task, did the system select the right capability? If it routes to the wrong skill, the quality of that skill never matters, so grading answers first measures something that may be irrelevant to whether the system works.',
+          `Agent Foundry ships ${cases} routing cases. On the frozen set, the correct skill ranks first ${top1} of the time and appears in the top three ${top3} of the time. That single number is the foundation the rest of the evaluation stands on, and it costs a fraction of what answer grading costs.`,
         ],
       },
       {
-        h2: 'Split the cases before you have results to like',
+        h2: 'Should you tune on the cases you evaluate on?',
         p: [
-          `The ${cases} cases are split ${dev} development and ${holdout} holdout. The split is fixed before tuning starts. A number produced on cases you have already adjusted against is a memory of your changes, not a measurement.`,
-          `This is the same rule a trading system needs: measure the holdout first, then decide whether the system has earned the right to run. TradeBot's committed run covers ${positions} positions with a ${holdoutPositions}-position holdout kept out of the tuning loop.`,
+          `No. Freeze a holdout before tuning starts and never move its boundary. The ${cases} cases split ${dev} development and ${holdout} holdout. A number produced on cases you have already adjusted against is a memory of your changes, not a measurement: it reports how well you fit the data you optimised on, which is the one thing you already know.`,
+          `A trading system needs the same rule. Measure the holdout first, then decide whether the system has earned the right to run. TradeBot's committed run covers ${positions} positions with a ${holdoutPositions}-position holdout kept out of the tuning loop.`,
         ],
       },
       {
-        h2: 'Write the rubric before the judge reads anything',
+        h2: 'How do you stop a judge model from grading style?',
         p: [
-          "A model grading another model without a written rubric grades style. Put the criteria in text first: what the answer must contain, what makes it wrong, what counts as unverifiable. The judge receives the rubric and the output, nothing else. When a result surprises you, the argument is about the rubric, which can be edited and re-run, not about the judge's mood.",
+          "Write the rubric before the judge reads anything, and give the judge only the rubric and the output. A model grading another model without written criteria grades presentation: length, confidence, formatting. State the criteria in text first — what the answer must contain, what makes it wrong, what counts as unverifiable. When a result surprises you, the argument is then about the rubric, which can be edited, versioned and re-run, rather than about the judge's mood.",
         ],
       },
       {
-        h2: 'Make the gates run',
+        h2: 'Do your quality gates actually run?',
         p: [
-          `A quality gate in a document is a wish. In Agent Foundry the ${m.af_gates.value} gates are executable checks: a skill that fails one does not ship. The difference shows up the first time a change looks harmless and a gate fails anyway.`,
+          `A gate that lives in a document is a wish. In Agent Foundry the ${m.af_gates.value} gates are executable checks run from a single script: a skill that fails one does not ship. The difference appears the first time a change looks harmless and a gate fails anyway, which is the only evidence that the gate exists outside the README.`,
         ],
       },
       {
-        h2: 'Then, and only then, the answer quality',
+        h2: 'When is answer quality worth grading?',
         p: [
-          'With routing and gates stable, answer grading becomes useful rather than noisy. It also becomes cheap to interpret: a regression is a regression against a fixed set, not a feeling about a demo.',
+          'Only once routing and gates are stable. With a stable selection step, answer grading stops being noise and becomes interpretable: a regression is a regression against a fixed set, not a feeling about a demo. Graded before that point, it measures the judge\'s taste more than the system\'s behaviour.',
         ],
       },
       {
-        h2: 'What to copy even if you build none of this',
+        h2: 'What should you copy even if you build none of this?',
         p: [],
       },
     ],
+    table: {
+      caption: 'What each evaluation method costs, and what it catches.',
+      head: ['Method', 'Cost per case', 'Objectivity', 'A failure looks like', 'Use it when'],
+      rows: [
+        ['Routing accuracy', 'Seconds, no model calls', 'High — the right answer is checkable', 'The wrong capability is selected', 'Always, first'],
+        ['Executable gates', 'One CI run', 'High — pass or fail', 'A broken skill ships', 'Before every release'],
+        ['Answer grading', 'One or more model calls', 'Low without a written rubric', 'A disagreement about style', 'After routing and gates are stable'],
+      ],
+    },
     list: [
       'Measure the routing or selection step before the output step.',
       'Freeze a holdout before you start tuning, and never move its boundary.',
@@ -490,45 +500,54 @@ export const note: Record<Locale, NoteCopy> = {
   fr: {
     kicker: 'Note · évaluation d’agents',
     h1: 'Comment évaluer un agent IA avant de le laisser agir',
-    lead: `Un agent qui se trompe ressemble exactement à un agent qui a raison, tant qu’on ne l’a pas mesuré. Tout ce qui suit vient d’Agent Foundry : une bibliothèque de ${m.af_skills.value} compétences, ${m.af_agents.value} rôles d’agents et ${m.af_gates.value} garde-fous de qualité, adossée à une base de référence de routage publiée.`,
+    lead: `L’évaluation d’agents consiste à mesurer si un agent sélectionne la bonne capacité, sur un ensemble de cas figé, avant de le laisser agir. Un agent qui se trompe ressemble exactement à un agent qui a raison, tant qu’on ne l’a pas mesuré. Tout ce qui suit vient d’Agent Foundry — ${num('fr', m.af_skills.value)} compétences, ${num('fr', m.af_agents.value)} rôles d’agents et ${num('fr', m.af_gates.value)} garde-fous de qualité — adossé à une base de référence de routage publiée.`,
     sections: [
       {
-        h2: 'Commencer par la question la moins chère, pas la plus difficile',
+        h2: 'Que faut-il mesurer en premier chez un agent IA ?',
         p: [
-          'La plupart des équipes commencent par noter la qualité des réponses : c’est lent et subjectif. La première chose à mesurer est plus étroite : face à une tâche, le système choisit-il seulement la bonne capacité ? S’il route vers la mauvaise compétence, la qualité de cette compétence n’entre jamais en jeu.',
-          `Agent Foundry embarque ${num('fr', cases)} cas de routage. Sur l’ensemble figé, la bonne compétence arrive en tête ${pctL('fr', m.af_routing_top1.value)} du temps et figure dans les trois premières ${pctL('fr', m.af_routing_top3.value)} du temps. Ce chiffre est le socle sur lequel repose le reste de l’évaluation, et il coûte une fraction de ce que coûte la notation des réponses.`,
+          'Mesurez le routage avant la qualité des réponses. Le routage est moins cher, objectif et décidable en quelques millisecondes : face à une tâche, le système a-t-il sélectionné la bonne capacité ? S’il route vers la mauvaise compétence, la qualité de cette compétence n’entre jamais en jeu : noter les réponses d’abord mesure quelque chose qui peut n’avoir aucun rapport avec le fait que le système fonctionne.',
+          `Agent Foundry embarque ${num('fr', cases)} cas de routage. Sur l’ensemble figé, la bonne compétence arrive en tête ${pctL('fr', m.af_routing_top1.value)} du temps et figure dans les trois premières ${pctL('fr', m.af_routing_top3.value)} du temps. Ce seul chiffre est le socle sur lequel repose le reste de l’évaluation, et il coûte une fraction de ce que coûte la notation des réponses.`,
         ],
       },
       {
-        h2: 'Séparer les cas avant d’avoir des résultats qui plaisent',
+        h2: 'Faut-il régler le système sur les cas qui servent à l’évaluer ?',
         p: [
-          `Les ${num('fr', cases)} cas se répartissent en ${num('fr', dev)} cas de développement et ${num('fr', holdout)} cas de réserve. La séparation est figée avant le réglage. Un chiffre obtenu sur des cas déjà ajustés est le souvenir de vos modifications, pas une mesure.`,
-          `C’est la même règle qu’un système de trading : mesurer d’abord la réserve, puis décider si le système a mérité le droit de tourner. L’exécution versionnée de TradeBot couvre ${num('fr', m.tradebot_positions.value)} positions, avec une réserve de ${num('fr', holdoutPositions)} positions tenue hors de la boucle de réglage.`,
+          `Non. Figez une réserve avant de commencer le réglage et ne déplacez jamais sa frontière. Les ${num('fr', cases)} cas se répartissent en ${num('fr', dev)} cas de développement et ${num('fr', holdout)} cas de réserve. Un chiffre obtenu sur des cas déjà ajustés est le souvenir de vos modifications, pas une mesure : il indique à quel point vous collez aux données sur lesquelles vous avez optimisé, c’est-à-dire la seule chose que vous savez déjà.`,
+          `Un système de trading suit la même règle : mesurer d’abord la réserve, puis décider si le système a mérité le droit de tourner. L’exécution versionnée de TradeBot couvre ${num('fr', m.tradebot_positions.value)} positions, avec une réserve de ${num('fr', holdoutPositions)} positions tenue hors de la boucle de réglage.`,
         ],
       },
       {
-        h2: 'Écrire la grille avant que le juge ne lise quoi que ce soit',
+        h2: 'Comment empêcher un modèle juge de noter le style ?',
         p: [
-          'Un modèle qui en note un autre sans grille écrite note le style. Posez d’abord les critères par écrit : ce que la réponse doit contenir, ce qui la rend fausse, ce qui compte comme non vérifiable. Le juge reçoit la grille et la sortie, rien de plus. Quand un résultat surprend, le débat porte sur la grille, qui se modifie et se relance, pas sur l’humeur du juge.',
+          'Écrivez la grille avant que le juge ne lise quoi que ce soit, et ne donnez au juge que la grille et la sortie. Un modèle qui en note un autre sans critères écrits note la présentation : longueur, assurance, mise en forme. Posez donc les critères par écrit — ce que la réponse doit contenir, ce qui la rend fausse, ce qui compte comme non vérifiable. Quand un résultat surprend, le débat porte alors sur la grille, qui se modifie, se versionne et se relance, plutôt que sur l’humeur du juge.',
         ],
       },
       {
-        h2: 'Faire tourner les garde-fous',
+        h2: 'Vos garde-fous de qualité tournent-ils vraiment ?',
         p: [
-          `Un garde-fou de qualité dans un document est un vœu. Dans Agent Foundry, les ${m.af_gates.value} garde-fous sont des vérifications exécutables : une compétence qui en échoue une ne part pas. La différence apparaît la première fois qu’un changement paraît anodin et qu’un garde-fou échoue quand même.`,
+          `Un garde-fou qui vit dans un document est un vœu. Dans Agent Foundry, les ${m.af_gates.value} garde-fous sont des vérifications exécutables lancées depuis un seul script : une compétence qui en échoue une ne part pas. La différence apparaît la première fois qu’un changement paraît anodin et qu’un garde-fou échoue quand même — la seule preuve que le garde-fou existe ailleurs que dans le README.`,
         ],
       },
       {
-        h2: 'Ensuite, et seulement ensuite, la qualité des réponses',
+        h2: 'Quand vaut-il la peine de noter la qualité des réponses ?',
         p: [
-          'Une fois le routage et les garde-fous stables, noter les réponses devient utile plutôt que bruyant. Cela devient aussi peu coûteux à interpréter : une régression est une régression face à un ensemble fixe, pas un sentiment sur une démo.',
+          'Seulement une fois le routage et les garde-fous stabilisés. Avec une étape de sélection stable, la notation des réponses cesse d’être du bruit et devient interprétable : une régression est une régression face à un ensemble fixe, pas un sentiment sur une démo. Notée avant ce point, elle mesure le goût du juge plus que le comportement du système.',
         ],
       },
       {
-        h2: 'Ce qu’il faut copier même si vous ne construisez rien de tout ça',
+        h2: 'Que faut-il copier même si vous ne construisez rien de tout ça ?',
         p: [],
       },
     ],
+    table: {
+      caption: 'Ce que coûte chaque méthode d’évaluation, et ce qu’elle attrape.',
+      head: ['Méthode', 'Coût par cas', 'Objectivité', 'Un échec ressemble à', 'À utiliser quand'],
+      rows: [
+        ['Précision du routage', 'Quelques secondes, sans appel de modèle', 'Élevée — la bonne réponse se vérifie', 'La mauvaise capacité est sélectionnée', 'Toujours, en premier'],
+        ['Garde-fous exécutables', 'Une exécution de CI', 'Élevée — réussi ou échoué', 'Une compétence cassée est livrée', 'Avant chaque livraison'],
+        ['Notation des réponses', 'Un ou plusieurs appels de modèle', 'Faible sans grille écrite', 'Un désaccord sur le style', 'Une fois routage et garde-fous stables'],
+      ],
+    },
     list: [
       'Mesurer l’étape de routage ou de sélection avant l’étape de sortie.',
       'Figer une réserve avant de commencer le réglage, et ne jamais déplacer sa frontière.',
