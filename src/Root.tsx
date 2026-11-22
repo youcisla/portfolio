@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { App, type Tab } from './App';
 import { CasePage } from './CasePage';
 import { NotePage } from './NotePage';
+import { HirePage } from './HirePage';
 import type { Locale } from './i18n';
 
 const TAB_ROUTES: Record<string, Tab> = {
@@ -30,6 +31,8 @@ export function Root({ path }: { path: string }) {
       </>
     ) : route === '/notes/agent-evaluation/' ? (
       <NotePage locale={locale} />
+    ) : route === '/hire/' ? (
+      <HirePage locale={locale} />
     ) : (
       <App tab={TAB_ROUTES[route] ?? 'work'} locale={locale} />
     );

@@ -33,6 +33,7 @@ const en = {
     experience: 'Experience',
     stack: 'Stack',
     notes: 'Notes',
+    hire: 'Hire',
     contact: 'Contact',
     resume: 'Resume',
     language: 'Français',
@@ -140,6 +141,7 @@ const fr: typeof en = {
     experience: 'Parcours',
     stack: 'Stack',
     notes: 'Notes',
+    hire: 'Engager',
     contact: 'Contact',
     resume: 'CV',
     language: 'English',
@@ -377,6 +379,69 @@ export const frEnablement: Record<string, { kind: string; level: string; outcome
 };
 
 export type Copy = typeof en;
+
+export const hire: Record<Locale, { title: string; lead: string; sections: Array<{ h2: string; p: string[] }>; cta: string; ctaNote: string; emailLabel: string }> = {
+  en: {
+    title: 'Hire an AI engineer',
+    lead: 'I build agent systems, platforms and the data pipelines behind them, and I ship them with the evaluation that proves they work.',
+    sections: [
+      {
+        h2: 'What I build',
+        p: [
+          `Agent products with limited authority: schema-validated output, evaluation harnesses, human approval gates and audit trails. Sentio turns two private accounts into one shared write-up without exposing either side. Agent Foundry ships ${m.af_skills.value} skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} verification gates.`,
+          'Full-stack platforms and the integrations behind them — enterprise Symfony and SQL Server work at INSEAD, React and TypeScript products elsewhere.',
+          'Data pipelines and automation: medallion lakehouses on HDFS with Airflow, Kafka and Spark, plus n8n workflows that generate and publish content on a schedule.',
+        ],
+      },
+      {
+        h2: 'How I work',
+        p: [
+          'Measure before automating. Every figure on this site carries its source and measurement method, and client work gets the same treatment: a frozen holdout before tuning, and a gate that fails the build rather than a review that fails the person.',
+          'Scope is fixed per phase, so you can stop after any one of them without paying for the next.',
+        ],
+      },
+      {
+        h2: 'Where I work',
+        p: [
+          'Based in Fontainebleau, Île-de-France. Remote across France and the EU; on site in the Paris region.',
+        ],
+      },
+    ],
+    cta: 'Describe the system you are trying to ship and what is blocking it.',
+    ctaNote: 'Rates and availability on request.',
+    emailLabel: 'Email me',
+  },
+  fr: {
+    title: 'Engager un ingénieur IA',
+    lead: 'Je construis des systèmes d’agents, des plateformes et les pipelines de données qui les alimentent, et je les livre avec l’évaluation qui prouve qu’ils fonctionnent.',
+    sections: [
+      {
+        h2: 'Ce que je construis',
+        p: [
+          `Des produits à base d’agents à autorité limitée : sorties validées par schéma, harnais d’évaluation, validations humaines et pistes d’audit. Sentio transforme deux comptes privés en une synthèse commune sans exposer ni l’un ni l’autre. Agent Foundry embarque ${num('fr', m.af_skills.value)} compétences, ${num('fr', m.af_agents.value)} rôles d’agents et ${num('fr', m.af_gates.value)} garde-fous de vérification.`,
+          'Des plateformes full-stack et les intégrations qui les accompagnent — travail d’entreprise en Symfony et SQL Server à l’INSEAD, produits React et TypeScript ailleurs.',
+          'Des pipelines de données et de l’automatisation : lacs de données en médaillon sur HDFS avec Airflow, Kafka et Spark, et des workflows n8n qui génèrent et publient du contenu selon un calendrier.',
+        ],
+      },
+      {
+        h2: 'Comment je travaille',
+        p: [
+          'Mesurer avant d’automatiser. Chaque chiffre de ce site porte sa source et sa méthode de mesure, et le travail pour un client suit la même règle : une réserve figée avant le réglage, et un garde-fou qui fait échouer la compilation plutôt qu’une revue qui fait échouer la personne.',
+          'Le périmètre est fixé par phase, ce qui vous permet d’arrêter après chacune sans payer la suivante.',
+        ],
+      },
+      {
+        h2: 'Où je travaille',
+        p: [
+          'Basé à Fontainebleau, en Île-de-France. À distance partout en France et dans l’UE ; sur site en région parisienne.',
+        ],
+      },
+    ],
+    cta: 'Décrivez le système que vous cherchez à livrer et ce qui le bloque.',
+    ctaNote: 'Tarifs et disponibilités sur demande.',
+    emailLabel: 'M’écrire',
+  },
+};
 
 export const momentCopy: Record<Locale, { line: string; labels: string[]; fragments: string[]; ariaLabel: string }> = {
   en: {

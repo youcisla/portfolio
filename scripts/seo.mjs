@@ -89,6 +89,27 @@ const article = (headline, description, path, published, updated, trail, extra =
   ],
 });
 
+const service = (name, description, path, trail) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      name,
+      description,
+      url: `${BASE}${path}`,
+      founder: PERSON,
+      provider: PERSON,
+      areaServed: [
+        { '@type': 'Country', name: 'France' },
+        { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      ],
+      availableLanguage: ['en', 'fr'],
+      knowsAbout: PERSON.knowsAbout,
+    },
+    breadcrumb(trail),
+  ],
+});
+
 const AGENT_FOUNDRY = {
   '@type': 'Organization',
   name: 'Agent Foundry',
@@ -156,6 +177,15 @@ export const ROUTE_META = {
       ],
       mentions: AGENT_FOUNDRY,
     },
+  },
+  '/hire/': {
+    lang: 'en',
+    alternate: { en: '/hire/', fr: '/fr/hire/' },
+    title: 'Hire an AI engineer — Youcef Chehboub',
+    description:
+      'Agent systems, full-stack platforms and data pipelines, built in Fontainebleau and delivered with the evaluation that proves they work. Remote across France and the EU.',
+    updated: '2026-11-22',
+    jsonLd: service('Hire an AI engineer', 'Agent systems, full-stack platforms and data pipelines with the evaluation that proves they work.', '/hire/', [['Home', '/'], ['Hire', '/hire/']]),
   },
   '/work/sentio/': {
     lang: 'en',
@@ -240,6 +270,15 @@ export const ROUTE_META = {
       ],
       mentions: AGENT_FOUNDRY,
     },
+  },
+  '/fr/hire/': {
+    lang: 'fr',
+    alternate: { en: '/hire/', fr: '/fr/hire/' },
+    title: 'Engager un ingénieur IA — Youcef Chehboub',
+    description:
+      'Systèmes d’agents, plateformes full-stack et pipelines de données, construits à Fontainebleau et livrés avec l’évaluation qui prouve qu’ils fonctionnent. À distance en France et dans l’UE.',
+    updated: '2026-11-22',
+    jsonLd: service('Engager un ingénieur IA', 'Systèmes d’agents, plateformes full-stack et pipelines de données, livrés avec l’évaluation qui prouve qu’ils fonctionnent.', '/fr/hire/', [['Accueil', '/fr/'], ['Engager', '/fr/hire/']]),
   },
   '/fr/work/sentio/': {
     lang: 'fr',

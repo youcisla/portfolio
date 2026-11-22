@@ -129,6 +129,7 @@ export function Nav({ tab, locale = 'en' }: { tab: Tab; locale?: Locale }) {
             {item.label}
           </a>
         ))}
+        <a href={ln(locale, '/hire/')}>{c.hire}</a>
         <a href={`mailto:${EMAIL}`} onClick={() => track('email_click')}>{c.contact}</a>
         <a className="nav-cv" href={CV} onClick={() => track('cv_download')}>{c.resume}</a>
         <a className="nav-lang" href={ln(locale === 'fr' ? 'en' : 'fr', '/')} hrefLang={locale === 'fr' ? 'en' : 'fr'} aria-label={c.languageLabel}>
