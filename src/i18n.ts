@@ -100,6 +100,17 @@ const en = {
     cvFr: 'Télécharger le CV (FR)',
     copyright: 'Copyright © 2026 Youcef Chehboub. All rights reserved.',
   },
+  casePage: {
+    allWork: 'All work',
+    back: '← Back to the portfolio',
+    backShort: 'Back to the portfolio',
+    publishedOn: 'Published on',
+    and: ' and ',
+    limits: 'Limits',
+    reproduce: 'Reproduce',
+    notFound: 'Not found',
+    copyright: 'Copyright © 2026 Youcef Chehboub. All rights reserved.',
+  },
   period: (start: string, end?: string) => {
     const from = `From ${month('en', start)}`;
     if (!end) return from;
@@ -195,6 +206,17 @@ const fr: typeof en = {
     cvFr: 'Télécharger le CV (FR)',
     copyright: 'Copyright © 2026 Youcef Chehboub. Tous droits réservés.',
   },
+  casePage: {
+    allWork: 'Tous les projets',
+    back: '← Retour au portfolio',
+    backShort: 'Retour au portfolio',
+    publishedOn: 'Publié sur',
+    and: ' et ',
+    limits: 'Limites',
+    reproduce: 'Reproduire',
+    notFound: 'Page introuvable',
+    copyright: 'Copyright © 2026 Youcef Chehboub. Tous droits réservés.',
+  },
   period: (start: string, end?: string) => {
     const from = `Depuis ${month('fr', start)}`;
     if (!end) return from;
@@ -230,6 +252,55 @@ export const frProjects: Record<string, { kicker: string; body: string; metricLa
     kicker: 'Système mesuré',
     body: `Un système de trading mesuré sur une exécution versionnée de ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions : ${pct(m.tradebot_win_rate.value)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R en moyenne par trade (1R = risque par trade), avec un gagnant moyen de ~${m.tradebot_avg_win_r.value.toFixed(2)}R et un perdant moyen de ~${m.tradebot_avg_loss_r.value.toFixed(2)}R.`,
     metricLabel: `moyenne sur ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions versionnées`,
+  },
+};
+
+type CaseCopy = {
+  summary: string;
+  sections: Array<[string, string]>;
+  limits: string;
+  reproduce: string;
+};
+
+export const casesFr: Record<string, CaseCopy> = {
+  sentio: {
+    summary:
+      'Deux personnes en conflit écrivent chacune leur version en privé. Des agents spécialisés transforment les deux versions en une synthèse commune.',
+    sections: [
+      ['Problème', 'Il fallait une synthèse commune équitable sans exposer les notes brutes de l’un ou de l’autre.'],
+      ['Contrainte', 'La confidentialité devait tenir au niveau de la base de données, pas dans l’interface, et le langage de crise devait être détecté avant toute génération.'],
+      ['Décision', 'Sécurité au niveau des lignes par participant, une synthèse comme seul contenu qui traverse, et un contrôle de crise avant génération qui court-circuite le pipeline.'],
+      ['Résultat', 'Les notes brutes restent illisibles pour l’autre participant ; seule la lecture approuvée est partagée.'],
+    ],
+    limits:
+      'Le code source est privé. La politique RLS et l’ensemble d’évaluation du langage de crise ne sont pas publiés : l’affirmation de confidentialité est démontrée par le produit en ligne, non par un artefact public.',
+    reproduce: 'Dépôt privé. La démo en ligne fait foi : ouvrez-la et écrivez une version.',
+  },
+  'agent-foundry': {
+    summary:
+      'Un runtime qui garde les agents de code IA sur la tâche : planifier, exécuter, vérifier, avec des compétences, des rôles d’agents et des garde-fous de vérification.',
+    sections: [
+      ['Problème', 'Les agents de code dérivent : ils sur-commentent, sur-installent et sautent la vérification.'],
+      ['Contrainte', 'Local d’abord, sans compte cloud, sans télémétrie, un seul paquet Python.'],
+      ['Décision', `Encoder le workflow en compétences, ${m.af_agents.value} rôles d’agents et ${m.af_gates.value} garde-fous exécutés depuis un seul script.`],
+      ['Résultat', `${m.af_skills.value} compétences originales et ${m.af_agents.value} rôles d’agents, avec une évaluation de routage à ${pct(m.af_routing_top1.value)} top-1 et ${pct(m.af_routing_top3.value)} top-3 sur ${m.af_routing_cases.value} cas (${m.af_routing_dev.value} développement, ${m.af_routing_holdout.value} réserve). Publié sur npm et PyPI avec ${m.af_github_stars.value} étoile GitHub et ${m.af_npm_weekly.value} téléchargements npm la dernière semaine à l’instantané.`],
+    ],
+    limits:
+      'Aucun service hébergé, et aucune garantie qu’une compétence aide sur toutes les tâches. Deux compétences optionnelles portent leur propre licence Apache-2.0. Le corpus de routage est petit et uniquement en anglais.',
+    reproduce: 'python scripts/check.py --gate route-eval --json, puis comparer evals/routing/baseline.json.',
+  },
+  tradebot: {
+    summary:
+      'Un système de trading mesuré sur une exécution versionnée. Chaque chiffre de cette page vient de l’artefact de mesure, pas d’un résumé de backtest écrit à la main.',
+    sections: [
+      ['Problème', 'Une stack de trading volumineuse ne pouvait pas se connecter à un courtier ; ses tests ne passaient que parce qu’ils utilisaient tous un mock.'],
+      ['Contrainte', 'Mesurer avant d’automatiser : coûts, spread, anticipation et réserve figée avant toute affirmation.'],
+      ['Décision', 'Reconstruire autour d’un artefact de mesure versionné : découpage au fil de l’eau, coûts réels par barre, entrées à cours limite devant être touchées, et une enveloppe de risque impossible à élargir à l’exécution.'],
+      ['Résultat', `L’exécution versionnée couvre ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions avec ${pct(m.tradebot_win_rate.value, 2)} de trades gagnants, ${m.tradebot_avg_r.value >= 0 ? '+' : ''}${m.tradebot_avg_r.value.toFixed(2)}R en moyenne par trade, et une réserve de ${m.tradebot_holdout_positions.value} positions.`],
+    ],
+    limits:
+      `L’agrégat de ${m.tradebot_readme_positions.value.toLocaleString('fr-FR')} positions cité dans le README n’est pas versionné comme journal brut ; seule l’exécution de ${m.tradebot_positions.value.toLocaleString('fr-FR')} positions dans state/measurement.json est reproductible aujourd’hui.`,
+    reproduce: 'python scripts/measure.py, puis comparer state/measurement.json.',
   },
 };
 

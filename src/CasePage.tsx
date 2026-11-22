@@ -1,6 +1,7 @@
 import { EMAIL, m, pct } from './data/site';
 import { useReveal } from './motion';
 import { work } from './data/projects';
+import { casesFr, copy, frProjects, ln, type Locale } from './i18n';
 
 type CaseStudy = {
   slug: string;
@@ -65,42 +66,47 @@ export function findCase(slug: string): CaseStudy | undefined {
   return cases.find(item => item.slug === slug);
 }
 
-export function CasePage({ slug }: { slug: string }) {
+export function CasePage({ slug, locale = 'en' }: { slug: string; locale?: Locale }) {
   useReveal();
-  const study = findCase(slug);
+  const c = copy[locale].casePage;
+  const home = ln(locale, '/');
+  const base = findCase(slug);
+  const local = locale === 'fr' ? casesFr[slug] : undefined;
+  const study = base && local ? { ...base, ...local } : base;
   const project = work.find(item => item.caseSlug === slug);
   if (!study || !project) {
     return (
       <section className="tile tile--light" data-reveal="pending">
         <div className="wrap">
-          <h1 className="display-lg">Not found</h1>
+          <h1 className="display-lg">{c.notFound}</h1>
           <p>
-            <a href="/">Back to the portfolio</a>
+            <a href={home}>{c.backShort}</a>
           </p>
         </div>
       </section>
     );
   }
-  const { name, kicker, live, code } = project;
+  const { name, live, code } = project;
+  const kicker = locale === 'fr' ? frProjects[name]?.kicker ?? project.kicker : project.kicker;
   return (
     <>
-      <nav className="global-nav" aria-label="Primary">
-        <a className="brand" href="/">
+      <nav className="global-nav" aria-label={copy[locale].nav.label}>
+        <a className="brand" href={home}>
           Youcef Chehboub
         </a>
         <div className="nav-links">
-          <a href="/">All work</a>
-          <a href="/experience/">Experience</a>
-          <a href="/stack/">Stack</a>
-          <a href={`mailto:${EMAIL}`}>Contact</a>
+          <a href={home}>{c.allWork}</a>
+          <a href={ln(locale, '/experience/')}>{copy[locale].nav.experience}</a>
+          <a href={ln(locale, '/stack/')}>{copy[locale].nav.stack}</a>
+          <a href={`mailto:${EMAIL}`}>{copy[locale].nav.contact}</a>
         </div>
       </nav>
 
       <section className="tile tile--light">
         <div className="wrap">
           <div className="case-header">
-            <a href="/">← Back to the portfolio</a>
-            <a href="/">All work</a>
+            <a href={home}>{c.back}</a>
+            <a href={home}>{c.allWork}</a>
           </div>
           <div className="stack" style={{ alignItems: 'flex-start', textAlign: 'left' }}>
             <p className="caption muted">{kicker}</p>
@@ -109,21 +115,21 @@ export function CasePage({ slug }: { slug: string }) {
             <div className="actions" style={{ justifyContent: 'flex-start' }}>
               {live ? (
                 <a className="btn btn--primary" href={live} target="_blank" rel="noreferrer">
-                  Open live
+                  {copy[locale].home.openLive}
                 </a>
               ) : null}
               {code ? (
                 <a className="btn btn--secondary" href={code} target="_blank" rel="noreferrer">
-                  Read the code
+                  {copy[locale].home.readCode}
                 </a>
               ) : null}
             </div>
             {study.packages ? (
               <p className="caption">
-                Published on{' '}
+                {c.publishedOn}{' '}
                 {study.packages.map(([label, href], index) => (
                   <span key={label}>
-                    {index > 0 ? ' and ' : ''}
+                    {index > 0 ? c.and : ''}
                     <a href={href} target="_blank" rel="noreferrer">
                       {label}
                     </a>
@@ -151,12 +157,12 @@ export function CasePage({ slug }: { slug: string }) {
 
       <section className="tile tile--dark">
         <div className="wrap">
-          <h2 className="display-lg">Limits</h2>
+          <h2 className="display-lg">{c.limits}</h2>
           <p className="lead" style={{ marginTop: 17 }}>
             {study.limits}
           </p>
           <dl style={{ marginTop: 32 }}>
-            <dt>Reproduce</dt>
+            <dt>{c.reproduce}</dt>
             <dd>{study.reproduce}</dd>
           </dl>
         </div>
@@ -165,8 +171,8 @@ export function CasePage({ slug }: { slug: string }) {
       <footer className="footer">
         <div className="wrap">
           <p className="heading">Youcef Chehboub</p>
-          <a href="/">Back to the portfolio</a>
-          <p className="fine muted">Copyright © 2026 Youcef Chehboub. All rights reserved.</p>
+          <a href={home}>{c.backShort}</a>
+          <p className="fine muted">{c.copyright}</p>
         </div>
       </footer>
     </>

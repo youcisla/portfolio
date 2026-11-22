@@ -139,6 +139,8 @@ export const ROUTE_META = {
     },
   },
   '/work/sentio/': {
+    lang: 'en',
+    alternate: { en: '/work/sentio/', fr: '/fr/work/sentio/' },
     title: 'Sentio — multi-agent mediation, case study',
     description:
       'How a multi-agent product turns two private accounts into one shared write-up: database-level privacy, crisis detection before generation, and a page that stays consistent.',
@@ -146,6 +148,8 @@ export const ROUTE_META = {
     jsonLd: article('Sentio — multi-agent mediation', 'Case study of a multi-agent mediation product.', '/work/sentio/', '2026-11-17', '2026-11-19', [['Home', '/'], ['Work', '/'], ['Sentio', '/work/sentio/']]),
   },
   '/work/agent-foundry/': {
+    lang: 'en',
+    alternate: { en: '/work/agent-foundry/', fr: '/fr/work/agent-foundry/' },
     title: 'Agent Foundry — skills, roles and quality gates',
     description:
       'An MIT-licensed agent toolkit: a skill library, three agent roles, a Python orchestrator, a judge on a written rubric and quality gates that run as checks.',
@@ -153,6 +157,8 @@ export const ROUTE_META = {
     jsonLd: article('Agent Foundry — skills, roles and quality gates', 'Case study of an agent skill library and orchestrator.', '/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Home', '/'], ['Work', '/'], ['Agent Foundry', '/work/agent-foundry/']]),
   },
   '/work/tradebot/': {
+    lang: 'en',
+    alternate: { en: '/work/tradebot/', fr: '/fr/work/tradebot/' },
     title: 'TradeBot — a trading system measured over 1,074 positions',
     description:
       'A trading agent measured over a committed run of 1,074 positions, with real per-bar costs, a frozen holdout and a risk envelope that cannot be widened at runtime.',
@@ -209,6 +215,33 @@ export const ROUTE_META = {
       isPartOf: SITE,
       inLanguage: 'fr-FR',
     },
+  },
+  '/fr/work/sentio/': {
+    lang: 'fr',
+    alternate: { en: '/work/sentio/', fr: '/fr/work/sentio/' },
+    title: 'Sentio — médiation multi-agents, étude de cas',
+    description:
+      'Comment un produit multi-agents transforme deux comptes privés en une synthèse commune : confidentialité au niveau de la base, détection de crise avant génération, et une page qui reste cohérente.',
+    updated: '2026-11-19',
+    jsonLd: article('Sentio — médiation multi-agents', 'Étude de cas d’un produit de médiation multi-agents.', '/fr/work/sentio/', '2026-11-17', '2026-11-19', [['Accueil', '/fr/'], ['Projets', '/fr/'], ['Sentio', '/fr/work/sentio/']]),
+  },
+  '/fr/work/agent-foundry/': {
+    lang: 'fr',
+    alternate: { en: '/work/agent-foundry/', fr: '/fr/work/agent-foundry/' },
+    title: 'Agent Foundry — compétences, rôles et garde-fous de qualité',
+    description:
+      'Une boîte à outils d’agents sous licence MIT : bibliothèque de compétences, trois rôles d’agents, orchestrateur Python, juge sur grille écrite et garde-fous exécutés comme des vérifications.',
+    updated: '2026-11-19',
+    jsonLd: article('Agent Foundry — compétences, rôles et garde-fous', 'Étude de cas d’une bibliothèque de compétences et de son orchestrateur.', '/fr/work/agent-foundry/', '2026-11-17', '2026-11-19', [['Accueil', '/fr/'], ['Projets', '/fr/'], ['Agent Foundry', '/fr/work/agent-foundry/']]),
+  },
+  '/fr/work/tradebot/': {
+    lang: 'fr',
+    alternate: { en: '/work/tradebot/', fr: '/fr/work/tradebot/' },
+    title: 'TradeBot — un système de trading mesuré sur 1 074 positions',
+    description:
+      'Un agent de trading mesuré sur une exécution versionnée de 1 074 positions, avec les coûts réels par barre, une réserve figée et une enveloppe de risque impossible à élargir à l’exécution.',
+    updated: '2026-11-19',
+    jsonLd: article('TradeBot — un système de trading mesuré sur 1 074 positions', 'Étude de cas d’un système de trading mesuré.', '/fr/work/tradebot/', '2026-11-17', '2026-11-19', [['Accueil', '/fr/'], ['Projets', '/fr/'], ['TradeBot', '/fr/work/tradebot/']]),
   },
 };
 

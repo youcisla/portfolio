@@ -25,7 +25,7 @@ export function Root({ path }: { path: string }) {
           Skip to content
         </a>
         <main id="main">
-          <CasePage slug={match[1]} />
+          <CasePage slug={match[1]} locale={locale} />
         </main>
       </>
     ) : route === '/notes/agent-evaluation/' ? (

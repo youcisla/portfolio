@@ -81,7 +81,7 @@ function ProjectTile({ project, index, locale }: { project: Project; index: numb
         </div>
         <div className="actions">
           {project.caseSlug ? (
-            <a className="btn btn--primary" href={`/work/${project.caseSlug}/`} onClick={() => track('case_study_open', { slug: project.caseSlug ?? '' })}>
+            <a className="btn btn--primary" href={ln(locale, `/work/${project.caseSlug}/`)} onClick={() => track('case_study_open', { slug: project.caseSlug ?? '' })}>
               {c.caseStudy}
             </a>
           ) : null}
