@@ -192,8 +192,10 @@ test('matrix rain paints while visible and stops when hidden or off-screen', asy
   await expect(canvas).toHaveAttribute('data-running', 'true');
   expect(Number(await canvas.getAttribute('data-columns'))).toBeGreaterThan(10);
   const frames = () => canvas.evaluate(node => Number(node.dataset.frames ?? '0'));
+  // Sampled immediately after `load`, the first rAF may not have ticked on a slow
+  // runner. Wait for the paint rather than asserting it happened within microseconds.
+  await expect.poll(frames, { timeout: 5000 }).toBeGreaterThan(0);
   const first = await frames();
-  expect(first).toBeGreaterThan(0);
   await page.waitForTimeout(400);
   expect(await frames()).toBeGreaterThan(first);
   await page.evaluate(() => {
