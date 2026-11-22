@@ -15,7 +15,16 @@ const metaTag = (attr, key, value) => `<meta ${attr}="${key}" content="${escape(
 
 function applyHead(page, route, meta) {
   const url = `${BASE}${route}`;
+  const lang = meta.lang ?? 'en';
+  const alternates = meta.alternate
+    ? [
+        `<link rel="alternate" hreflang="en" href="${BASE}${meta.alternate.en}" />`,
+        `<link rel="alternate" hreflang="fr" href="${BASE}${meta.alternate.fr}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${BASE}${meta.alternate.en}" />`,
+      ].join('\n    ')
+    : '';
   const out = page
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(meta.title)}</title>`)
     .replace(/<meta\s+name="description"[\s\S]*?\/>/, metaTag('name', 'description', meta.description))
     .replace(/<meta\s+property="og:title"[\s\S]*?\/>/, metaTag('property', 'og:title', meta.title))
@@ -30,10 +39,11 @@ function applyHead(page, route, meta) {
       /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
       `<script type="application/ld+json">${JSON.stringify(meta.jsonLd)}</script>`,
     );
-  if (!out.includes(`<title>${escape(meta.title)}</title>`)) {
+  const withAlternates = alternates ? out.replace('</head>', `  ${alternates}\n  </head>`) : out;
+  if (!withAlternates.includes(`<title>${escape(meta.title)}</title>`)) {
     throw new Error(`prerender: title not applied for ${route}`);
   }
-  return out;
+  return withAlternates;
 }
 
 for (const route of routes) {
@@ -49,13 +59,28 @@ for (const route of routes) {
 
 const urls = routes
   .map(route => {
-    const { updated } = ROUTE_META[route];
-    return `  <url><loc>${BASE}${route}</loc>${updated ? `<lastmod>${updated}</lastmod>` : ''}</url>`;
+    const { updated, alternate } = ROUTE_META[route];
+    const links = alternate
+      ? [
+          `    <xhtml:link rel="alternate" hreflang="en" href="${BASE}${alternate.en}" />`,
+          `    <xhtml:link rel="alternate" hreflang="fr" href="${BASE}${alternate.fr}" />`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${alternate.en}" />`,
+        ].join('\n')
+      : '';
+    return [
+      '  <url>',
+      `    <loc>${BASE}${route}</loc>`,
+      updated ? `    <lastmod>${updated}</lastmod>` : '',
+      links,
+      '  </url>',
+    ]
+      .filter(Boolean)
+      .join('\n');
   })
   .join('\n');
 writeFileSync(
   'dist/sitemap.xml',
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
 );
 console.log(`prerender: sitemap with ${routes.length} routes`);
 

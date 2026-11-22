@@ -8,7 +8,9 @@
         "http://localhost/stack/",
         "http://localhost/work/sentio/",
         "http://localhost/work/agent-foundry/",
-        "http://localhost/work/tradebot/"
+        "http://localhost/work/tradebot/",
+        "http://localhost/fr/",
+        "http://localhost/fr/notes/agent-evaluation/"
       ],
       "numberOfRuns": 5
     },

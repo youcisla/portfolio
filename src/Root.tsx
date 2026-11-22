@@ -3,6 +3,7 @@ import { SpeedInsights } from '@vercel/speed-insights/react';
 import { App, type Tab } from './App';
 import { CasePage } from './CasePage';
 import { NotePage } from './NotePage';
+import type { Locale } from './i18n';
 
 const TAB_ROUTES: Record<string, Tab> = {
   '/': 'work',
@@ -13,7 +14,10 @@ const TAB_ROUTES: Record<string, Tab> = {
 
 export function Root({ path }: { path: string }) {
   const normal = path.endsWith('/') ? path : `${path}/`;
-  const match = normal.match(/^\/work\/([^/]+)\/$/);
+  const locale: Locale = normal.startsWith('/fr/') ? 'fr' : 'en';
+  // Case studies are English-only; every other route exists in both trees.
+  const route = locale === 'fr' ? `/${normal.slice(4)}` : normal;
+  const match = route.match(/^\/work\/([^/]+)\/$/);
   const content =
     match && match[1] ? (
       <>
@@ -24,10 +28,10 @@ export function Root({ path }: { path: string }) {
           <CasePage slug={match[1]} />
         </main>
       </>
-    ) : normal === '/notes/agent-evaluation/' ? (
-      <NotePage />
+    ) : route === '/notes/agent-evaluation/' ? (
+      <NotePage locale={locale} />
     ) : (
-      <App tab={TAB_ROUTES[normal] ?? 'work'} />
+      <App tab={TAB_ROUTES[route] ?? 'work'} locale={locale} />
     );
 
   return (

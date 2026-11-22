@@ -33,6 +33,22 @@ const PERSON = {
   ],
 };
 
+const PERSON_FR = {
+  ...PERSON,
+  jobTitle: ['Ingénieur IA', 'Développeur full-stack', 'Ingénieur en automatisation'],
+  knowsAbout: [
+    'ingénierie IA',
+    'systèmes multi-agents',
+    'évaluation d’agents',
+    'Symfony',
+    'SQL Server',
+    'TypeScript',
+    'Python',
+    'automatisation des workflows',
+    'pipelines de données',
+  ],
+};
+
 const breadcrumb = (trail) => ({
   '@type': 'BreadcrumbList',
   itemListElement: trail.map(([name, path], index) => ({
@@ -74,6 +90,8 @@ const article = (headline, description, path, published, updated, trail) => ({
 
 export const ROUTE_META = {
   '/': {
+    lang: 'en',
+    alternate: { en: '/', fr: '/fr/' },
     title: 'Youcef Chehboub — AI Engineer and Full-Stack Developer',
     description:
       'AI engineer, full-stack developer and automation engineer in Fontainebleau, France. Enterprise platforms at INSEAD, multi-agent products, and every metric published with its source.',
@@ -81,6 +99,8 @@ export const ROUTE_META = {
     jsonLd: { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: PERSON },
   },
   '/experience/': {
+    lang: 'en',
+    alternate: { en: '/experience/', fr: '/fr/experience/' },
     title: 'Experience — Youcef Chehboub, AI and Platform Engineer',
     description:
       'Systems Analyst at INSEAD building Symfony and SQL Server platforms, freelance AI engineering since 2024, and a record of training four interns and two apprentices.',
@@ -88,6 +108,8 @@ export const ROUTE_META = {
     jsonLd: page('Experience', 'Roles held and people trained, by Youcef Chehboub.', [['Home', '/'], ['Experience', '/experience/']]),
   },
   '/stack/': {
+    lang: 'en',
+    alternate: { en: '/stack/', fr: '/fr/stack/' },
     title: 'Stack — languages, tools and contribution history',
     description:
       'Languages and tools measured from public GitHub repositories, plus a contribution calendar that changes daily. No stack list typed by hand.',
@@ -95,6 +117,8 @@ export const ROUTE_META = {
     jsonLd: page('Stack', 'Technology measured from public repositories.', [['Home', '/'], ['Stack', '/stack/']]),
   },
   '/notes/agent-evaluation/': {
+    lang: 'en',
+    alternate: { en: '/notes/agent-evaluation/', fr: '/fr/notes/agent-evaluation/' },
     title: 'How to evaluate an AI agent before you let it act',
     description:
       'Measure routing before answer quality, freeze a holdout before tuning, write the rubric before the judge reads anything, and make every quality gate run on commit.',
@@ -134,6 +158,57 @@ export const ROUTE_META = {
       'A trading agent measured over a committed run of 1,074 positions, with real per-bar costs, a frozen holdout and a risk envelope that cannot be widened at runtime.',
     updated: '2026-11-19',
     jsonLd: article('TradeBot — a trading system measured over 1,074 positions', 'Case study of a measured trading system.', '/work/tradebot/', '2026-11-17', '2026-11-19', [['Home', '/'], ['Work', '/'], ['TradeBot', '/work/tradebot/']]),
+  },
+
+  '/fr/': {
+    lang: 'fr',
+    alternate: { en: '/', fr: '/fr/' },
+    title: 'Youcef Chehboub — Ingénieur IA et développeur full-stack',
+    description:
+      'Ingénieur IA, développeur full-stack et ingénieur en automatisation à Fontainebleau. Plateformes d’entreprise à l’INSEAD, produits multi-agents, et chaque chiffre publié avec sa source.',
+    updated: '2026-11-21',
+    jsonLd: { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: PERSON_FR },
+  },
+  '/fr/experience/': {
+    lang: 'fr',
+    alternate: { en: '/experience/', fr: '/fr/experience/' },
+    title: 'Parcours — Youcef Chehboub, ingénieur IA et plateforme',
+    description:
+      'Analyste systèmes à l’INSEAD sur des plateformes Symfony et SQL Server, ingénieur IA indépendant depuis 2024, et un suivi de formation de quatre stagiaires et deux alternants.',
+    updated: '2026-11-21',
+    jsonLd: page('Parcours', 'Postes occupés et personnes formées, par Youcef Chehboub.', [['Accueil', '/fr/'], ['Parcours', '/fr/experience/']]),
+  },
+  '/fr/stack/': {
+    lang: 'fr',
+    alternate: { en: '/stack/', fr: '/fr/stack/' },
+    title: 'Stack — langages, outils et historique de contributions',
+    description:
+      'Langages et outils mesurés depuis des dépôts GitHub publics, avec un calendrier de contributions qui évolue chaque jour. Aucune liste saisie à la main.',
+    updated: '2026-11-21',
+    jsonLd: page('Stack', 'Technologies mesurées depuis des dépôts publics.', [['Accueil', '/fr/'], ['Stack', '/fr/stack/']]),
+  },
+  '/fr/notes/agent-evaluation/': {
+    lang: 'fr',
+    alternate: { en: '/notes/agent-evaluation/', fr: '/fr/notes/agent-evaluation/' },
+    title: 'Comment évaluer un agent IA avant de le laisser agir',
+    description:
+      'Mesurer le routage avant la qualité des réponses, figer une réserve avant le réglage, écrire la grille avant que le juge ne lise, et faire tourner chaque garde-fou à chaque commit.',
+    updated: '2026-11-20',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: 'Comment évaluer un agent IA avant de le laisser agir',
+      description:
+        'Une méthode d’évaluation pour agents IA : précision de routage sur un ensemble figé, grille écrite et garde-fous qui s’exécutent.',
+      author: PERSON_FR,
+      publisher: PERSON_FR,
+      url: `${BASE}/fr/notes/agent-evaluation/`,
+      mainEntityOfPage: `${BASE}/fr/notes/agent-evaluation/`,
+      datePublished: '2026-11-20',
+      dateModified: '2026-11-20',
+      isPartOf: SITE,
+      inLanguage: 'fr-FR',
+    },
   },
 };
 

@@ -62,7 +62,13 @@ test('every rendered number comes from the claims ledger', async ({ page }) => {
       return clone.innerText;
     });
     // Licence names such as "Apache-2.0" are identifiers, not measurements.
-    const tokens = text.replace(/Apache-\d+\.\d+/g, '').match(/\d[\d,.]*/g) ?? [];
+    const tokens =
+      text
+        .replace(/Apache-\d+\.\d+/g, '')
+        // French groups thousands with a space, which the tokenizer would split into
+        // "1" and "074". Rejoin so the whole figure is still checked against the ledger.
+        .replace(/(\d)[\s  ](?=\d{3}(?!\d))/g, '$1')
+        .match(/\d[\d,.]*/g) ?? [];
     const strays = tokens.filter(
       token => !isYearOrSmallCount(token) && !ledger.has(token.replace(/[.,]+$/, '')),
     );
