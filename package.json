@@ -21,7 +21,8 @@
     "sync:check": "node scripts/sync-github.mjs --dry-run",
     "sync:selftest": "node scripts/sync-github.mjs --self-test",
     "seo:indexnow": "node scripts/indexnow.mjs",
-    "seo:crawl": "node scripts/seo-crawl.mjs"
+    "seo:crawl": "node scripts/seo-crawl.mjs",
+    "legal:verify": "node scripts/verify-legal.mjs"
   },
   "keywords": [],
   "author": "Youcef Chehboub",

@@ -4,6 +4,7 @@ export const ROUTES_EN = [
   '/stack/',
   '/notes/agent-evaluation/',
   '/hire/',
+  '/mentions-legales/',
   '/work/sentio/',
   '/work/agent-foundry/',
   '/work/tradebot/',

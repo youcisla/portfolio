@@ -392,7 +392,9 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           <br />
           <a href={CV_FR} onClick={() => track('cv_download', { language: 'fr' })}>{c.cvFr}</a>
         </div>
-        <p className="fine muted">{c.copyright}</p>
+        <p className="fine muted">
+          {c.copyright} <a href="/mentions-legales/">Mentions légales</a>
+        </p>
       </div>
     </footer>
   );

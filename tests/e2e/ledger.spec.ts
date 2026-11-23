@@ -49,6 +49,9 @@ const isYearOrSmallCount = (token: string) =>
 
 test('every rendered number comes from the claims ledger', async ({ page }) => {
   for (const route of ROUTES) {
+    // The legal page carries a host's registered address and a revision date, not claims
+    // about the work, so there is no ledger value for them to match.
+    if (route === '/mentions-legales/') continue;
     await page.goto(route);
     await page.waitForFunction(() => document.getAnimations().every(a => a.effect?.getTiming().iterations === Infinity || a.timeline !== document.timeline || a.playState !== 'running'));
     await page.waitForTimeout(900);

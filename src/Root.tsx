@@ -4,6 +4,7 @@ import { App, type Tab } from './App';
 import { CasePage } from './CasePage';
 import { NotePage } from './NotePage';
 import { HirePage } from './HirePage';
+import { LegalPage } from './LegalPage';
 import type { Locale } from './i18n';
 
 const TAB_ROUTES: Record<string, Tab> = {
@@ -33,6 +34,8 @@ export function Root({ path }: { path: string }) {
       <NotePage locale={locale} />
     ) : route === '/hire/' ? (
       <HirePage locale={locale} />
+    ) : route === '/mentions-legales/' ? (
+      <LegalPage />
     ) : (
       <App tab={TAB_ROUTES[route] ?? 'work'} locale={locale} />
     );

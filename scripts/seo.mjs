@@ -187,6 +187,14 @@ export const ROUTE_META = {
     updated: '2026-11-22',
     jsonLd: service('Hire an AI engineer', 'Agent systems, full-stack platforms and data pipelines with the evaluation that proves they work.', '/hire/', [['Home', '/'], ['Hire', '/hire/']]),
   },
+  '/mentions-legales/': {
+    lang: 'fr',
+    title: 'Mentions légales — Youcef Chehboub',
+    description:
+      'Éditeur, hébergeur, propriété intellectuelle et traitement des données personnelles du site de Youcef Chehboub.',
+    updated: '2026-11-23',
+    jsonLd: page('Mentions légales', 'Informations légales du site.', [['Accueil', '/fr/'], ['Mentions légales', '/mentions-legales/']]),
+  },
   '/work/sentio/': {
     lang: 'en',
     alternate: { en: '/work/sentio/', fr: '/fr/work/sentio/' },
