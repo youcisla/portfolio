@@ -35,8 +35,8 @@ const statsFor = (locale: Locale) => {
   ];
 };
 
-const topLanguages = stack.languages;
-const topTools = stack.tools;
+const languages = stack.languages;
+const tools = stack.tools;
 
 const HARNESSES = [
   'Claude Code',
@@ -48,6 +48,41 @@ const HARNESSES = [
   'Hermes Agent',
   'Unsloth',
 ];
+
+/* An endless row. The list is rendered twice and translated by exactly one copy, so the
+   loop is seamless; the second copy is hidden from assistive tech. Hovering or focusing
+   pauses it, and reduced motion turns it into a wrapped static list. */
+function Marquee({
+  items,
+  duration,
+  label,
+  motionName,
+}: {
+  items: string[];
+  duration: number;
+  label: string;
+  motionName?: string;
+}) {
+  return (
+    <div
+      className="marquee"
+      data-motion={motionName}
+      style={{ '--marquee-duration': `${duration}s` } as CSSProperties}
+      aria-label={`${label}: ${items.join(', ')}`}
+      role="group"
+    >
+      <div className="marquee-track">
+        {[0, 1].map(copy => (
+          <ul className="marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+            {items.map(item => (
+              <li key={`${copy}-${item}`}>{item}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ProjectTile({ project, index, locale }: { project: Project; index: number; locale: Locale }) {
   const c = copy[locale].home;
@@ -319,46 +354,14 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
                 <p className="caption">
                   {c.stack.measured(stack.measured_at, stack.repositories)}
                 </p>
-                <div className="chips chips--lang">
-                  {topLanguages.map((language, index) => (
-                    <span
-                      key={language.name}
-                      className="chip chip--lang"
-                      style={{ '--delay': `${index * 45}ms` } as CSSProperties}
-                    >
-                      <span className="chip-name">{language.name}</span>
-                      <span className="chip-pct">{(language.share * 100).toFixed(1)}%</span>
-                      <i
-                        className="chip-bar"
-                        style={{ '--share': `${(language.share * 100).toFixed(1)}%` } as CSSProperties}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  ))}
-                </div>
-                <ul className="stack-tools" data-motion="stack-wrap" aria-label={`${c.stack.toolsLabel}: ${topTools.map(tool => tool.name).join(', ')}`}>
-                  {topTools.map((tool, index) => (
-                    <li key={tool.name} style={{ '--delay': `${index * 30}ms` } as CSSProperties}>
-                      {tool.name}
-                    </li>
-                  ))}
-                </ul>
+                <Marquee items={languages.map(language => language.name)} duration={70} label={c.stack.languagesLabel} />
+                <Marquee items={tools.map(tool => tool.name)} duration={110} label={c.stack.toolsLabel} motionName="stack-wrap" />
                 <p className="caption">
                   {c.stack.alsoUsed} {extraSkills.tools.join(', ')}.
                 </p>
 
                 <h3 className="stack-sub">{c.stack.harnesses}</h3>
-                <div className="chips chips--harness">
-                  {HARNESSES.map((name, index) => (
-                    <span
-                      key={name}
-                      className="chip chip--harness"
-                      style={{ '--delay': `${index * 60}ms` } as CSSProperties}
-                    >
-                      {name}
-                    </span>
-                  ))}
-                </div>
+                <Marquee items={HARNESSES} duration={45} label={c.stack.harnesses} />
                 <p className="caption">
                   {c.stack.reading(stack.n8n.workflows)}
                 </p>

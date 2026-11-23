@@ -175,13 +175,28 @@ test('button press gives immediate 150ms feedback', async ({ page }) => {
   await page.mouse.up();
 });
 
-test('stack tools wrap in place without sideways scroll', async ({ page }) => {
+test('stack tools scroll inside their own window, not the page', async ({ page }) => {
   await page.goto('/stack/');
   const tools = page.locator('[data-motion="stack-wrap"]');
   await tools.scrollIntoViewIfNeeded();
-  await expect(tools.locator('li')).toHaveCount(stack.tools.length);
-  const overflow = await tools.evaluate(node => node.scrollWidth - node.clientWidth);
-  expect(overflow).toBeLessThanOrEqual(1);
+  // The row is rendered twice so the loop has no seam; the copy is hidden from assistive tech.
+  await expect(tools.locator('.marquee-group:not([aria-hidden]) li')).toHaveCount(stack.tools.length);
+  expect(await tools.evaluate(node => getComputedStyle(node).overflowX)).toBe('hidden');
+  expect(await tools.evaluate(node => node.scrollWidth > node.clientWidth)).toBe(true);
+  const pageOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(pageOverflow).toBeLessThanOrEqual(1);
+});
+
+test('marquee rows stop moving under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/stack/');
+  const track = page.locator('[data-motion="stack-wrap"] .marquee-track');
+  await track.scrollIntoViewIfNeeded();
+  expect(await track.evaluate(node => getComputedStyle(node).animationName)).toBe('none');
+  // The duplicate copy is removed so the wrapped list does not repeat every tool.
+  await expect(page.locator('[data-motion="stack-wrap"] .marquee-group[aria-hidden="true"]')).toBeHidden();
 });
 
 test('matrix rain paints while visible and stops when hidden or off-screen', async ({ page }) => {

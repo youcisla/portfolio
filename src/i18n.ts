@@ -103,6 +103,7 @@ const en = {
     whatIUse: 'What I use',
     measured: (date: string, repositories: number) =>
       `Measured ${date} from ${repositories} owned repositories, public and private: language bytes from the GitHub API, tools from repository manifests; the snapshot is src/data/stack.json.`,
+    languagesLabel: 'Languages',
     toolsLabel: 'Tools',
     alsoUsed: 'Also used, declared rather than measured from these repositories:',
     harnesses: 'Harnesses I have run',
@@ -212,6 +213,7 @@ const fr: typeof en = {
     whatIUse: "Ce que j'utilise",
     measured: (date: string, repositories: number) =>
       `Mesuré le ${date} sur ${repositories} dépôts m'appartenant, publics et privés : octets par langage via l'API GitHub, outils via les manifestes des dépôts ; l'instantané est src/data/stack.json.`,
+    languagesLabel: 'Langages',
     toolsLabel: 'Outils',
     alsoUsed: 'Également utilisés, déclarés et non mesurés sur ces dépôts :',
     harnesses: "Harnais que j'ai utilisés",

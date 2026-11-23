@@ -121,22 +121,40 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 }
 /* Stack: language chips carry their share as a bar that fills on reveal. */
 .stack-sub { margin: 8px 0 0; font-size: 13px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--on-dark-3); font-family: var(--font-mono); }
-.chip--lang { position: relative; display: inline-flex; align-items: baseline; gap: 8px; overflow: hidden; padding: 7px 11px 9px; }
-.chip-name { color: var(--on-dark); }
-.chip-pct { color: var(--on-dark-3); font-variant-numeric: tabular-nums; }
-.chip-bar { position: absolute; inset: auto 0 0 0; height: 2px; width: var(--share, 0%); background: #c9f36a; transform: scaleX(0); transform-origin: left; }
-#skills[data-reveal="shown"] .chip-bar { animation: chip-fill 700ms var(--ease-out) forwards; animation-delay: var(--delay, 0ms); }
-@keyframes chip-fill { to { transform: scaleX(1); } }
-.chip--harness { transform: translateY(6px); opacity: 0; }
-#skills[data-reveal="shown"] .chip--harness { animation: harness-in 500ms var(--ease-out) forwards; animation-delay: var(--delay, 0ms); }
-@keyframes harness-in { to { transform: none; opacity: 1; } }
-@media (hover: hover) and (pointer: fine) {
-  .chip--harness:hover { border-color: #c9f36a; color: #c9f36a; }
-  .chip--lang:hover .chip-pct { color: #c9f36a; }
+
+/* Endless row: two identical copies, translated by exactly one, so the seam is invisible.
+   Clipped by the container, never by the page, so nothing scrolls sideways. */
+.marquee {
+  /* A flex child defaults to min-width:auto and would grow to the track's full width
+     instead of clipping it. */
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  margin: 6px 0 2px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
+.marquee-track { display: flex; width: max-content; animation: marquee-shift var(--marquee-duration, 60s) linear infinite; }
+.marquee-group { display: flex; flex: 0 0 auto; margin: 0; padding: 0; list-style: none; }
+.marquee-group li {
+  margin-right: 28px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 2.4;
+  color: var(--body-muted);
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee-shift { to { transform: translateX(-50%); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .chip--harness { opacity: 1; transform: none; }
-  .chip-bar { transform: none; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  /* Block, not a flex row: the group refuses to shrink, so the list must wrap inside a
+     full-width box rather than run past the edge and be clipped. */
+  .marquee-track { display: block; animation: none; width: 100%; }
+  .marquee-group { width: 100%; flex-wrap: wrap; row-gap: 4px; }
+  .marquee-group[aria-hidden="true"] { display: none; }
 }
 /* Prose that sits in a normal section rather than the article column. */
 .note-body { max-width: 70ch; margin-bottom: 14px; color: var(--ink-2); font-size: 17px; line-height: 1.6; }
