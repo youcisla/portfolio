@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Preloaded so the swap happens before first paint; without this the chip rows and
+         prose reflow when the webfonts land, which is the site's largest layout shift. -->
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/pt-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Youcef Chehboub — AI Engineer, Full-Stack Developer, Automation Engineer</title>
     <meta
       name="description"
