@@ -1,0 +1,19 @@
+{
+  "currency": "EUR",
+  "unit": "day",
+  "day_rate_from": 750,
+  "day_rate_ceiling": 850,
+  "updated_at": "2026-11-23",
+  "basis": {
+    "ai_llm_median": 810,
+    "ai_llm_iqr_low": 690,
+    "ai_llm_iqr_high": 930,
+    "data_science_median": 630,
+    "market_average_it": 520,
+    "sources": [
+      "https://tjmetre.fr/statistiques-tjm-ia",
+      "https://barometre.freeland.com/famille/data-science-et-ml",
+      "https://basefreelance.fr/blog/tjm-freelance-it-2026/"
+    ]
+  }
+}
