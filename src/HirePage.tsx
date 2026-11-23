@@ -1,6 +1,6 @@
 import { Footer, Nav } from './App';
 import { CV, EMAIL } from './data/site';
-import { copy, hire, type Locale } from './i18n';
+import { copy, hire, hireStacks, ln, type Locale } from './i18n';
 import { useReveal } from './motion';
 
 export function HirePage({ locale = 'en' }: { locale?: Locale }) {
@@ -27,6 +27,20 @@ export function HirePage({ locale = 'en' }: { locale?: Locale }) {
                 ))}
               </div>
             ))}
+
+            <h2>{hireStacks[locale].h2}</h2>
+            <dl className="hire-stacks">
+              {hireStacks[locale].groups.map(group => (
+                <div key={group.label}>
+                  <dt>{group.label}</dt>
+                  <dd>{group.items}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="caption muted">
+              {hireStacks[locale].summary}{' '}
+              <a href={ln(locale, '/stack/')}>{locale === 'fr' ? 'Voir le détail' : 'See the full breakdown'}</a>.
+            </p>
 
             <h2>{h.emailLabel}</h2>
             <p>{h.cta}</p>

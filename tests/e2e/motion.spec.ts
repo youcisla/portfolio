@@ -179,7 +179,7 @@ test('stack tools wrap in place without sideways scroll', async ({ page }) => {
   await page.goto('/stack/');
   const tools = page.locator('[data-motion="stack-wrap"]');
   await tools.scrollIntoViewIfNeeded();
-  await expect(tools.locator('li')).toHaveCount(Math.min(24, stack.tools.length));
+  await expect(tools.locator('li')).toHaveCount(stack.tools.length);
   const overflow = await tools.evaluate(node => node.scrollWidth - node.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });

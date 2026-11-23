@@ -1,4 +1,5 @@
 import { m, pct } from './data/site';
+import stack from './data/stack.json';
 
 export type Locale = 'en' | 'fr';
 
@@ -98,11 +99,12 @@ const en = {
   },
   stack: {
     title: 'Stack',
-    sub: 'Measured from public repositories, not typed by hand.',
+    sub: 'Measured from my repositories, not typed by hand.',
     whatIUse: 'What I use',
     measured: (date: string, repositories: number) =>
-      `Measured ${date} from ${repositories} public repositories: language bytes from the GitHub API, tools from repository manifests; the snapshot is src/data/stack.json.`,
+      `Measured ${date} from ${repositories} owned repositories, public and private: language bytes from the GitHub API, tools from repository manifests; the snapshot is src/data/stack.json.`,
     toolsLabel: 'Tools',
+    alsoUsed: 'Also used, declared rather than measured from these repositories:',
     harnesses: 'Harnesses I have run',
     reading: (workflows: number) =>
       `I try new models the week they land, and check Hugging Face most days for what the community ships next. Also ${workflows} private n8n workflows (self-reported, not publicly reproducible).`,
@@ -206,11 +208,12 @@ const fr: typeof en = {
   },
   stack: {
     title: 'Stack',
-    sub: 'Mesuré depuis des dépôts publics, pas saisi à la main.',
+    sub: 'Mesuré depuis mes dépôts, pas saisi à la main.',
     whatIUse: "Ce que j'utilise",
     measured: (date: string, repositories: number) =>
-      `Mesuré le ${date} sur ${repositories} dépôts publics : octets par langage via l'API GitHub, outils via les manifestes des dépôts ; l'instantané est src/data/stack.json.`,
+      `Mesuré le ${date} sur ${repositories} dépôts m'appartenant, publics et privés : octets par langage via l'API GitHub, outils via les manifestes des dépôts ; l'instantané est src/data/stack.json.`,
     toolsLabel: 'Outils',
+    alsoUsed: 'Également utilisés, déclarés et non mesurés sur ces dépôts :',
     harnesses: "Harnais que j'ai utilisés",
     reading: (workflows: number) =>
       `J'essaie les nouveaux modèles la semaine de leur sortie, et je regarde Hugging Face presque tous les jours pour voir ce que la communauté publie ensuite. Également ${workflows} workflows n8n privés (déclaratif, non reproductible publiquement).`,
@@ -380,6 +383,31 @@ export const frEnablement: Record<string, { kind: string; level: string; outcome
 
 export type Copy = typeof en;
 
+export const hireStacks: Record<Locale, { h2: string; groups: Array<{ label: string; items: string }>; summary: string }> = {
+  en: {
+    h2: 'Stacks',
+    groups: [
+      { label: 'Languages', items: 'TypeScript, Python, PHP, Rust, Go, Java, Swift, C, C++, OCaml, Dart, Hack, Apex' },
+      { label: 'Data', items: 'T-SQL, PL/pgSQL, Spark, Kafka, pandas, NumPy, Jupyter, HDFS, Faiss' },
+      { label: 'Web', items: 'React, TypeScript, FastAPI, Pydantic, HTML, CSS, SCSS, Twig, Jinja, Framer Motion' },
+      { label: 'Platform', items: 'Docker Compose, GitHub Actions, Shell, PowerShell, Makefile, HCL, pytest, ruff, mypy' },
+      { label: 'Also used (declared)', items: 'Apache Airflow, Terraform' },
+    ],
+    summary: `All ${stack.languages.length} languages and ${stack.tools.length} tools, measured from ${stack.repositories} of my repositories, public and private.`,
+  },
+  fr: {
+    h2: 'Stacks',
+    groups: [
+      { label: 'Langages', items: 'TypeScript, Python, PHP, Rust, Go, Java, Swift, C, C++, OCaml, Dart, Hack, Apex' },
+      { label: 'Données', items: 'T-SQL, PL/pgSQL, Spark, Kafka, pandas, NumPy, Jupyter, HDFS, Faiss' },
+      { label: 'Web', items: 'React, TypeScript, FastAPI, Pydantic, HTML, CSS, SCSS, Twig, Jinja, Framer Motion' },
+      { label: 'Plateforme', items: 'Docker Compose, GitHub Actions, Shell, PowerShell, Makefile, HCL, pytest, ruff, mypy' },
+      { label: 'Également utilisés (déclarés)', items: 'Apache Airflow, Terraform' },
+    ],
+    summary: `Les ${stack.languages.length} langages et ${stack.tools.length} outils, mesurés sur ${stack.repositories} de mes dépôts, publics et privés.`,
+  },
+};
+
 export const hire: Record<Locale, { title: string; lead: string; sections: Array<{ h2: string; p: string[] }>; cta: string; ctaNote: string; emailLabel: string }> = {
   en: {
     title: 'Hire an AI engineer',
@@ -389,7 +417,7 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
         h2: 'What I build',
         p: [
           `Agent products with limited authority: schema-validated output, evaluation harnesses, human approval gates and audit trails. Sentio turns two private accounts into one shared write-up without exposing either side. Agent Foundry ships ${m.af_skills.value} skills, ${m.af_agents.value} agent roles and ${m.af_gates.value} verification gates.`,
-          'Full-stack platforms and the integrations behind them — enterprise Symfony and SQL Server work at INSEAD, React and TypeScript products elsewhere.',
+          'Full-stack platforms across the stacks the system needs: TypeScript and React, Python services with FastAPI and pandas, Rust and Go where throughput matters, and the enterprise leg — Symfony, SQL Server and PL/pgSQL at INSEAD, including the PeopleSoft to Salesforce data review.',
           'Data pipelines and automation: medallion lakehouses on HDFS with Airflow, Kafka and Spark, plus n8n workflows that generate and publish content on a schedule.',
         ],
       },
@@ -425,7 +453,7 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
         h2: 'Ce que je construis',
         p: [
           `Des produits à base d’agents à autorité limitée : sorties validées par schéma, harnais d’évaluation, validations humaines et pistes d’audit. Sentio transforme deux comptes privés en une synthèse commune sans exposer ni l’un ni l’autre. Agent Foundry embarque ${num('fr', m.af_skills.value)} compétences, ${num('fr', m.af_agents.value)} rôles d’agents et ${num('fr', m.af_gates.value)} garde-fous de vérification.`,
-          'Des plateformes full-stack et les intégrations qui les accompagnent — travail d’entreprise en Symfony et SQL Server à l’INSEAD, produits React et TypeScript ailleurs.',
+          'Des plateformes full-stack selon la stack dont le système a besoin : TypeScript et React, services Python avec FastAPI et pandas, Rust et Go là où le débit compte, et la partie entreprise — Symfony, SQL Server et PL/pgSQL à l’INSEAD, y compris la revue de données PeopleSoft vers Salesforce.',
           'Des pipelines de données et de l’automatisation : lacs de données en médaillon sur HDFS avec Airflow, Kafka et Spark, et des workflows n8n qui génèrent et publient du contenu selon un calendrier.',
         ],
       },

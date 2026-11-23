@@ -99,6 +99,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid #a7d74b; outline-offs
 .note-cta { margin-top: 36px; }
 /* Comparison table: the one structure an AI answer can lift whole. Wraps rather than
    scrolling sideways at 320px. */
+.hire-stacks { margin: 0 0 16px; }
+.hire-stacks div { padding: 10px 0; border-bottom: 1px solid var(--hairline); }
+.hire-stacks dt { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-48, #6e6e73); margin-bottom: 4px; }
+.hire-stacks dd { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
 .note-table-wrap { margin: 0 0 28px; }
 .note-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
 .note-table-caption { margin: 0 0 10px; font-size: 13px; color: var(--ink-48, #6e6e73); }

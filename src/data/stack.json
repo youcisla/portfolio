@@ -2,18 +2,18 @@
   "languages": [
     {
       "name": "TypeScript",
-      "bytes": 42821547,
-      "share": 0.3716
+      "bytes": 42868457,
+      "share": 0.3718
     },
     {
       "name": "HTML",
-      "bytes": 19781124,
-      "share": 0.1717
+      "bytes": 19781508,
+      "share": 0.1716
     },
     {
       "name": "Python",
       "bytes": 19117342,
-      "share": 0.1659
+      "share": 0.1658
     },
     {
       "name": "Jupyter Notebook",
@@ -22,8 +22,8 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 7747480,
-      "share": 0.0672
+      "bytes": 7760027,
+      "share": 0.0673
     },
     {
       "name": "PHP",
@@ -37,7 +37,7 @@
     },
     {
       "name": "CSS",
-      "bytes": 3133675,
+      "bytes": 3140372,
       "share": 0.0272
     },
     {
@@ -78,7 +78,7 @@
     {
       "name": "Swift",
       "bytes": 86447,
-      "share": 0.0008
+      "share": 0.0007
     },
     {
       "name": "Batchfile",
@@ -377,22 +377,22 @@
     },
     {
       "year": 2026,
-      "bytes": 107421307,
+      "bytes": 107487845,
       "languages": [
         {
           "name": "TypeScript",
-          "bytes": 41558737,
-          "share": 0.3869
+          "bytes": 41605647,
+          "share": 0.3871
         },
         {
           "name": "HTML",
-          "bytes": 18718863,
-          "share": 0.1743
+          "bytes": 18719247,
+          "share": 0.1742
         },
         {
           "name": "Python",
           "bytes": 17782635,
-          "share": 0.1655
+          "share": 0.1654
         },
         {
           "name": "Jupyter Notebook",
@@ -401,8 +401,8 @@
         },
         {
           "name": "JavaScript",
-          "bytes": 6034183,
-          "share": 0.0562
+          "bytes": 6046730,
+          "share": 0.0563
         },
         {
           "name": "PHP",
@@ -416,8 +416,8 @@
         },
         {
           "name": "CSS",
-          "bytes": 2733571,
-          "share": 0.0254
+          "bytes": 2740268,
+          "share": 0.0255
         },
         {
           "name": "Rust",
@@ -508,7 +508,7 @@
       "method": "repository language bytes at snapshot, attributed to repository creation year (approximation)"
     }
   ],
-  "languageTotal": 115224327,
+  "languageTotal": 115290865,
   "tools": [
     {
       "name": "GitHub Actions",
@@ -517,14 +517,6 @@
     {
       "name": "Docker Compose",
       "repos": 4
-    },
-    {
-      "name": "fastapi",
-      "repos": 3
-    },
-    {
-      "name": "httpx",
-      "repos": 3
     },
     {
       "name": "numpy",
@@ -539,23 +531,19 @@
       "repos": 3
     },
     {
-      "name": "pytest",
-      "repos": 3
-    },
-    {
       "name": "python-dotenv",
       "repos": 3
     },
     {
-      "name": "uvicorn",
-      "repos": 3
-    },
-    {
-      "name": "MetaTrader5",
+      "name": "fastapi",
       "repos": 2
     },
     {
-      "name": "mypy",
+      "name": "httpx",
+      "repos": 2
+    },
+    {
+      "name": "MetaTrader5",
       "repos": 2
     },
     {
@@ -567,11 +555,7 @@
       "repos": 2
     },
     {
-      "name": "pytest-cov",
-      "repos": 2
-    },
-    {
-      "name": "pytest-mock",
+      "name": "pytest",
       "repos": 2
     },
     {
@@ -591,12 +575,88 @@
       "repos": 2
     },
     {
-      "name": "ruff",
+      "name": "tzdata",
       "repos": 2
     },
     {
-      "name": "tzdata",
+      "name": "uvicorn",
       "repos": 2
+    },
+    {
+      "name": "@axe-core/playwright",
+      "repos": 1
+    },
+    {
+      "name": "@clerk/nextjs",
+      "repos": 1
+    },
+    {
+      "name": "@lhci/cli",
+      "repos": 1
+    },
+    {
+      "name": "@react-three/drei",
+      "repos": 1
+    },
+    {
+      "name": "@react-three/fiber",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/2d",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/cli",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/core",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/renderer",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/ui",
+      "repos": 1
+    },
+    {
+      "name": "@revideo/vite-plugin",
+      "repos": 1
+    },
+    {
+      "name": "@sentry/nextjs",
+      "repos": 1
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "repos": 1
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "repos": 1
+    },
+    {
+      "name": "@testing-library/dom",
+      "repos": 1
+    },
+    {
+      "name": "@testing-library/react",
+      "repos": 1
+    },
+    {
+      "name": "@upstash/ratelimit",
+      "repos": 1
+    },
+    {
+      "name": "@upstash/redis",
+      "repos": 1
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "repos": 1
     },
     {
       "name": "aiohttp",
@@ -615,23 +675,11 @@
       "repos": 1
     },
     {
-      "name": "argon2-cffi",
-      "repos": 1
-    },
-    {
       "name": "bcrypt",
       "repos": 1
     },
     {
-      "name": "cli",
-      "repos": 1
-    },
-    {
       "name": "click",
-      "repos": 1
-    },
-    {
-      "name": "core",
       "repos": 1
     },
     {
@@ -647,22 +695,6 @@
       "repos": 1
     },
     {
-      "name": "Development",
-      "repos": 1
-    },
-    {
-      "name": "dom",
-      "repos": 1
-    },
-    {
-      "name": "drei",
-      "repos": 1
-    },
-    {
-      "name": "Environment",
-      "repos": 1
-    },
-    {
       "name": "faiss-cpu",
       "repos": 1
     },
@@ -671,19 +703,11 @@
       "repos": 1
     },
     {
-      "name": "fiber",
-      "repos": 1
-    },
-    {
       "name": "framer-motion",
       "repos": 1
     },
     {
       "name": "fredapi",
-      "repos": 1
-    },
-    {
-      "name": "freezegun",
       "repos": 1
     },
     {
@@ -696,6 +720,142 @@
     },
     {
       "name": "hmmlearn",
+      "repos": 1
+    },
+    {
+      "name": "ipykernel",
+      "repos": 1
+    },
+    {
+      "name": "joblib",
+      "repos": 1
+    },
+    {
+      "name": "jsdom",
+      "repos": 1
+    },
+    {
+      "name": "jsonschema",
+      "repos": 1
+    },
+    {
+      "name": "kafka-python-ng",
+      "repos": 1
+    },
+    {
+      "name": "lightgbm",
+      "repos": 1
+    },
+    {
+      "name": "litellm",
+      "repos": 1
+    },
+    {
+      "name": "lucide-react",
+      "repos": 1
+    },
+    {
+      "name": "matplotlib",
+      "repos": 1
+    },
+    {
+      "name": "nbclient",
+      "repos": 1
+    },
+    {
+      "name": "nbconvert",
+      "repos": 1
+    },
+    {
+      "name": "nbformat",
+      "repos": 1
+    },
+    {
+      "name": "next",
+      "repos": 1
+    },
+    {
+      "name": "openai",
+      "repos": 1
+    },
+    {
+      "name": "prometheus-client",
+      "repos": 1
+    },
+    {
+      "name": "psutil",
+      "repos": 1
+    },
+    {
+      "name": "pyarrow",
+      "repos": 1
+    },
+    {
+      "name": "pytest-mock",
+      "repos": 1
+    },
+    {
+      "name": "python-dateutil",
+      "repos": 1
+    },
+    {
+      "name": "python-frontmatter",
+      "repos": 1
+    },
+    {
+      "name": "rank_bm25",
+      "repos": 1
+    },
+    {
+      "name": "rich",
+      "repos": 1
+    },
+    {
+      "name": "sentence-transformers",
+      "repos": 1
+    },
+    {
+      "name": "sentry-sdk",
+      "repos": 1
+    },
+    {
+      "name": "shap",
+      "repos": 1
+    },
+    {
+      "name": "six",
+      "repos": 1
+    },
+    {
+      "name": "three",
+      "repos": 1
+    },
+    {
+      "name": "tiktoken",
+      "repos": 1
+    },
+    {
+      "name": "tomli",
+      "repos": 1
+    },
+    {
+      "name": "tsx",
+      "repos": 1
+    },
+    {
+      "name": "websocket-client",
+      "repos": 1
+    },
+    {
+      "name": "xgboost",
+      "repos": 1
+    },
+    {
+      "name": "yfinance",
+      "repos": 1
+    },
+    {
+      "name": "zod",
       "repos": 1
     }
   ],
@@ -1317,8 +1477,8 @@
     "https://api.github.com/repos/{repo}/languages",
     "repository manifests"
   ],
-  "measured_at": "2026-11-21",
-  "synced_at": "2026-11-21T22:56:34.811Z",
+  "measured_at": "2026-11-23",
+  "synced_at": "2026-11-23T02:07:13.527Z",
   "sync_run_url": null,
   "status": "verified"
 }

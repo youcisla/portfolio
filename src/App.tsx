@@ -7,6 +7,7 @@ import { ProjectProcess } from './ProjectProcess';
 import { ContributionCalendar } from './ContributionCalendar';
 import { Moment } from './Moment';
 import stack from './data/stack.json';
+import extraSkills from './data/extra-skills.json';
 import enablement from './data/enablement.json';
 import { CV, CV_FR, EMAIL, GITHUB, LINKEDIN, m } from './data/site';
 import { moreWork, work, type Project } from './data/projects';
@@ -34,8 +35,8 @@ const statsFor = (locale: Locale) => {
   ];
 };
 
-const topLanguages = stack.languages.slice(0, 8);
-const topTools = stack.tools.slice(0, 24);
+const topLanguages = stack.languages;
+const topTools = stack.tools;
 
 const HARNESSES = [
   'Claude Code',
@@ -342,6 +343,10 @@ export function App({ tab = 'work', locale = 'en' }: { tab?: Tab; locale?: Local
                     </li>
                   ))}
                 </ul>
+                <p className="caption">
+                  {c.stack.alsoUsed} {extraSkills.tools.join(', ')}.
+                </p>
+
                 <h3 className="stack-sub">{c.stack.harnesses}</h3>
                 <div className="chips chips--harness">
                   {HARNESSES.map((name, index) => (

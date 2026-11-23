@@ -9,6 +9,7 @@ const stack = JSON.parse(readFileSync(new URL('../../src/data/stack.json', impor
   repositories: number;
   workflowRepositories: number;
   tools: unknown[];
+  languages: unknown[];
   n8n: { workflows: number };
   measured_at: string;
 };
@@ -35,6 +36,7 @@ for (const value of [
   stack.repositories,
   stack.workflowRepositories,
   stack.tools.length,
+  stack.languages.length,
   stack.n8n.workflows,
   contributions.total,
   ...contributions.years.map(entry => entry.total),

@@ -161,23 +161,39 @@ async function stack() {
       return Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
     });
     await readManifest('requirements.txt', text =>
-      text.split('\n').map(line => line.trim().split(/[=<>\[\s]/)[0]).filter(name => name && !name.startsWith('#')),
+      text
+        .split('\n')
+        .map(line => line.trim())
+        .filter(line => line && !line.startsWith('#') && !line.startsWith('-') && !line.includes('://'))
+        .map(line => line.split(/[=<>~!\[\s;]/)[0].trim())
+        .filter(name => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name)),
     );
+    // Only the two real dependency sections are read. Scanning every line picked up
+    // unrelated quoted keys from [tool.*] blocks ("Development", "Environment", "core").
     await readManifest('pyproject.toml', text => {
       const names = [];
-      let section = '';
+      let inProject = false;
+      let inProjectDeps = false;
+      let inPoetryDeps = false;
       for (const raw of text.split('\n')) {
         const line = raw.trim();
         if (line.startsWith('[')) {
-          section = line;
+          inProject = line === '[project]' || line === '[project.dependencies]';
+          inProjectDeps = false;
+          inPoetryDeps = line.startsWith('[tool.poetry.dependencies]') || line.startsWith('[tool.poetry.dev-dependencies]');
           continue;
         }
-        const quoted = line.match(/^"([A-Za-z0-9_.-]+)\s*[<>=~!\[ ]/);
-        if (quoted) names.push(quoted[1]);
-        if (section.startsWith('[tool.poetry.dependencies]')) {
+        if (inPoetryDeps) {
           const key = line.match(/^([A-Za-z0-9_.-]+)\s*=/);
           if (key && key[1] !== 'python') names.push(key[1]);
+          continue;
         }
+        if (!inProject) continue;
+        if (line.startsWith('dependencies')) inProjectDeps = true;
+        if (!inProjectDeps) continue;
+        if (line.startsWith(']')) inProjectDeps = false;
+        const quoted = line.match(/"([A-Za-z0-9][A-Za-z0-9._-]*)\s*(?:[<>=~!\[; ]|")/);
+        if (quoted) names.push(quoted[1]);
       }
       return names;
     });
@@ -197,12 +213,18 @@ async function stack() {
 
   const IGNORED = /^(private|@types\/|@vercel\/|eslint|prettier|typescript$|vite$|vitest|playwright|@playwright\/)/;
   const NOISE = /^(webpack|autoprefixer|postcss|tailwindcss|rimraf|nodemon|concurrently|husky|lint-staged)$/;
+  // Scoped packages keep their scope. Stripping it turned "@testing-library/dom" into
+  // "dom" and "@react-three/fiber" into "fiber", which read as noise rather than tools.
+  const GENERIC = /^(cli|core|dom|app|server|client|api|web|shared|utils|lib|src|main)$/i;
   const tools = [...manifestNames]
     .filter(([name]) => !IGNORED.test(name) && !NOISE.test(name))
-    .map(([name, repos]) => ({ name: name.startsWith('@radix-ui/') ? 'Radix UI' : name.replace(/^@[^/]+\//, ''), repos }))
+    .map(([name, repos]) => ({
+      name: name.startsWith('@radix-ui/') ? 'Radix UI' : name,
+      repos,
+    }))
+    .filter(tool => !(GENERIC.test(tool.name) && tool.repos < 2))
     .filter(tool => tool.name.length > 1 && !/^\d/.test(tool.name))
-    .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name))
-    .slice(0, 48);
+    .sort((a, b) => b.repos - a.repos || a.name.localeCompare(b.name));
 
   return {
     languages: share(languageBytes),

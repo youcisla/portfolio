@@ -22,7 +22,11 @@ const PERSON = {
     'Symfony',
     'SQL Server',
     'TypeScript',
+    'React',
     'Python',
+    'FastAPI',
+    'Rust',
+    'Go',
     'workflow automation',
     'data pipelines',
   ],
@@ -43,7 +47,11 @@ const PERSON_FR = {
     'Symfony',
     'SQL Server',
     'TypeScript',
+    'React',
     'Python',
+    'FastAPI',
+    'Rust',
+    'Go',
     'automatisation des workflows',
     'pipelines de données',
   ],
@@ -148,7 +156,7 @@ export const ROUTE_META = {
     description:
       'Languages and tools measured from public GitHub repositories, plus a contribution calendar that changes daily. No stack list typed by hand.',
     updated: '2026-11-21',
-    jsonLd: page('Stack', 'Technology measured from public repositories.', [['Home', '/'], ['Stack', '/stack/']]),
+    jsonLd: page('Stack', 'Technology measured from owned repositories, public and private.', [['Home', '/'], ['Stack', '/stack/']]),
   },
   '/notes/agent-evaluation/': {
     lang: 'en',
@@ -248,7 +256,7 @@ export const ROUTE_META = {
     description:
       'Langages et outils mesurés depuis des dépôts GitHub publics, avec un calendrier de contributions qui évolue chaque jour. Aucune liste saisie à la main.',
     updated: '2026-11-21',
-    jsonLd: page('Stack', 'Technologies mesurées depuis des dépôts publics.', [['Accueil', '/fr/'], ['Stack', '/fr/stack/']]),
+    jsonLd: page('Stack', 'Technologies mesurées depuis mes dépôts, publics et privés.', [['Accueil', '/fr/'], ['Stack', '/fr/stack/']]),
   },
   '/fr/notes/agent-evaluation/': {
     lang: 'fr',
