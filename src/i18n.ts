@@ -92,7 +92,7 @@ const en = {
     enablementBody1:
       'The interns and apprentices below are the formal part. The rest is day to day: answering AI questions from colleagues and team members across the teams I work with, usually the same ones until they stick. Which model to use for what, where an AI step saves an hour, and where it looks faster and costs more later.',
     enablementBody2:
-      'I share what I know without holding it back, and without judgement about who is asking or what they build with it. Knowledge that stays with one person is a single point of failure.',
+      'Knowledge that stays with one person is a single point of failure, which is why the mentoring record above is specific about what each person took away.',
     enablementNote:
       "First-hand mentoring record. Builds stayed private at the interns' request; apprentice evidence is a private commit log, so nothing here is externally verifiable.",
   },
@@ -200,7 +200,7 @@ const fr: typeof en = {
     enablementBody1:
       "Les stagiaires et alternants ci-dessous sont la partie formelle. Le reste se joue au quotidien : répondre aux questions sur l'IA de collègues et de membres d'équipes avec lesquels je travaille, souvent les mêmes jusqu'à ce qu'elles tiennent. Quel modèle pour quel usage, où une étape d'IA fait gagner une heure, et où elle paraît plus rapide mais coûte davantage plus tard.",
     enablementBody2:
-      "Je partage ce que je sais sans le retenir, et sans jugement sur qui pose la question ni sur ce qu'il en construit. Une connaissance qui reste chez une seule personne est un point de défaillance unique.",
+      "Une connaissance qui reste chez une seule personne est un point de défaillance unique : c'est pourquoi le suivi ci-dessus précise ce que chacun en a retiré.",
     enablementNote:
       "Suivi de mentorat direct. Les réalisations sont restées privées à la demande des stagiaires ; les preuves pour l'alternance sont un journal de commits privé, donc rien ici n'est vérifiable de l'extérieur.",
   },
@@ -397,7 +397,13 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
         h2: 'How I work',
         p: [
           'Measure before automating. Every figure on this site carries its source and measurement method, and client work gets the same treatment: a frozen holdout before tuning, and a gate that fails the build rather than a review that fails the person.',
-          'Scope is fixed per phase, so you can stop after any one of them without paying for the next.',
+          'An engagement starts with a scoping call, then a fixed scope per phase so you can stop after any one of them without paying for the next. Each phase ends with a written checkpoint and a handover that includes the evaluation, not only the code.',
+        ],
+      },
+      {
+        h2: 'Confidentiality',
+        p: [
+          'Client work stays private by default: no names, no screenshots, no figures published without written agreement. The case studies on this site are my own products for that reason.',
         ],
       },
       {
@@ -408,7 +414,7 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
       },
     ],
     cta: 'Describe the system you are trying to ship and what is blocking it.',
-    ctaNote: 'Rates and availability on request.',
+    ctaNote: 'I answer within two working days. Rates and availability on request.',
     emailLabel: 'Email me',
   },
   fr: {
@@ -427,7 +433,13 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
         h2: 'Comment je travaille',
         p: [
           'Mesurer avant d’automatiser. Chaque chiffre de ce site porte sa source et sa méthode de mesure, et le travail pour un client suit la même règle : une réserve figée avant le réglage, et un garde-fou qui fait échouer la compilation plutôt qu’une revue qui fait échouer la personne.',
-          'Le périmètre est fixé par phase, ce qui vous permet d’arrêter après chacune sans payer la suivante.',
+          'Une mission commence par un appel de cadrage, puis un périmètre fixé par phase, ce qui vous permet d’arrêter après chacune sans payer la suivante. Chaque phase se termine par un point écrit et une transmission qui comprend l’évaluation, pas seulement le code.',
+        ],
+      },
+      {
+        h2: 'Confidentialité',
+        p: [
+          'Le travail pour un client reste privé par défaut : aucun nom, aucune capture, aucun chiffre publié sans accord écrit. Les études de cas de ce site portent sur mes propres produits pour cette raison.',
         ],
       },
       {
@@ -438,7 +450,7 @@ export const hire: Record<Locale, { title: string; lead: string; sections: Array
       },
     ],
     cta: 'Décrivez le système que vous cherchez à livrer et ce qui le bloque.',
-    ctaNote: 'Tarifs et disponibilités sur demande.',
+    ctaNote: 'Je réponds sous deux jours ouvrés. Tarifs et disponibilités sur demande.',
     emailLabel: 'M’écrire',
   },
 };
@@ -524,7 +536,7 @@ export const note: Record<Locale, NoteCopy> = {
         ],
       },
       {
-        h2: 'Do your quality gates actually run?',
+        h2: 'Do quality gates actually run?',
         p: [
           `A gate that lives in a document is a wish. In Agent Foundry the ${m.af_gates.value} gates are executable checks run from a single script: a skill that fails one does not ship. The difference appears the first time a change looks harmless and a gate fails anyway, which is the only evidence that the gate exists outside the README.`,
         ],
@@ -588,7 +600,7 @@ export const note: Record<Locale, NoteCopy> = {
         ],
       },
       {
-        h2: 'Vos garde-fous de qualité tournent-ils vraiment ?',
+        h2: 'Les garde-fous de qualité tournent-ils vraiment ?',
         p: [
           `Un garde-fou qui vit dans un document est un vœu. Dans Agent Foundry, les ${m.af_gates.value} garde-fous sont des vérifications exécutables lancées depuis un seul script : une compétence qui en échoue une ne part pas. La différence apparaît la première fois qu’un changement paraît anodin et qu’un garde-fou échoue quand même — la seule preuve que le garde-fou existe ailleurs que dans le README.`,
         ],
